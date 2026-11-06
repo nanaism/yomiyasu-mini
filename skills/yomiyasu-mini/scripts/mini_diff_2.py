@@ -60,12 +60,7 @@ __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
 SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
 
-_mini_bind("mini_diff_1", "DOC_TYPES _CHAR_ALIGN_LIMIT _HALF_WIDTH _KeySet _UNITS _WEAK_EACH _WEAK_SINGLE _affix_ratio _common_affix _image_path_start _normalize_choice _unit_pattern")
-
-def normalize_doc_type(value):
-    return _normalize_choice("--doc-type", value, DOC_TYPES)
-
-_END = r"(?=[。、！!？?よねがけのかし]|です|$)"
+_mini_bind("mini_diff_1", "_CHAR_ALIGN_LIMIT _END _HALF_WIDTH _KeySet _UNITS _WEAK_EACH _WEAK_SINGLE _affix_ratio _common_affix _image_path_start _unit_pattern")
 
 _TYPE_PATTERNS = (
     ("伝聞", r"そう(?:(?<=[るうくすつぬぶむぐ]そう)|(?<=だそう)|(?<=ったそう)|(?<=んだそう)|(?<=ないそう))"
@@ -1594,11 +1589,144 @@ def _qualifier_change(old_names, new_names, old_near, new_near, old_words, new_w
             strict.append(family)
     return lost, added, strict
 
+def _qualifier_risks(sides, groups):
+    out = []
+    for group in groups:
+        for i, j in group["pairs"]:
+            old, new = group["old"][i], group["new"][j]
+            if old.text == new.text and not _QUALIFIER_SPLIT_DECIMAL.search(old.text):
+                continue
+            old_numbers = _sentence_numbers(sides, 0, old)
+            if not old_numbers:
+                continue
+            new_numbers = _sentence_numbers(sides, 1, new)
+            if not new_numbers:
+                continue
+            if old.text == new.text and (_qualifier_reach(sides, 0, old, old_numbers)
+                                         == _qualifier_reach(sides, 1, new, new_numbers)):
+                continue
+            olds = _qualifier_states(sides, 0, old, old_numbers)
+            news = _qualifier_states(sides, 1, new, new_numbers)
+            old_count = Counter(state[0] for state in olds)
+            new_count = Counter(state[0] for state in news)
+            words = [None, None]
+            for key in old_count:
+                if old_count[key] != new_count.get(key):
+                    continue
+                old_states = [state for state in olds if state[0] == key]
+                new_states = [state for state in news if state[0] == key]
+                if Counter(s[1] for s in old_states) == Counter(s[1] for s in new_states):
+                    continue
+                if len(old_states) > 1:
+                    rest = Counter(s[1] for s in new_states)
+                    kept_old = []
+                    for state in old_states:
+                        if rest[state[1]] > 0:
+                            rest[state[1]] -= 1
+                        else:
+                            kept_old.append(state)
+                    rest = Counter(s[1] for s in old_states)
+                    kept_new = []
+                    for state in new_states:
+                        if rest[state[1]] > 0:
+                            rest[state[1]] -= 1
+                        else:
+                            kept_new.append(state)
+                    old_states, new_states = kept_old, kept_new
+                for before, after in zip(old_states, new_states):
+                    if words[0] is None:
+                        words = [set(f for f, regex in _QUALIFIER_SENTENCE.items() if regex.search(old.text)),
+                                    set(f for f, regex in _QUALIFIER_SENTENCE.items() if regex.search(new.text))]
+                    lost, added, strict = _qualifier_change(before[1], after[1], before[3], after[3], words[0], words[1])
+                    if not (lost or added or strict):
+                        continue
+                    subkind = "lost" if lost and not added and not strict else (
+                        "added" if added and not lost and not strict else "changed")
+                    out.append(_risk("number_qualifier", subkind, old.line, new.line, old.text, new.text,
+                                     {"old_number": before[4], "new_number": after[4], "from": sorted(before[1]), "to": sorted(after[1]),
+                                      "old_markers": list(before[2]), "new_markers": list(after[2])}))
+    return out
+
+_BODY_SKIP_KINDS = frozenset(("code", "frontmatter", "html_block", "table", "heading", "heading_underline",
+                              "reference_definition", "thematic_break", "blank"))
+
+_BODY_MASK_KINDS = frozenset(("inline_code", "autolink", "bare_url", "link_destination", "image", "html_token"))
 _K = "㐀-䶿一-鿿豈-﫿々〆"
 _STIFF_KANJI = re.compile("[" + _K + "]")
 
+class _Body(tuple):
+    __slots__ = ()
+
+    def __new__(cls, text, raw, line, start):
+        return tuple.__new__(cls, (text, raw, line, start))
+
+    text = property(lambda self: self[0])
+    raw = property(lambda self: self[1])
+    line = property(lambda self: self[2])
+    start = property(lambda self: self[3])
+
+class _Masker:
+
+    def __init__(self, sides, side, skip_kinds=_BODY_SKIP_KINDS):
+        analysis = sides.analyses[side]
+        self.rows = analysis["lines"]
+        self.skip_kinds = skip_kinds
+        spans = sorted((left, right) for left, right, kind in analysis["protected_spans"] if kind in _BODY_MASK_KINDS)
+        self.lefts = [left for left, _ in spans]
+        self.spans = spans
+
+    def mask(self, text, start):
+        end = start + len(text)
+        first = max(0, bisect_right(self.lefts, start) - 1)
+        pieces, cursor = [], start
+        spans = self.spans
+        for index in range(first, len(spans)):
+            left, right = spans[index]
+            if left >= end:
+                break
+            if right <= start:
+                continue
+            if left > cursor:
+                pieces.append(text[cursor - start:left - start])
+            cursor = max(cursor, right)
+        if cursor == start:
+            return text
+        if cursor < end:
+            pieces.append(text[cursor - start:])
+        return "".join(pieces)
+
+    def kind(self, sentence):
+        index = sentence.line - 1
+        return self.rows[index]["kind"] if index < len(self.rows) else None
+
+    def body(self, sentence):
+        index = sentence.line - 1
+        if index < len(self.rows) and self.rows[index]["kind"] in self.skip_kinds:
+            return None
+        return _Body(self.mask(sentence.text, sentence.start), sentence.text, sentence.line, sentence.start)
+
+_CONTRAST = re.compile(r"(?:では|じゃ|でも)(?:なく(?:て)?|ない|なかっ|ありません)|でなく(?:て)?|は(?:使わ|せ)ずに?")
+
+_ZU_MARK = re.compile(r"は(?:使わ|せ)ず")
+
+_OKURI_MID = "りきけしみえちびれげせじつ"
+_OKURI_TAIL = "りきけしみえちびれげせじ"
+
+_TOKEN_OKURI_MID = _OKURI_MID + "たいめわ"
+
+_TOKEN = re.compile("[" + _K + "]+(?:[" + _TOKEN_OKURI_MID + "][" + _K + "]+)*(?:[" + _OKURI_TAIL + "]|(?<=[" + _K + "])[さみ](?![ぁ-ゖ]))?"
+                    "|[ァ-ヴー]{2,}|[A-Za-z][A-Za-z0-9_.+#-]+")
+
+CONTRAST_WEIGHTS = ("目的", "狙い", "重要", "まず", "第一に", "ねらい", "狙っ", "狙う", "主眼", "主目的", "主な", "最優先",
+                    "優先", "何より", "最も", "一番", "重視", "重点", "大事", "大切", "目指", "筆頭", "中心")
+
+_STOP_TOKENS = frozenset(CONTRAST_WEIGHTS + ("場合", "部分", "程度", "意味", "自体", "以上", "以下", "全部", "全体", "一部",
+                                             "問題", "必要", "ところ", "もの", "こと"))
+
 _ZU_PREV = frozenset("わかさたなまらがばぱせけげてでねべめれえきぎしじちにびみりい")
 _ZU_NEXT = re.compile("[、。，．" + _K + "ァ-ヴA-Za-zＡ-Ｚａ-ｚ]|に")
+
+_CONTRAST_SKIP_KINDS = _BODY_SKIP_KINDS - frozenset(("heading", "table"))
 
 def _negative_zu(text):
     start = 0
@@ -1616,3 +1744,15 @@ def _negative_zu(text):
             continue
         if i + 1 == len(text) or _ZU_NEXT.match(text, i + 1):
             return True
+
+_KATAKANA_HEAD = re.compile(r"[ァ-ヴー]")
+_LATIN_HEAD = re.compile(r"[A-Za-z]")
+
+def _is_token(token):
+    if token in _STOP_TOKENS:
+        return False
+    if _KATAKANA_HEAD.match(token) or _LATIN_HEAD.match(token):
+        return len(token) >= 2
+    if len(token) == 2 and token[1] in "さみ":
+        return True
+    return len(_STIFF_KANJI.findall(token)) >= 2

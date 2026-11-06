@@ -289,18 +289,59 @@ class FixtureTableStopTest(unittest.TestCase):
         manifest = _util.load_json(os.path.join(self.repo, "MANIFEST.json"))
         self.assertEqual(manifest["provenance"][0]["allowed_tools"], tools)
 
+    def test_allowed_tools_narrow_forms_pass(self):
+        # スクリプトのあとに引数の語を並べた形と、最後の「 *」のない形（狭めた許し）も書ける。
+        # 引数の語は、参照の検査が mini のスクリプトにあるオプションかを確かめる（見本の mini_check には --stdin がない）
+        tools = ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --json)",
+                 "Bash(python ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --source *)",
+                 "Bash(py -3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py)"]
+        self.table["front_matter"]["allowed_tools"] = tools
+        self.save()
+        done = self.generate("--accept")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        with open(os.path.join(self.repo, _util.OUTPUT_DIR, "SKILL.md"), encoding="utf-8") as handle:
+            self.assertIn("\nallowed-tools: {}\n".format(" ".join(tools)), handle.read())
+
     def test_allowed_tools_bad_form_stops(self):
         for value in (["Bash(python3 scripts/mini_check.py *)"], ["Bash(node ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py * *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py; rm *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py $(id) *)"],
                       [], "Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)"):
             with self.subTest(value=value):
                 self.table["front_matter"]["allowed_tools"] = value
                 self.save()
                 self.assertStopped(self.generate("--accept"), "FORMAT", "allowed_tools")
 
+    def test_allowed_tools_unknown_option_stops(self):
+        self.table["front_matter"]["allowed_tools"] = ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --no-such *)"]
+        self.save()
+        self.assertStopped(self.generate("--accept"), "REF", "--no-such")
+
     def test_allowed_tools_missing_script_stops(self):
         self.table["front_matter"]["allowed_tools"] = ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/no_such.py *)"]
         self.save()
         self.assertStopped(self.generate("--accept"), "REF", "allowed-tools", "scripts/no_such.py")
+
+    # join "tight"（2.0.0 で足した。番号付きの並びを部品で分けたとき、part の間に空行を入れない）
+    def test_join_tight_joins_without_blank_line(self):
+        with open(os.path.join(_util.FIXTURES, "basic", "expected", _util.OUTPUT_DIR, "SKILL.md"), encoding="utf-8") as handle:
+            loose = handle.read()
+        self.assertIn("### 文書の立場と文末\n\n文末を選ぶ前に", loose)
+        self.part("stance-first")["join"] = "tight"
+        self.save()
+        done = self.generate("--accept")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        with open(os.path.join(self.repo, _util.OUTPUT_DIR, "SKILL.md"), encoding="utf-8") as handle:
+            tight = handle.read()
+        self.assertEqual(tight, loose.replace("### 文書の立場と文末\n\n文末を選ぶ前に", "### 文書の立場と文末\n文末を選ぶ前に", 1))
+
+    def test_join_other_value_stops(self):
+        for value in ("loose", "", True, None):
+            with self.subTest(value=value):
+                self.part("stance-first")["join"] = value
+                self.save()
+                self.assertStopped(self.generate("--accept"), "FORMAT", "join")
 
     def test_forbidden_string_stops(self):
         self.own_file("status.md", "### 状態の行\n\nyomiyasu-check: executed と書かない。\n")

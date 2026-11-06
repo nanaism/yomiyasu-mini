@@ -61,67 +61,9 @@ SOURCE_TAG = "v3.0.0"
 SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
 
 _mini_bind("mini_diff_1", "_line_sentences normalize")
-_mini_bind("mini_diff_2", "TYPE_MARKERS _K _QUALIFIER_SENTENCE _QUALIFIER_SPLIT_DECIMAL _STIFF_KANJI _bigrams _group_index _is_question _mark_positions _negation_marks _negative_zu _qualifier_change _qualifier_reach _qualifier_states _risk _sentence_numbers _sentence_spans")
+_mini_bind("mini_diff_2", "CONTRAST_WEIGHTS TYPE_MARKERS _Body _CONTRAST _CONTRAST_SKIP_KINDS _K _KATAKANA_HEAD _LATIN_HEAD _Masker _OKURI_TAIL _STIFF_KANJI _TOKEN _ZU_MARK _bigrams _group_index _is_question _is_token _mark_positions _negation_marks _negative_zu _risk _sentence_spans")
 
 COUNTED_TYPES = ("pr", "article", "incident", "proposal", "manual", "formal", "paper")
-
-def _qualifier_risks(sides, groups):
-    out = []
-    for group in groups:
-        for i, j in group["pairs"]:
-            old, new = group["old"][i], group["new"][j]
-            if old.text == new.text and not _QUALIFIER_SPLIT_DECIMAL.search(old.text):
-                continue
-            old_numbers = _sentence_numbers(sides, 0, old)
-            if not old_numbers:
-                continue
-            new_numbers = _sentence_numbers(sides, 1, new)
-            if not new_numbers:
-                continue
-            if old.text == new.text and (_qualifier_reach(sides, 0, old, old_numbers)
-                                         == _qualifier_reach(sides, 1, new, new_numbers)):
-                continue
-            olds = _qualifier_states(sides, 0, old, old_numbers)
-            news = _qualifier_states(sides, 1, new, new_numbers)
-            old_count = Counter(state[0] for state in olds)
-            new_count = Counter(state[0] for state in news)
-            words = [None, None]
-            for key in old_count:
-                if old_count[key] != new_count.get(key):
-                    continue
-                old_states = [state for state in olds if state[0] == key]
-                new_states = [state for state in news if state[0] == key]
-                if Counter(s[1] for s in old_states) == Counter(s[1] for s in new_states):
-                    continue
-                if len(old_states) > 1:
-                    rest = Counter(s[1] for s in new_states)
-                    kept_old = []
-                    for state in old_states:
-                        if rest[state[1]] > 0:
-                            rest[state[1]] -= 1
-                        else:
-                            kept_old.append(state)
-                    rest = Counter(s[1] for s in old_states)
-                    kept_new = []
-                    for state in new_states:
-                        if rest[state[1]] > 0:
-                            rest[state[1]] -= 1
-                        else:
-                            kept_new.append(state)
-                    old_states, new_states = kept_old, kept_new
-                for before, after in zip(old_states, new_states):
-                    if words[0] is None:
-                        words = [set(f for f, regex in _QUALIFIER_SENTENCE.items() if regex.search(old.text)),
-                                    set(f for f, regex in _QUALIFIER_SENTENCE.items() if regex.search(new.text))]
-                    lost, added, strict = _qualifier_change(before[1], after[1], before[3], after[3], words[0], words[1])
-                    if not (lost or added or strict):
-                        continue
-                    subkind = "lost" if lost and not added and not strict else (
-                        "added" if added and not lost and not strict else "changed")
-                    out.append(_risk("number_qualifier", subkind, old.line, new.line, old.text, new.text,
-                                     {"old_number": before[4], "new_number": after[4], "from": sorted(before[1]), "to": sorted(after[1]),
-                                      "old_markers": list(before[2]), "new_markers": list(after[2])}))
-    return out
 
 BUILTIN_LISTS = {
     "hedges": ("と考えられる", "と思われる", "可能性がある", "示唆する", "推測される", "の範囲では", "かもしれない"),
@@ -295,70 +237,10 @@ def _load_list(name):
     _LIST_PROBLEMS[name] = problem
     return _LIST_CACHE[name]
 
-_BODY_SKIP_KINDS = frozenset(("code", "frontmatter", "html_block", "table", "heading", "heading_underline",
-                              "reference_definition", "thematic_break", "blank"))
-
-_BODY_MASK_KINDS = frozenset(("inline_code", "autolink", "bare_url", "link_destination", "image", "html_token"))
-
-class _Body(tuple):
-    __slots__ = ()
-
-    def __new__(cls, text, raw, line, start):
-        return tuple.__new__(cls, (text, raw, line, start))
-
-    text = property(lambda self: self[0])
-    raw = property(lambda self: self[1])
-    line = property(lambda self: self[2])
-    start = property(lambda self: self[3])
-
-class _Masker:
-
-    def __init__(self, sides, side, skip_kinds=_BODY_SKIP_KINDS):
-        analysis = sides.analyses[side]
-        self.rows = analysis["lines"]
-        self.skip_kinds = skip_kinds
-        spans = sorted((left, right) for left, right, kind in analysis["protected_spans"] if kind in _BODY_MASK_KINDS)
-        self.lefts = [left for left, _ in spans]
-        self.spans = spans
-
-    def mask(self, text, start):
-        end = start + len(text)
-        first = max(0, bisect_right(self.lefts, start) - 1)
-        pieces, cursor = [], start
-        spans = self.spans
-        for index in range(first, len(spans)):
-            left, right = spans[index]
-            if left >= end:
-                break
-            if right <= start:
-                continue
-            if left > cursor:
-                pieces.append(text[cursor - start:left - start])
-            cursor = max(cursor, right)
-        if cursor == start:
-            return text
-        if cursor < end:
-            pieces.append(text[cursor - start:])
-        return "".join(pieces)
-
-    def kind(self, sentence):
-        index = sentence.line - 1
-        return self.rows[index]["kind"] if index < len(self.rows) else None
-
-    def body(self, sentence):
-        index = sentence.line - 1
-        if index < len(self.rows) and self.rows[index]["kind"] in self.skip_kinds:
-            return None
-        return _Body(self.mask(sentence.text, sentence.start), sentence.text, sentence.line, sentence.start)
-
 def _all_bodies(sides, side, masker=None):
     masker = masker or _Masker(sides, side)
     sentences = _line_sentences(sides, side, 0, len(sides.lines[side]))
     return [body for body in (masker.body(sentence) for sentence in sentences) if body is not None and body.text.strip()]
-
-_CONTRAST = re.compile(r"(?:では|じゃ|でも)(?:なく(?:て)?|ない|なかっ|ありません)|でなく(?:て)?|は(?:使わ|せ)ずに?")
-
-_ZU_MARK = re.compile(r"は(?:使わ|せ)ず")
 
 _NOT_ONLY = ("だけ", "ばかり", "のみ")
 
@@ -369,19 +251,6 @@ _SUBORDINATE = re.compile(r"(?:た)?(?:ので|から|ため|場合|とき|時|�
 _CLAUSE_BREAK = re.compile(r"[、。，,．！？!?「」『』（）()：:\n|｜]")
 
 _TOPIC = re.compile(r"(?:(?<=[^ぁ-ゖ])|(?<=[のにとで]))は|は(?=[^ぁ-ゖ])")
-_OKURI_MID = "りきけしみえちびれげせじつ"
-_OKURI_TAIL = "りきけしみえちびれげせじ"
-
-_TOKEN_OKURI_MID = _OKURI_MID + "たいめわ"
-
-_TOKEN = re.compile("[" + _K + "]+(?:[" + _TOKEN_OKURI_MID + "][" + _K + "]+)*(?:[" + _OKURI_TAIL + "]|(?<=[" + _K + "])[さみ](?![ぁ-ゖ]))?"
-                    "|[ァ-ヴー]{2,}|[A-Za-z][A-Za-z0-9_.+#-]+")
-
-CONTRAST_WEIGHTS = ("目的", "狙い", "重要", "まず", "第一に", "ねらい", "狙っ", "狙う", "主眼", "主目的", "主な", "最優先",
-                    "優先", "何より", "最も", "一番", "重視", "重点", "大事", "大切", "目指", "筆頭", "中心")
-
-_STOP_TOKENS = frozenset(CONTRAST_WEIGHTS + ("場合", "部分", "程度", "意味", "自体", "以上", "以下", "全部", "全体", "一部",
-                                             "問題", "必要", "ところ", "もの", "こと"))
 
 _NEG_AFTER = re.compile(r"(?:では|じゃ|でも)な|でな[くい]|ではありません|ない|なく|なかっ|ません"
                         r"|以外|を除|を除い|抜き|不要|二の次|後回し")
@@ -414,8 +283,6 @@ _OTHER_OBJECT = re.compile(r"(?<!こと)(?<!の)を")
 
 _SWITCH_TO = re.compile(r"に(?:替え|代わ)")
 _SWITCH_FROM = re.compile(r"[をが]|から")
-
-_CONTRAST_SKIP_KINDS = _BODY_SKIP_KINDS - frozenset(("heading", "table"))
 
 _ALSO_AFTER = re.compile(r"(?:だけ|ばかり|のみ)(?:では|で|じゃ)なく|のみならず|に加え|に限らず|のほか")
 
@@ -455,18 +322,6 @@ def _clause_bounds(text, position):
         left = match.end()
     match = _CLAUSE_BREAK.search(text, position)
     return left, (match.start() if match else len(text))
-
-_KATAKANA_HEAD = re.compile(r"[ァ-ヴー]")
-_LATIN_HEAD = re.compile(r"[A-Za-z]")
-
-def _is_token(token):
-    if token in _STOP_TOKENS:
-        return False
-    if _KATAKANA_HEAD.match(token) or _LATIN_HEAD.match(token):
-        return len(token) >= 2
-    if len(token) == 2 and token[1] in "さみ":
-        return True
-    return len(_STIFF_KANJI.findall(token)) >= 2
 
 _ADJ_NOUN = re.compile("^[" + _K + "]い([" + _K + "].*)$|^.*[いため]([" + _K + "]{2,}.*)$")
 
@@ -1166,6 +1021,8 @@ _ADD_DONE = re.compile(r"済み|済ませ|完了し(?:た|ました)|判明し(?
 
 _ADD_PROGRESSIVE = r"(?:を|に|の)?(?:進め|続け)?(?:し|させていただい|させて|いたし)?(?:て|で)(?:い|お)(?:る|ます(?!た)|ります|り(?=、)|られ)"
 
+_ADD_TOPIC_STOP = ("現在", "現時点", "時点", "今回", "本日", "当日", "以下", "下記", "件")
+
 _ADD_APOLOGY = re.compile(r"申し訳(?:ありません|ございません|ない)|すみません|かまいません|構いません")
 
 _ADD_ANY_NEG = re.compile(r"(?:て|で)(?:い|お)り?(?:ない|ません|らず|なかった)|でき(?:ない|ず|ません|なかった)|(?:ない|ず)まま|困難|不能|不可能|難し|(?:分か|わか)ら|知らない|まだ|いまだ")
@@ -1237,6 +1094,10 @@ _ADD_INTRANSITIVE_TAIL = re.compile(r"(?:わり|まり|がり|さり|たり|な�
 
 _ADD_PAST_END = re.compile(r"(?:た|ました|でした|だった)[。]?[」』）)]*$")
 
+_ADD_OLD_INTRANSITIVE = re.compile(r"(?:見つか|分か|わか|消え|変わ|増え|減|届|始ま|終わ|決ま|遅れ|止ま|動|起き|起こ|残|続|かか|間に合|替わ|上が|下が|広が|つなが|生じ|現れ|壊れ|外れ|漏れ|集ま|伸び|延び|縮)(?:る|く|う|ります|ります|きます|えます|れます|びます|ません|らない|かない|わない|ない)$")
+
+_ADD_OLD_STATIVE = re.compile(r"(?:あり|い|おり|でき|ござい|分かり|わかり|なり)(?:ます|ません)$")
+
 _ADD_PREVENT_ANY = re.compile(r"再発|今後[^。]{0,16}(?:ない|ぬ)よう|二度と|徹底|気を(?:つけ|付け|引き締め)|注意(?:を払|し|いた)|心がけ|心掛け|肝に銘じ|努め|取り組")
 
 _ADD_PREVENT_UNSETTLED = re.compile(r"[^。]{0,10}?(?:未定|未|検討中|調査中|調整中|ない|ありません|不要|なし|求め|要請)")
@@ -1244,6 +1105,11 @@ _ADD_PREVENT_UNSETTLED = re.compile(r"[^。]{0,10}?(?:未定|未|検討中|調�
 _ADD_PREVENT_ACT = re.compile(r"(?:ます|する(?=[。、]|$)|[るうくすつむぶぐ](?=[。、]|$)|こととし|ことにし|予定|てまいり|ていき)")
 
 _ADD_PREVENT_NOT_ACT = re.compile(r"済|不要|求め|要請|指摘|依頼され|ません|ない(?=[。、]|$)|(?<!こととし)(?<!ことにし)(?:でした|ました|だった|た(?=[。]|$))")
+
+_ADD_GUARANTEE_FAM = {"ことはない": r"ことは(?:ありません|ございません|ない)",
+                 "費用はかからない": r"(?:費用|料金|料(?=は|が|を|も)|負担|手数料)(?:は|が|も)?[^。]{0,8}?(?:かから|かかりません|発生し(?:ない|ません)|いただき?ません|不要|なし|ゼロ|[0０〇]円)|無料|無償|[0０〇]円",
+                 "まま使える": r"まま|問題なく|支障なく|これまでどおり|これまで通り|安心",
+                 "変えない": r"(?:変え|上げ|値上げし|変更し|据え置)(?:ない|ません|く)", "保証": r"保証|約束"}
 
 _ADD_CAUSAL = [
     ("reason", r"(?<=[るたいだう])ため(?:に)?(?=[、]|です|でした|だ|$)|(?<=[のな])ため(?=[、])|(?<!の)ので(?!す|しょう)|(?<=[るたいだ])から(?=[、]|です|だ|こそ|では)|ことから"),
@@ -1255,6 +1121,8 @@ _ADD_CAUSAL = [
 _ADD_CAUSAL_RX = [(fam, re.compile(p)) for fam, p in _ADD_CAUSAL]
 
 _ADD_INQUIRY_RESULT = re.compile(r"(?:調べ|調査し|確認し|検証し|比較し|試し|測定し|計測し|分析し|検討し|話し合っ|協議し|集計し|聞い|尋ね|試験し|点検し|審査し|見直し)た$")
+
+_ADD_CONTENT = re.compile("[" + _ADD_K + "]{2,}|[ァ-ヴー]{2,}|[A-Za-z][A-Za-z0-9]+")
 
 def _addition_state_words(text):
     found, taken = [], []
@@ -1273,6 +1141,16 @@ def _addition_state_words(text):
                 continue
             found.append((fam, name, m.start(), m.group(0)))
     return sorted(found, key=lambda w: w[2])
+
+def _addition_topic(text, pos):
+    start = max(text.rfind("。", 0, pos), text.rfind("、", 0, pos)) + 1
+    words = [w for w in _ADD_CONTENT.findall(text[start:pos]) if w not in _ADD_TOPIC_STOP]
+    if not words:
+        words = [w for w in _ADD_CONTENT.findall(text[max(text.rfind("。", 0, pos) + 1, 0):pos]) if w not in _ADD_TOPIC_STOP]
+    return words
+
+def _addition_on_topic(topic, text):
+    return not topic or any(w in text or any(w[i:i + 2] in text for i in range(len(w) - 1)) for w in topic)
 
 def _addition_stem_neg(word):
     m = re.match("未([" + _ADD_K + "]{1,3})", word)
@@ -1337,6 +1215,68 @@ def _addition_promise_clauses(text):
             found.append((sub, name, key, m.start(), strong or sub != "promise"))
     return found
 
+def _addition_key_head(key):
+    key = re.sub("^[おご]", "", key)
+    m = re.match("[" + _ADD_K + "ァ-ヴー]+", key)
+    if not m:
+        return key[:2]
+    head = m.group(0)
+    if len(head) == 1 and len(key) > 1:
+        head = key[:2]
+    return head
+
+_ADD_PRED_SKIP = set("来週月日年今明後前次回時分秒中内外本当弊社私様方等毎朝夕夜昼午予定針第度場合上下末初")
+
+_ADD_PRED_SYNONYMS = {
+    "直": ("修正", "修理", "訂正", "改修", "是正", "対応"), "出": ("提出", "送付", "発行", "提示", "お送"),
+    "送": ("送付", "発送", "送信", "お送"), "作": ("作成", "作製", "制作", "用意", "準備"), "調": ("調査", "確認"),
+    "見": ("確認", "拝見", "目を通"), "読": ("拝読", "確認"), "書": ("記載", "記入", "作成"),
+    "伝": ("連絡", "報告", "知らせ", "共有"), "知": ("連絡", "報告", "通知", "案内"), "言": ("連絡", "報告", "申し", "伝え"),
+    "返": ("返信", "返答", "回答", "返却"), "決": ("決定", "確定"), "変": ("変更",), "止": ("停止", "中止", "終了"),
+    "始": ("開始", "着手"), "続": ("継続", "引き続"), "払": ("支払", "入金"), "届": ("お届", "配送", "納品"),
+    "渡": ("お渡", "提出", "送付"), "聞": ("確認", "伺", "お聞"), "片": ("整理",), "用": ("準備", "手配"),
+    "準": ("用意", "手配"), "手": ("準備", "用意"),
+}
+
+def _addition_pred_stem(text, end):
+    left = text[:end]
+    for _ in range(2):
+        seg = re.search("[" + _ADD_K + "ァ-ヴー]*[ぁ-ん]*$", left).group(0)
+        stem = frozenset(c for c in seg if re.match("[" + _ADD_K + "ァ-ヴー]", c) and c not in _ADD_PRED_SKIP)
+        if stem or not seg:
+            return stem
+        left = left[:len(left) - len(seg)]
+    return frozenset()
+
+def _addition_old_futures(text):
+    if _ADD_PAST_END.search(text.rstrip()) and not re.search(r"(?:ます|する|ない|ません)(?:が|ので|、)", text):
+        return []
+    if _is_question(text) or text.rstrip().endswith("か"):
+        return []
+    out = []
+    for m in _ADD_OLD_FUTURE.finditer(text):
+        if re.match(r"(?:予定|つもり|方針)(?:は|が|も)?(?:ない|なく|ありません|ございません|なし)", text[m.start():m.start() + 12]):
+            continue
+        s = text[max(0, m.start() - 4):m.end()]
+        if _ADD_OLD_STATIVE.search(s) and not re.search(r"いたします$", s) or _ADD_OLD_INTRANSITIVE.search(s) or re.search(r"(?:です|でした|だ|である)$", s):
+            continue
+        out.append(_addition_pred_stem(text, m.end()))
+    stripped = text.rstrip().rstrip("。")
+    if re.search("[" + _ADD_K + "]{2}$", stripped):
+        out.append(_addition_pred_stem(stripped, len(stripped)))
+    return out
+
+def _addition_old_negatives(text):
+    return [_addition_pred_stem(text, m.end()) for m in
+            re.finditer(r"(?<!あり)(?<!ござい)(?:ない|ません)(?=[。、]|$|ので|が)", text)]
+
+def _addition_same_act(stem, part):
+    if not stem:
+        return True
+    if any(c in part for c in stem):
+        return True
+    return any(word in part for c in stem for word in _ADD_PRED_SYNONYMS.get(c, ()))
+
 def _addition_find_all(table, text):
     found, taken = [], []
     for fam, rx in table:
@@ -1350,6 +1290,10 @@ def _addition_find_all(table, text):
 def _addition_causal_words(text):
     return [w for w in _addition_find_all(_ADD_CAUSAL_RX, text)
             if not (w[1].startswith("結果") and _ADD_INQUIRY_RESULT.search(text[:w[2]]))]
+
+def _addition_bigrams(text):
+    t = re.sub(r"[\s、。，．・「」『』（）()]", "", text)
+    return set(t[i:i + 2] for i in range(len(t) - 1))
 
 class _AdditionDocument:
 
@@ -1411,6 +1355,109 @@ class _AdditionDocument:
         if head not in self.heads:
             self.heads[head] = bool(head and re.search(re.escape(head) + '(?![' + _ADD_K + 'ァ-ヴー])', self.nonpast))
         return self.heads[head]
+
+class _AdditionGroup:
+
+    def __init__(self, group, masks):
+        self.bodies = [[masks[side].body(s) or _Body('', s.text, s.line, s.start) for s in group[key]]
+                       for side, key in enumerate(('old', 'new'))]
+        self.pairs = [dict(group['pairs']), {j: i for i, j in group['pairs']}]
+        self.contexts, self.texts = {}, {}
+        self.future, self.negative, self.causal = None, None, None
+        self.bigram_index = None
+        self.covered_cache, self.joined_lines = {}, {}
+
+    def prepare_future(self):
+        if self.future is None:
+            preds = {text: (_addition_old_futures(text), _addition_old_negatives(text))
+                     for text in {b.text for b in self.bodies[0]}}
+            self.future, self.negative = [[list(preds[b.text][n]) for b in self.bodies[0]] for n in (0, 1)]
+            self.used_preds = [set() for _ in self.bodies[0]]
+
+    def prepare_causal(self):
+        if self.causal is None:
+            counts = {text: len(_addition_causal_words(text))
+                      for text in {b.text for b in self.bodies[0]}}
+            self.causal = [counts[b.text] for b in self.bodies[0]]
+
+    def context(self, side, index):
+        key = (side, index)
+        if key not in self.contexts:
+            bodies, paired = self.bodies[side], self.pairs[side]
+            if index is None:
+                indices = [k for k in range(len(bodies)) if k not in paired]
+            else:
+                indices = [index] + _unpaired_neighbors(len(bodies), index, paired)
+            self.contexts[key] = indices
+        return self.contexts[key]
+
+    def text(self, side, index):
+        key = (side, index)
+        if key not in self.texts:
+            self.texts[key] = ''.join(self.bodies[side][k].text for k in self.context(side, index))
+        return self.texts[key]
+
+    def risk(self, kind, subkind, i, j, detail):
+        old = self.bodies[0][i] if i is not None else None
+        new = self.bodies[1][j] if j is not None else None
+        return _risk(kind, subkind, old.line if old else None, new.line if new else None,
+                     old.raw if old else None, new.raw if new else None, detail)
+
+    def covered(self, text):
+        if text in self.covered_cache:
+            return self.covered_cache[text]
+        if self.bigram_index is None:
+            self.bigram_index, self.bigram_sizes = {}, []
+            for k, body in enumerate(self.bodies[0]):
+                grams = _addition_bigrams(body.text)
+                self.bigram_sizes.append(len(grams))
+                for gram in grams:
+                    self.bigram_index.setdefault(gram, []).append(k)
+        counts = Counter(k for gram in _addition_bigrams(text) for k in self.bigram_index.get(gram, ()))
+        covered = sorted(k for k, n in counts.items() if n / float(self.bigram_sizes[k]) >= 0.4)
+        self.covered_cache[text] = covered
+        self.joined_lines[text] = [self.bodies[0][k].line for k in covered]
+        return covered
+
+def _addition_state_risks(doc, group):
+    out = []
+    for i, body in enumerate(group.bodies[0]):
+        j = group.pairs[0].get(i)
+        if not body.text or (j is not None and body.text == group.bodies[1][j].text):
+            continue
+        if any(r['old_line'] == body.line and normalize(r['old'] or '') == normalize(body.raw)
+               for r in doc.by_kind.get('negation', ())):
+            continue
+        if any(_same_review_sentence(body, r) and any(m['kind'] in ('推量', '意見') for m in r['detail'].get('added', []))
+               for r in doc.same_sentence('sentence_type', body) if r['subkind'] == 'marks'):
+            continue
+        lost = []
+        for family, name, pos, word in doc.state_words(body.text):
+            topic = _addition_topic(body.text, pos)
+            near = group.context(1, j)
+            if any(doc.state_kept(family, word, group.bodies[1][k].text)
+                   and (k == j or _addition_on_topic(topic, group.bodies[1][k].text)) for k in near):
+                continue
+            if doc.counts[1][family] >= doc.counts[0][family] and any(
+                    doc.state_kept(family, word, b.text) and _addition_on_topic(topic, b.text) for b in doc.bodies[1]):
+                continue
+            lost.append((family, word))
+        if lost:
+            steps = [step for r in doc.same_sentence('certainty_review', body) for step in r['detail']['steps']]
+            out.append(group.risk('state', 'lost', i, j, {
+                'words': [w for _, w in lost], 'families': sorted({f for f, _ in lost}), 'certainty_steps': steps}))
+    return out
+
+def _addition_cancel(group, context, sub, part, paired):
+    for k in context:
+        preds = [(n, stem) for n, stem in enumerate(group.future[k])]
+        if sub == 'guarantee':
+            preds += [(len(group.future[k]) + n, stem) for n, stem in enumerate(group.negative[k])]
+        for n, stem in preds:
+            if n not in group.used_preds[k] and (k == paired or _addition_same_act(stem, part)):
+                group.used_preds[k].add(n)
+                return True
+    return False
 
 _GAP_DEGREE = re.compile(
     r"大幅(?:に|な|の)|劇的(?:に|な)|飛躍的(?:に|な)|格段(?:に|の)|著し(?:く|い)|圧倒的(?:に|な)|桁違い|段違い"

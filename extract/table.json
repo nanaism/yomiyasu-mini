@@ -49,7 +49,7 @@
           "kind": "own",
           "id": "intro",
           "text": "extract/own/intro.md",
-          "text_sha256": "8cfe8edd59c2e5b75e50f2ce8dfa3ac879235bace59e9515e9edbfb9f9557d1a",
+          "text_sha256": "c40a5e2aca1ed35101422013db3418b91e0a03dd9ec5b253e7b2f52aff68e56f",
           "reason": "mini が何か、細部の場所、意味を守る規則を SKILL.md に置いていること（参照ファイルを読めないときもこのファイルで推敲できる）",
           "class": "own"
         },
@@ -497,6 +497,7 @@
           },
           "sha256": "8197812d49217a5c93ae261cd0963b5b809c798a0558f05e89f2b2a1b043df45",
           "class": "A",
+          "join": "tight",
           "note": "Step 2 の2から4。本体のまま"
         },
         {
@@ -536,7 +537,7 @@
           "kind": "rewritten",
           "id": "step3",
           "text": "extract/rewritten/step3.md",
-          "text_sha256": "bc252d04f3b32a298f72ea3afc22e3c4e5c67d25e93f86b91ceafedae661690b",
+          "text_sha256": "45374eccc198317e5d2e88d5f47fdcf1eefb36f404b84cd621684f8d0720ada1",
           "from": [
             {
               "source": "skills/yomiyasu/SKILL.md",
@@ -594,7 +595,7 @@
           "kind": "rewritten",
           "id": "step5",
           "text": "extract/rewritten/step5.md",
-          "text_sha256": "47a8f332ebe251a09ab4a9fbef51dba272b1b4c6046f2d6c330d01d0bfa5e440",
+          "text_sha256": "cb686f237402528ba107d7a91797c0ebd6bae1cdb69149f99b0ef66bb9bc0110",
           "from": [
             {
               "source": "skills/yomiyasu/SKILL.md",
@@ -680,6 +681,12 @@
               "new": "「yomiyasu-mini で整えた」",
               "count": 1,
               "note": "スキルの名前"
+            },
+            {
+              "old": "、not_allowed、check_error から選ぶ）",
+              "new": "、not_allowed、check_error から選ぶ。新規作成で mini_check を実行しなかったときは書かない）",
+              "count": 1,
+              "note": "新規作成で原文がないときは mini_check を実行しない（Step 3）"
             }
           ],
           "class": "A*",
@@ -1863,6 +1870,12 @@
               "new": "正しくても mini_check の「意味が変わる恐れ」に出る。",
               "count": 1,
               "note": "mini_check は本体の diff と同じ恐れを出す"
+            },
+            {
+              "old": "前の回の yomiyasu の最終稿と抜き書き（`.material.txt`。書き直す原稿を除く）",
+              "new": "前の回の yomiyasu と yomiyasu-mini の最終稿と、yomiyasu の抜き書き（`.material.txt`。どれも書き直す原稿を除く）",
+              "count": 1,
+              "note": "mini 自身の前の回の最終稿も使わない。抜き書きのファイルは本体だけが書く"
             }
           ],
           "class": "C",
@@ -1910,6 +1923,12 @@
               "new": "3行目の確度は資料の「かもしれない」と同じなので、そのままでよい。",
               "count": 1,
               "note": "mini_check は資料と照らさない"
+            },
+            {
+              "old": "yomiyasu の語（事実の穴、check、材料）",
+              "new": "yomiyasu の語（事実の穴、check、mini_check、材料）",
+              "count": 1,
+              "note": "mini の検査の名前も、書き手への問いに使わない"
             }
           ],
           "class": "C",
@@ -2035,9 +2054,9 @@
           "substitutions": [
             {
               "old": "yomiyasuの静的検査スクリプトは、確認した範囲のMarkdown構文を扱う限定的な検査であり、完全なCommonMarkやGFMのレンダラーではない。公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類の比較だけで完全な表示一致を保証するものではない。検査で指摘がないこと（PASS）も、あらゆる環境での完全な表示や文章の自然さ、意味の保持を保証するものではない。警告が出た太字を残す場合や修正案が不確かな場合は、",
-              "new": "公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類の比較だけで完全な表示一致を保証するものではない。修正案が不確かな場合は、",
+              "new": "公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類を比べるだけでは、表示が一致するとは限らない。修正案が不確かな場合は、",
               "count": 1,
-              "note": "mini には太字を調べる静的検査（本体の lint）がない"
+              "note": "mini には太字を調べる静的検査（本体の lint）がない。検査を主語にした文を外し、残る文は主語のない形に直した"
             },
             {
               "old": "（doc-types/promo.md）",
@@ -2246,6 +2265,12 @@
               "new": "mini_check では拾わない",
               "count": 1,
               "note": "mini の検査"
+            },
+            {
+              "old": "見直し候補にとどめる",
+              "new": "候補に出るが、状態の行の `counted=` には数えない",
+              "count": 2,
+              "note": "mini には見直し候補の行がない。本体の見直し候補は、mini_check では数えない候補として出る"
             }
           ],
           "class": "C",
@@ -2356,9 +2381,9 @@
             },
             {
               "old": "状態の行は `yomiyasu-check: not_run reason=no_python` にする。新規作成では diff の代わりに資料との照合を挙げる。",
-              "new": "状態の行は `yomiyasu-mini-check: not_run reason=no_python` にする（実行を断られたときは `reason=not_allowed`）。",
+              "new": "状態の行は `yomiyasu-mini-check: not_run reason=no_python` にする（実行を断られたときは `reason=not_allowed`）。新規作成では mini_check を実行しないので、「実行しなかった検査」を「mini_check（原文がないため）」にし、状態の行は書かない（SKILL.md「Step 3: 検査」）。",
               "count": 1,
-              "note": "mini_check の状態の行。新規作成では mini_check を実行しない"
+              "note": "mini_check の状態の行。新規作成では mini_check を実行せず、状態の行も書かない（SKILL.md の Step 3 と雛形）"
             }
           ],
           "class": "C",

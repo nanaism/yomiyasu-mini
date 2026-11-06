@@ -2,7 +2,8 @@
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査。原文と最終稿を比べ、意味が変わる恐れのある場所を挙げる。
 本体 yomiyasu（版は SOURCE_TAG）の diff() の meaning_risks、markers、new_words、lost_words、type_changes と同じ値を出す。
-検出の定義は本体から元の字のまま取り出し、mini_diff_*.py とこのファイルに分けて入れている。標準ライブラリだけで動き、外へ通信しない。"""
+検出の定義は本体から元の字のまま取り出し、mini_diff_*.py とこのファイルに分けて入れている。標準ライブラリだけで動き、外へ通信しない。
+ファイルを書かず、作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読まない。"""
 import os
 import re
 import difflib
@@ -13,7 +14,9 @@ from collections import Counter, OrderedDict
 import json as _mini_json
 
 _MINI_USAGE = """使い方: python3 scripts/mini_check.py --source 原文.md --final 最終稿.md [--json]
-  --source、--final に - を渡すと標準入力から読む（両方は不可）。--json で JSON を出す。
+       python3 scripts/mini_check.py --stdin [--json]（標準入力に <<<yomiyasu:original>>> の行、原文、<<<yomiyasu:final>>> の行、最終稿の順に書く）
+  --source、--final に - を渡すと、その側を標準入力から読む（両方は不可）。--json で JSON を出す。
+  作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読まない（--stdin で渡す）。
 出力の2行目と最後の行が状態の行（ran は検査を最後まで実行した、not_run は実行できなかった）。
 終了コード: 0 実行した（恐れの件数によらない）、2 入力の誤り（reason=input）、3 部品の欠けや壊れ（reason=check_error）。"""
 _MINI_NOT_RUN = {"input": (2, "入力の誤りで、意味の検査を実行できませんでした。検査はしていません。"),
@@ -41,7 +44,7 @@ def _mini_not_run(reason, message, as_json):
                                       "reason": reason, "status_line": status, "message": message},
                                      ensure_ascii=False, indent=1))
     else:
-        tail = [_MINI_USAGE.split("\n")[0]] if reason == "input" else []
+        tail = _MINI_USAGE.split("\n")[:2] if reason == "input" else []
         _mini_print("\n".join([first, status, message] + tail + [status]))
     return code
 
@@ -104,9 +107,9 @@ __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
 SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
 
-_mini_bind("mini_diff_1", "_ExactSequenceMatcher _Sides _line_sentences _sentence_pairs decode_source full_diff normalize")
-_mini_bind("mini_diff_2", "_LAST_TYPE_RANGES _RISK_ORDER _is_question _is_quote_row _logic_risks _mark_positions _marks_in _marks_risks _modality_risks _negation_marks _negation_risks _number_risks _protected_risks _question_risks _range_sentences _risk _sentence_spans _swap_risks _type_changes _type_ranges normalize_doc_type")
-_mini_bind("mini_diff_3", "_ADD_CAUSAL_RX _ADD_K _ADD_OLD_FUTURE _ADD_PAST_END _ADD_PROMISE_RX _ADD_REQUEST _ADD_STATE_ANY _AdditionDocument _BODY_MASK_KINDS _Body _Masker _addition_causal_words _certainty_risks _classify_hedge_marks _contrast_risks _feeling_risks _qualifier_risks _same_review_sentence _unpaired_neighbors")
+_mini_bind("mini_diff_1", "_ExactSequenceMatcher _Sides _line_sentences _sentence_pairs decode_source full_diff normalize normalize_doc_type")
+_mini_bind("mini_diff_2", "_BODY_MASK_KINDS _Body _LAST_TYPE_RANGES _Masker _RISK_ORDER _is_quote_row _logic_risks _mark_positions _marks_in _marks_risks _modality_risks _negation_marks _negation_risks _number_risks _protected_risks _qualifier_risks _question_risks _range_sentences _risk _sentence_spans _swap_risks _type_changes _type_ranges")
+_mini_bind("mini_diff_3", "_ADD_CAUSAL_RX _ADD_CONTENT _ADD_GUARANTEE_FAM _ADD_K _ADD_PROMISE_RX _ADD_REQUEST _ADD_STATE_ANY _AdditionDocument _AdditionGroup _addition_cancel _addition_key_head _addition_state_risks _certainty_risks _classify_hedge_marks _contrast_risks _feeling_risks _same_review_sentence _unpaired_neighbors")
 
 MARKERS = {
     "依頼": r"(?:て|で)ください",
@@ -530,96 +533,7 @@ _QUOTE_CLOSE = {"「": "」", "『": "』"}
 
 _QUOTE_DROP = re.compile(r"[\s、。，．,.!！…‥・〜~－-]|\.\.\.")
 
-_ADD_TOPIC_STOP = ("現在", "現時点", "時点", "今回", "本日", "当日", "以下", "下記", "件")
-
-_ADD_OLD_INTRANSITIVE = re.compile(r"(?:見つか|分か|わか|消え|変わ|増え|減|届|始ま|終わ|決ま|遅れ|止ま|動|起き|起こ|残|続|かか|間に合|替わ|上が|下が|広が|つなが|生じ|現れ|壊れ|外れ|漏れ|集ま|伸び|延び|縮)(?:る|く|う|ります|ります|きます|えます|れます|びます|ません|らない|かない|わない|ない)$")
-
-_ADD_OLD_STATIVE = re.compile(r"(?:あり|い|おり|でき|ござい|分かり|わかり|なり)(?:ます|ません)$")
-
-_ADD_GUARANTEE_FAM = {"ことはない": r"ことは(?:ありません|ございません|ない)",
-                 "費用はかからない": r"(?:費用|料金|料(?=は|が|を|も)|負担|手数料)(?:は|が|も)?[^。]{0,8}?(?:かから|かかりません|発生し(?:ない|ません)|いただき?ません|不要|なし|ゼロ|[0０〇]円)|無料|無償|[0０〇]円",
-                 "まま使える": r"まま|問題なく|支障なく|これまでどおり|これまで通り|安心",
-                 "変えない": r"(?:変え|上げ|値上げし|変更し|据え置)(?:ない|ません|く)", "保証": r"保証|約束"}
-
 _ADD_TIME_LINK = re.compile(r"(?:とき|(?<![日同当常定随一臨即瞬何毎])時)(?:に|は|、)|(?<![実交国])際(?:に|は|、)|(?:直後|最中)に")
-
-_ADD_CONTENT = re.compile("[" + _ADD_K + "]{2,}|[ァ-ヴー]{2,}|[A-Za-z][A-Za-z0-9]+")
-
-def _addition_topic(text, pos):
-    start = max(text.rfind("。", 0, pos), text.rfind("、", 0, pos)) + 1
-    words = [w for w in _ADD_CONTENT.findall(text[start:pos]) if w not in _ADD_TOPIC_STOP]
-    if not words:
-        words = [w for w in _ADD_CONTENT.findall(text[max(text.rfind("。", 0, pos) + 1, 0):pos]) if w not in _ADD_TOPIC_STOP]
-    return words
-
-def _addition_on_topic(topic, text):
-    return not topic or any(w in text or any(w[i:i + 2] in text for i in range(len(w) - 1)) for w in topic)
-
-def _addition_key_head(key):
-    key = re.sub("^[おご]", "", key)
-    m = re.match("[" + _ADD_K + "ァ-ヴー]+", key)
-    if not m:
-        return key[:2]
-    head = m.group(0)
-    if len(head) == 1 and len(key) > 1:
-        head = key[:2]
-    return head
-
-_ADD_PRED_SKIP = set("来週月日年今明後前次回時分秒中内外本当弊社私様方等毎朝夕夜昼午予定針第度場合上下末初")
-
-_ADD_PRED_SYNONYMS = {
-    "直": ("修正", "修理", "訂正", "改修", "是正", "対応"), "出": ("提出", "送付", "発行", "提示", "お送"),
-    "送": ("送付", "発送", "送信", "お送"), "作": ("作成", "作製", "制作", "用意", "準備"), "調": ("調査", "確認"),
-    "見": ("確認", "拝見", "目を通"), "読": ("拝読", "確認"), "書": ("記載", "記入", "作成"),
-    "伝": ("連絡", "報告", "知らせ", "共有"), "知": ("連絡", "報告", "通知", "案内"), "言": ("連絡", "報告", "申し", "伝え"),
-    "返": ("返信", "返答", "回答", "返却"), "決": ("決定", "確定"), "変": ("変更",), "止": ("停止", "中止", "終了"),
-    "始": ("開始", "着手"), "続": ("継続", "引き続"), "払": ("支払", "入金"), "届": ("お届", "配送", "納品"),
-    "渡": ("お渡", "提出", "送付"), "聞": ("確認", "伺", "お聞"), "片": ("整理",), "用": ("準備", "手配"),
-    "準": ("用意", "手配"), "手": ("準備", "用意"),
-}
-
-def _addition_pred_stem(text, end):
-    left = text[:end]
-    for _ in range(2):
-        seg = re.search("[" + _ADD_K + "ァ-ヴー]*[ぁ-ん]*$", left).group(0)
-        stem = frozenset(c for c in seg if re.match("[" + _ADD_K + "ァ-ヴー]", c) and c not in _ADD_PRED_SKIP)
-        if stem or not seg:
-            return stem
-        left = left[:len(left) - len(seg)]
-    return frozenset()
-
-def _addition_old_futures(text):
-    if _ADD_PAST_END.search(text.rstrip()) and not re.search(r"(?:ます|する|ない|ません)(?:が|ので|、)", text):
-        return []
-    if _is_question(text) or text.rstrip().endswith("か"):
-        return []
-    out = []
-    for m in _ADD_OLD_FUTURE.finditer(text):
-        if re.match(r"(?:予定|つもり|方針)(?:は|が|も)?(?:ない|なく|ありません|ございません|なし)", text[m.start():m.start() + 12]):
-            continue
-        s = text[max(0, m.start() - 4):m.end()]
-        if _ADD_OLD_STATIVE.search(s) and not re.search(r"いたします$", s) or _ADD_OLD_INTRANSITIVE.search(s) or re.search(r"(?:です|でした|だ|である)$", s):
-            continue
-        out.append(_addition_pred_stem(text, m.end()))
-    stripped = text.rstrip().rstrip("。")
-    if re.search("[" + _ADD_K + "]{2}$", stripped):
-        out.append(_addition_pred_stem(stripped, len(stripped)))
-    return out
-
-def _addition_old_negatives(text):
-    return [_addition_pred_stem(text, m.end()) for m in
-            re.finditer(r"(?<!あり)(?<!ござい)(?:ない|ません)(?=[。、]|$|ので|が)", text)]
-
-def _addition_same_act(stem, part):
-    if not stem:
-        return True
-    if any(c in part for c in stem):
-        return True
-    return any(word in part for c in stem for word in _ADD_PRED_SYNONYMS.get(c, ()))
-
-def _addition_bigrams(text):
-    t = re.sub(r"[\s、。，．・「」『』（）()]", "", text)
-    return set(t[i:i + 2] for i in range(len(t) - 1))
 
 def _addition_novelty(span, old_doc, old_bigrams=None):
     words = [w for w in _ADD_CONTENT.findall(span)]
@@ -646,98 +560,6 @@ def _addition_cause_span(text, fam, start, end):
     left = text[:start]
     cut = max(left.rfind("、"), left.rfind("。"), left.rfind("は"))
     return left[cut + 1:]
-
-class _AdditionGroup:
-
-    def __init__(self, group, masks):
-        self.bodies = [[masks[side].body(s) or _Body('', s.text, s.line, s.start) for s in group[key]]
-                       for side, key in enumerate(('old', 'new'))]
-        self.pairs = [dict(group['pairs']), {j: i for i, j in group['pairs']}]
-        self.contexts, self.texts = {}, {}
-        self.future, self.negative, self.causal = None, None, None
-        self.bigram_index = None
-        self.covered_cache, self.joined_lines = {}, {}
-
-    def prepare_future(self):
-        if self.future is None:
-            preds = {text: (_addition_old_futures(text), _addition_old_negatives(text))
-                     for text in {b.text for b in self.bodies[0]}}
-            self.future, self.negative = [[list(preds[b.text][n]) for b in self.bodies[0]] for n in (0, 1)]
-            self.used_preds = [set() for _ in self.bodies[0]]
-
-    def prepare_causal(self):
-        if self.causal is None:
-            counts = {text: len(_addition_causal_words(text))
-                      for text in {b.text for b in self.bodies[0]}}
-            self.causal = [counts[b.text] for b in self.bodies[0]]
-
-    def context(self, side, index):
-        key = (side, index)
-        if key not in self.contexts:
-            bodies, paired = self.bodies[side], self.pairs[side]
-            if index is None:
-                indices = [k for k in range(len(bodies)) if k not in paired]
-            else:
-                indices = [index] + _unpaired_neighbors(len(bodies), index, paired)
-            self.contexts[key] = indices
-        return self.contexts[key]
-
-    def text(self, side, index):
-        key = (side, index)
-        if key not in self.texts:
-            self.texts[key] = ''.join(self.bodies[side][k].text for k in self.context(side, index))
-        return self.texts[key]
-
-    def risk(self, kind, subkind, i, j, detail):
-        old = self.bodies[0][i] if i is not None else None
-        new = self.bodies[1][j] if j is not None else None
-        return _risk(kind, subkind, old.line if old else None, new.line if new else None,
-                     old.raw if old else None, new.raw if new else None, detail)
-
-    def covered(self, text):
-        if text in self.covered_cache:
-            return self.covered_cache[text]
-        if self.bigram_index is None:
-            self.bigram_index, self.bigram_sizes = {}, []
-            for k, body in enumerate(self.bodies[0]):
-                grams = _addition_bigrams(body.text)
-                self.bigram_sizes.append(len(grams))
-                for gram in grams:
-                    self.bigram_index.setdefault(gram, []).append(k)
-        counts = Counter(k for gram in _addition_bigrams(text) for k in self.bigram_index.get(gram, ()))
-        covered = sorted(k for k, n in counts.items() if n / float(self.bigram_sizes[k]) >= 0.4)
-        self.covered_cache[text] = covered
-        self.joined_lines[text] = [self.bodies[0][k].line for k in covered]
-        return covered
-
-def _addition_state_risks(doc, group):
-    out = []
-    for i, body in enumerate(group.bodies[0]):
-        j = group.pairs[0].get(i)
-        if not body.text or (j is not None and body.text == group.bodies[1][j].text):
-            continue
-        if any(r['old_line'] == body.line and normalize(r['old'] or '') == normalize(body.raw)
-               for r in doc.by_kind.get('negation', ())):
-            continue
-        if any(_same_review_sentence(body, r) and any(m['kind'] in ('推量', '意見') for m in r['detail'].get('added', []))
-               for r in doc.same_sentence('sentence_type', body) if r['subkind'] == 'marks'):
-            continue
-        lost = []
-        for family, name, pos, word in doc.state_words(body.text):
-            topic = _addition_topic(body.text, pos)
-            near = group.context(1, j)
-            if any(doc.state_kept(family, word, group.bodies[1][k].text)
-                   and (k == j or _addition_on_topic(topic, group.bodies[1][k].text)) for k in near):
-                continue
-            if doc.counts[1][family] >= doc.counts[0][family] and any(
-                    doc.state_kept(family, word, b.text) and _addition_on_topic(topic, b.text) for b in doc.bodies[1]):
-                continue
-            lost.append((family, word))
-        if lost:
-            steps = [step for r in doc.same_sentence('certainty_review', body) for step in r['detail']['steps']]
-            out.append(group.risk('state', 'lost', i, j, {
-                'words': [w for _, w in lost], 'families': sorted({f for f, _ in lost}), 'certainty_steps': steps}))
-    return out
 
 def _addition_promise_risk(doc, group, i, j):
     body = group.bodies[1][j]
@@ -792,17 +614,6 @@ def _addition_promise_risk(doc, group, i, j):
             'phrases': [body.text[pos:pos + max(len(key), 2) + 6] for _, _, key, pos, _ in weak],
             'names': [name for _, name, _, _, _ in weak]}))
     return out
-
-def _addition_cancel(group, context, sub, part, paired):
-    for k in context:
-        preds = [(n, stem) for n, stem in enumerate(group.future[k])]
-        if sub == 'guarantee':
-            preds += [(len(group.future[k]) + n, stem) for n, stem in enumerate(group.negative[k])]
-        for n, stem in preds:
-            if n not in group.used_preds[k] and (k == paired or _addition_same_act(stem, part)):
-                group.used_preds[k].add(n)
-                return True
-    return False
 
 def _addition_claim_risks(doc, group, i, j):
     body = group.bodies[1][j]
@@ -1420,7 +1231,8 @@ def check(orig, rw, doc_type=None):
 
 
 def _mini_args(argv):
-    values, as_json, i = {}, False, 0
+    """(原文, 最終稿, --json, --help) を返す。--stdin なら原文と最終稿は None。"""
+    values, as_json, use_stdin, i = {}, False, False, 0
     if "-h" in argv or "--help" in argv:
         return None, None, False, True
     while i < len(argv):
@@ -1428,6 +1240,8 @@ def _mini_args(argv):
         name, eq, value = arg.partition("=")
         if arg == "--json":
             as_json = True
+        elif arg == "--stdin":
+            use_stdin = True
         elif name in ("--source", "--final"):
             if not eq:
                 if i + 1 >= len(argv):
@@ -1442,29 +1256,95 @@ def _mini_args(argv):
         else:
             raise ValueError("使えない引数です: {}".format(arg))
         i += 1
+    if use_stdin:
+        if values:
+            raise ValueError("--stdin と --source、--final は一緒に使えません。")
+        return None, None, as_json, False
     if "--source" not in values or "--final" not in values:
-        raise ValueError("--source と --final の両方を指定してください。")
+        raise ValueError("--source と --final の両方を指定してください（または --stdin）。")
     if values["--source"] == "-" and values["--final"] == "-":
         raise ValueError("--source と --final の両方を標準入力（-）にはできません。片方はファイルで渡してください。")
     return values["--source"], values["--final"], as_json, False
 
 
-def _mini_read(path):
+def _mini_outside(path):
+    """作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読まない。読まないなら理由を返す。"""
+    try:
+        rel = _mini_os.path.relpath(_mini_os.path.realpath(path), _mini_os.path.realpath(_mini_os.getcwd()))
+    except (OSError, ValueError):
+        rel = _mini_os.pardir
+    parts = rel.split(_mini_os.sep)
+    if parts[0] == _mini_os.pardir or _mini_os.path.isabs(rel):
+        return "{} は作業フォルダの外にあるので読みません。--stdin で渡してください。".format(path)
+    if rel != _mini_os.curdir and any(part.startswith(".") for part in parts):
+        return "{} は点で始まる名前のファイルかフォルダの中にあるので読みません。--stdin で渡してください。".format(path)
+    return None
+
+
+def _mini_bytes(path):
     try:
         if path == "-":
             stream = _mini_sys.stdin
             if stream is None:
                 raise ValueError("標準入力を読めません（標準入力がありません）。")
             buffer = getattr(stream, "buffer", None)
-            data = buffer.read() if buffer is not None else stream.read()
-        else:
-            with open(path, "rb") as handle:
-                data = handle.read()
+            return buffer.read() if buffer is not None else stream.read()
+        problem = _mini_outside(path)
+        if problem:
+            raise ValueError(problem)
+        with open(path, "rb") as handle:
+            return handle.read()
+    except OSError as error:
+        raise ValueError("{} を開けません（{}）。".format(path, getattr(error, "strerror", None) or error)) from None
+
+
+def _mini_text(path, data):
+    try:
         return decode_source(data)[0]
     except UnicodeDecodeError:
         raise ValueError("{} を UTF-8 として読めません。".format("標準入力" if path == "-" else path)) from None
-    except OSError as error:
-        raise ValueError("{} を開けません（{}）。".format(path, getattr(error, "strerror", None) or error)) from None
+
+
+_MINI_MARKS = {b"<<<yomiyasu:original>>>": "original", b"<<<yomiyasu:final>>>": "final"}
+_MINI_EOL = re.compile(b"\r\n|\r|\n")
+
+
+def _mini_split(data):
+    """--stdin の本文を、本体の run --stdin と同じ区切りの行で原文と最終稿に分ける（資料は受け取らない）。
+    各部分は区切りの行の次のバイトから、次の区切りの行の前まで（行末の改行を含む）。先頭の BOM は1つ外す。"""
+    if isinstance(data, str):
+        data = data.encode("utf-8")
+    if data.startswith(b"\xef\xbb\xbf"):
+        data = data[3:]
+    parts, role, position, number, problem = {}, None, 0, 0, None
+    while position < len(data) and problem is None:
+        match = _MINI_EOL.search(data, position)
+        end = len(data) if match is None else match.end()
+        bare = data[position:len(data) if match is None else match.start()]
+        number += 1
+        name = _MINI_MARKS.get(bare)
+        text = bare.decode("utf-8", "replace")
+        if name is not None:
+            if name in parts:
+                problem = "{} の行が2つ以上あります".format(text)
+            parts[name], role = [end, end], name
+        elif text.strip().lower().startswith("<<<yomiyasu:"):
+            problem = ("{}行目の「{}」が区切りの行と一字一句同じではありません。区切りは原文と最終稿の2つだけで、資料は渡せません。"
+                       "本文にこの形の行があるときは、ファイルにして --source と --final で渡してください").format(number, text[:60])
+        elif role is None:
+            if bare.strip():
+                problem = "空白以外の最初の行が区切りの行ではありません"
+        else:
+            parts[role][1] = end
+        position = end
+    if problem is None:
+        missing = [mark.decode("ascii") for mark, name in _MINI_MARKS.items() if name not in parts]
+        if missing:
+            problem = "{} の行がありません".format("と".join(missing))
+    if problem:
+        raise ValueError("--stdin の本文の区切りが正しくありません（{}）。行全体が区切りになるように、次の形で渡してください。\n"
+                         "<<<yomiyasu:original>>>\n（書き直す前の原文）\n<<<yomiyasu:final>>>\n（最終稿）".format(problem))
+    return tuple(_mini_text("-", data[parts[name][0]:parts[name][1]]) for name in ("original", "final"))
 
 
 def main(argv=None):
@@ -1475,7 +1355,10 @@ def main(argv=None):
         if wants_help:
             _mini_print(_MINI_USAGE)
             return 0
-        orig, rw = _mini_read(source), _mini_read(final)
+        if source is None:
+            orig, rw = _mini_split(_mini_bytes("-"))
+        else:
+            orig, rw = _mini_text(source, _mini_bytes(source)), _mini_text(final, _mini_bytes(final))
     except ValueError as error:
         return _mini_not_run("input", str(error), as_json)
     try:
@@ -1494,7 +1377,8 @@ def main(argv=None):
                      "確かめる場所の一覧で、意味が変わったという判定でも、同じだという証明でもありません。"]
             lines.append(_risk_section(result) or "■ 意味が変わる恐れ: なし")
             lines.extend(_rule_lines(dict(result, structure=[]), rewritten_only=False))
-            text = "\n".join(lines + [status])
+            # 本体の文の「--fail-on」は本体の CLI の名前。mini では同じ数を状態の行の counted= に出す
+            text = "\n".join(lines + [status]).replace("--fail-on には数えません。", "状態の行の counted= には数えません。")
     except Exception as error:
         return _mini_not_run("check_error", "検査を最後まで実行できませんでした（{}: {}）。".format(
             type(error).__name__, error), as_json)

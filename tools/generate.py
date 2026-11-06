@@ -31,6 +31,7 @@
   include ["scripts.json"]（同じフォルダの表を読み込む。source と version が同じでなければ止める）、
   front_matter {name, description {text, text_sha256, from}, license "MIT",
                 allowed_tools [...]（省略可。`Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/<名前>.py *)` の形の並び。
+                スクリプトのあとに引数の語を並べてよく、最後の「 *」は省ける。
                 本体と同じく license のあとに allowed-tools の1行として、空白でつないで書く。指すスクリプトは
                 配る一式にあること）}、
   documents [{output "SKILL.md" など, id（省略可）, parts [...]}]、
@@ -54,7 +55,8 @@ part（どれも id を持つ。表の中で重ならない）:
   rewritten        text（extract/rewritten/<id>.md）、text_sha256、from [{source, heading か region, selector, sha256}]。
   own              text（extract/own/<id>.md）、text_sha256、reason。
   どの part にも note と class（A、A*、B、C などの分類）と drop_with [id ...]（一緒に外す id）を書ける。
-  part の文は末尾の空行を落として改行1つで終える。part どうしは空行1つでつなぐ。
+  part の文は末尾の空行を落として改行1つで終える。part どうしは空行1つでつなぐ。join "tight" の part は
+  空行を挟まずに前の part の次の行から始める（番号付きの並びを部品で分けたときなど）。
 
 scripts.json（format "yomiyasu-mini-scripts"、format_version 1、version、source、scripts [...]）の extract:
   {kind "extract", id, modules [{name, source}]（依存される側を先に書く）, roots [{module, name}],
@@ -122,7 +124,9 @@ SCOPE_NODES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
 COMP_NODES = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 MAIN_TOOLS = ("yomiyasu_lint", "yomiyasu_diff", "yomiyasu_check", "yomiyasu_hook")
 # front matter の allowed-tools の1項目（本体 SKILL.md と同じ形）。2つ目の組がスクリプトのパス
-ALLOWED_TOOL_RE = re.compile(r"^Bash\((python3|python|py -3) \$\{CLAUDE_SKILL_DIR\}/(scripts/[A-Za-z0-9_.-]+\.py) \*\)$")
+# allowed-tools の1つ。スクリプトのあとに引数の語（英数字と . _ = -）を並べてよく、最後の「 *」は省ける（狭めた許しも書ける）
+ALLOWED_TOOL_RE = re.compile(r"^Bash\((python3|python|py -3) \$\{CLAUDE_SKILL_DIR\}/(scripts/[A-Za-z0-9_.-]+\.py)"
+                             r"(?: [A-Za-z0-9_.=-]+)*(?: \*)?\)$")
 
 
 def _load_limits():
@@ -1237,7 +1241,8 @@ class Generator:
             m = ALLOWED_TOOL_RE.match(item)
             if not m:
                 r.stop("FORMAT  front_matter の allowed_tools の「{}」が「Bash(python3 ${{CLAUDE_SKILL_DIR}}/scripts/"
-                       "<名前>.py *)」の形ではありません（使えるのは python3、python、py -3）。".format(item))
+                       "<名前>.py *)」の形ではありません（使えるのは python3、python、py -3。スクリプトのあとに英数字と . _ = - の"
+                       "引数を並べてよく、最後の「 *」は省ける）。".format(item))
                 continue
             if item in out:
                 r.stop("FORMAT  front_matter の allowed_tools に「{}」が2回あります。".format(item))
@@ -1262,7 +1267,7 @@ class Generator:
         r = self.report
         label = "{} part {} {}".format(out, i, part.get("id"))
         kind = part.get("kind")
-        common = {"kind", "id", "note", "class", "reason", "drop_with"}
+        common = {"kind", "id", "note", "class", "reason", "drop_with", "join"}
         select_keys = {"source", "heading", "region", "selector", "scope", "sha256"}
         allowed = {
             "verbatim": common | select_keys,
@@ -1406,16 +1411,21 @@ class Generator:
                     continue
                 if self.dropped(part):
                     continue
+                if part.get("join", "tight") != "tight":
+                    r.stop("FORMAT  {} part {} {} の join は \"tight\" にしてください（書かなければ空行1つでつなぐ）。".format(
+                        out, i, part.get("id")))
+                    continue
                 text = self.build_part(out, i, part)
                 if text is not None:
-                    texts.append(text)
+                    texts.append((text, "join" in part))
             if not texts:
                 if self.args.measure_variant and out != "SKILL.md":
                     r.note("{} の part をすべて外したので、このファイルは作りません".format(out))
                     continue
                 r.stop("FORMAT  {} に残る part がありません。".format(out))
                 continue
-            body = "\n".join(texts)
+            # part どうしは空行1つでつなぐ。join "tight" の part は前の part のすぐ次の行から始める
+            body = "".join(("" if tight or k == 0 else "\n") + text for k, (text, tight) in enumerate(texts))
             if out == "SKILL.md" and fm is not None:
                 body = fm + "\n" + body
             outputs.append((out, body))

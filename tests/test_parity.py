@@ -30,6 +30,9 @@ REPO = Path(__file__).resolve().parents[1]
 MAIN = Path(os.environ.get("YOMIYASU_MAIN") or REPO / "_main").resolve()
 MINI_SCRIPTS = Path(os.environ.get("YOMIYASU_MINI_SCRIPTS") or REPO / "skills" / "yomiyasu-mini" / "scripts").resolve()
 MAIN_SCRIPTS = MAIN / "skills" / "yomiyasu" / "scripts"
+# CLI の試験は本体の tests/corpus を作業フォルダにして、組を相対のパスで渡す（mini_check は作業フォルダの外を読まない）
+CORPUS = MAIN / "tests" / "corpus"
+NOT_RUN_INPUT = "yomiyasu-mini-check: not_run reason=input"
 REQUIRE = os.environ.get("YOMIYASU_REQUIRE_MAIN") == "1"
 KEYS = ("meaning_risks", "markers", "new_words", "lost_words", "type_changes")
 
@@ -179,9 +182,9 @@ class CorpusParity(unittest.TestCase):
                 orig, orig_info, _ = main._read_input(str(source))
                 rw, rw_info, _ = main._read_input(str(final))
                 want, counted = _main_values(main, orig, rw, None, main._encoding_notes(orig_info, rw_info))
-                run = subprocess.run([sys.executable, "-I", "-B", str(script), "--source", str(source), "--final", "-",
-                                      "--json"], input=final.read_bytes(), capture_output=True, timeout=120,
-                                     cwd=tempfile.gettempdir())
+                run = subprocess.run([sys.executable, "-I", "-B", str(script), "--source", os.path.relpath(str(source), str(CORPUS)),
+                                      "--final", "-", "--json"], input=final.read_bytes(), capture_output=True, timeout=120,
+                                     cwd=str(CORPUS))
                 self.assertEqual(run.returncode, 0, run.stdout.decode("utf-8", "replace")[-500:])
                 got = json.loads(run.stdout.decode("utf-8"))
                 self.assertEqual(got["status"], "ran")
@@ -192,6 +195,29 @@ class CorpusParity(unittest.TestCase):
                 self.assertEqual(got["status_line"], "yomiyasu-mini-check: ran version={} base={}@{} meaning_risk={} "
                                  "counted={}".format(got["version"], got["source"]["tag"], got["source"]["commit"][:7],
                                                      len(want["meaning_risks"]), counted))
+
+
+    def test_corpus_pairs_stdin(self):
+        # --stdin（本体の run --stdin と同じ区切りの行）で原文と最終稿を1つの標準入力にまとめても、本体と同じ値になる。
+        # 原文の部分は最終稿の区切りの行の前まで（行末の改行を含む）なので、改行で終わらない原文には改行を1つ足して渡し、
+        # 本体にも同じバイト列を渡して比べる。
+        main = _STATE["main"]
+        script = MINI_SCRIPTS / "mini_check.py"
+        for source, final in corpus_pairs():
+            with self.subTest(pair=final.name):
+                src, fin = source.read_bytes(), final.read_bytes()
+                if not src.endswith(b"\n"):
+                    src += b"\n"
+                want, counted = _main_values(main, main.decode_source(src)[0], main.decode_source(fin)[0], None)
+                data = b"<<<yomiyasu:original>>>\n" + src + b"<<<yomiyasu:final>>>\n" + fin
+                run = subprocess.run([sys.executable, "-I", "-B", str(script), "--stdin", "--json"], input=data,
+                                     capture_output=True, timeout=120, cwd=tempfile.gettempdir())
+                self.assertEqual(run.returncode, 0, run.stdout.decode("utf-8", "replace")[-500:])
+                got = json.loads(run.stdout.decode("utf-8"))
+                self.assertEqual(got["status"], "ran")
+                for key in KEYS:
+                    self.assertEqual(_dump(got[key]), _dump(json.loads(_dump(want[key]))), key)
+                self.assertEqual(got["counted"], counted)
 
 
 @unittest.skipIf(os.environ.get("YOMIYASU_PARITY_HARVEST") == "0", "YOMIYASU_PARITY_HARVEST=0")
@@ -228,24 +254,25 @@ class CliStatus(unittest.TestCase):
 
     def run_cli(self, script, *args, stdin=b""):
         run = subprocess.run([sys.executable, "-I", "-B", str(script)] + list(args), input=stdin, capture_output=True,
-                             timeout=120, cwd=tempfile.gettempdir())
+                             timeout=120, cwd=str(CORPUS))
         return run.returncode, run.stdout.decode("utf-8").splitlines()
 
     def test_status_lines(self):
-        source, final = corpus_pairs()[0]
-        code, lines = self.run_cli(MINI_SCRIPTS / "mini_check.py", "--source", str(source), "--final", str(final))
+        source, final = (os.path.relpath(str(path), str(CORPUS)) for path in corpus_pairs()[0])
+        code, lines = self.run_cli(MINI_SCRIPTS / "mini_check.py", "--source", source, "--final", final)
         self.assertEqual(code, 0)
         self.assertRegex(lines[1], r"^yomiyasu-mini-check: ran version=\S+ base=\S+@[0-9a-f]{7} meaning_risk=\d+ counted=\d+$")
         self.assertEqual(lines[-1], lines[1])
         code, lines = self.run_cli(MINI_SCRIPTS / "mini_check.py", "--help")
         self.assertEqual(code, 0)
         self.assertFalse([line for line in lines if line.startswith("yomiyasu-mini-check:")])
+        self.assertTrue([line for line in lines if "--stdin" in line])
         code, lines = self.run_cli(MINI_SCRIPTS / "mini_check.py", "--source", "-", "--final", "-")
         self.assertEqual((code, lines[1], lines[-1]), (2, "yomiyasu-mini-check: not_run reason=input",
                                                        "yomiyasu-mini-check: not_run reason=input"))
 
     def test_missing_or_broken_part(self):
-        source, final = corpus_pairs()[0]
+        source, final = (os.path.relpath(str(path), str(CORPUS)) for path in corpus_pairs()[0])
         parts = sorted(path.name for path in MINI_SCRIPTS.glob("mini_*.py") if path.name != "mini_check.py")
         self.assertTrue(parts)
         for name, broken in [(parts[0], None), (parts[-1], b"def broken(:\n")]:
@@ -257,7 +284,7 @@ class CliStatus(unittest.TestCase):
                         handle.write(broken)
                 else:
                     (folder / name).unlink()
-                code, lines = self.run_cli(folder / "mini_check.py", "--source", str(source), "--final", str(final))
+                code, lines = self.run_cli(folder / "mini_check.py", "--source", source, "--final", final)
                 self.assertEqual((code, lines[1], lines[-1]), (3, "yomiyasu-mini-check: not_run reason=check_error",
                                                                "yomiyasu-mini-check: not_run reason=check_error"))
                 self.assertFalse(list(folder.rglob("__pycache__")))
@@ -266,6 +293,118 @@ class CliStatus(unittest.TestCase):
         for path in sorted(MINI_SCRIPTS.glob("*.py")):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("yomiyasu-check: ", text, path.name)
+
+
+class CliInput(unittest.TestCase):
+    """--stdin の区切りと、読むファイルの場所（作業フォルダの中だけ。点で始まる名前のファイルとフォルダの中は読まない）。"""
+
+    ORIG = "新しい枕は首の疲れに配慮した形です。この設定で通知を止めることができます。\n".encode("utf-8")
+    FINAL = "新しい枕は首の疲れを軽減します。この設定で通知を止めます。\n".encode("utf-8")
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.work = self.root / "work"
+        self.work.mkdir()
+        (self.work / "o.md").write_bytes(self.ORIG)
+        (self.work / "f.md").write_bytes(self.FINAL)
+
+    def run_cli(self, *args, stdin=b""):
+        run = subprocess.run([sys.executable, "-I", "-B", str(MINI_SCRIPTS / "mini_check.py")] + list(args), input=stdin,
+                             capture_output=True, timeout=120, cwd=str(self.work))
+        return run.returncode, run.stdout.decode("utf-8")
+
+    def assertNotRunInput(self, code, out, *needles):
+        lines = out.splitlines()
+        self.assertEqual((code, lines[1], lines[-1]), (2, NOT_RUN_INPUT, NOT_RUN_INPUT), out)
+        for needle in needles:
+            self.assertIn(needle, out)
+
+    def test_files_in_the_working_folder(self):
+        before = sorted(p.name for p in self.work.iterdir())
+        code, out = self.run_cli("--source", "o.md", "--final", "f.md")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out.splitlines()[1], r" meaning_risk=2 counted=0$")
+        # 作業フォルダの中なら、絶対パスと .. を含むパスも読む
+        (self.work / "sub").mkdir()
+        for source in (str(self.work / "o.md"), "sub/../o.md"):
+            with self.subTest(source=source):
+                self.assertEqual(self.run_cli("--source", source, "--final", "f.md"), (0, out))
+        # 何も書かない
+        self.assertEqual(sorted(p.name for p in self.work.iterdir()), before + ["sub"])
+        self.assertEqual(list((self.work / "sub").iterdir()), [])
+
+    def test_outside_and_dot_paths_are_not_read(self):
+        outside = self.root / "outside.md"
+        outside.write_bytes(self.ORIG)
+        (self.work / ".hidden").mkdir()
+        (self.work / ".hidden" / "o.md").write_bytes(self.ORIG)
+        (self.work / ".o.md").write_bytes(self.ORIG)
+        cases = [(str(outside), "作業フォルダの外"), ("../outside.md", "作業フォルダの外"),
+                 (".hidden/o.md", "点で始まる"), (".o.md", "点で始まる")]
+        try:
+            (self.work / "link.md").symlink_to(outside)
+            cases.append(("link.md", "作業フォルダの外"))
+        except (OSError, NotImplementedError):
+            pass   # シンボリックリンクを作れない環境（権限のない Windows など）
+        for path, needle in cases:
+            for side in ("--source", "--final"):
+                with self.subTest(path=path, side=side):
+                    args = (["--source", path, "--final", "f.md"] if side == "--source"
+                            else ["--source", "o.md", "--final", path])
+                    code, out = self.run_cli(*args)
+                    self.assertNotRunInput(code, out, needle, "--stdin で渡してください")
+
+    def test_stdin_form_gives_the_same_values_as_files(self):
+        data = b"<<<yomiyasu:original>>>\n" + self.ORIG + b"<<<yomiyasu:final>>>\n" + self.FINAL
+        variants = {"LF": (data, self.ORIG, self.FINAL),
+                    "CRLF": (data.replace(b"\n", b"\r\n"), self.ORIG.replace(b"\n", b"\r\n"),
+                             self.FINAL.replace(b"\n", b"\r\n")),
+                    "BOM と前の空行": (b"\xef\xbb\xbf\n \n" + data, self.ORIG, self.FINAL),
+                    "最終稿が先": (b"<<<yomiyasu:final>>>\n" + self.FINAL + b"<<<yomiyasu:original>>>\n" + self.ORIG,
+                                   self.ORIG, self.FINAL)}
+        for name, (stdin, orig, final) in variants.items():
+            with self.subTest(variant=name):
+                (self.work / "a.md").write_bytes(orig)
+                (self.work / "b.md").write_bytes(final)
+                code, want = self.run_cli("--source", "a.md", "--final", "b.md", "--json")
+                self.assertEqual(code, 0, want)
+                code, got = self.run_cli("--stdin", "--json", stdin=stdin)
+                self.assertEqual(code, 0, got)
+                self.assertEqual(json.loads(got), json.loads(want))
+                code, text = self.run_cli("--stdin", stdin=stdin)
+                self.assertEqual((code, text), (0, self.run_cli("--source", "a.md", "--final", "b.md")[1]))
+
+    def test_stdin_errors(self):
+        good = b"<<<yomiyasu:original>>>\nA\n<<<yomiyasu:final>>>\nB\n"
+        cases = {
+            "<<<yomiyasu:final>>> の行がありません": b"<<<yomiyasu:original>>>\nA\n",
+            "<<<yomiyasu:original>>> の行がありません": b"<<<yomiyasu:final>>>\nB\n",
+            "<<<yomiyasu:final>>> の行が2つ以上あります": good + b"<<<yomiyasu:final>>>\nC\n",
+            "空白以外の最初の行が区切りの行ではありません": b"A\n" + good,
+            "3行目の「<<<yomiyasu:final>>> 」が区切りの行と一字一句同じではありません": good.replace(
+                b"<<<yomiyasu:final>>>", b"<<<yomiyasu:final>>> "),
+            "資料は渡せません": b"<<<yomiyasu:original>>>\nA\n<<<yomiyasu:material>>>\nM\n<<<yomiyasu:final>>>\nB\n",
+            "の行がありません": b"",
+        }
+        for needle, data in cases.items():
+            with self.subTest(needle=needle):
+                code, out = self.run_cli("--stdin", stdin=data)
+                self.assertNotRunInput(code, out, needle, "<<<yomiyasu:original>>>\n（書き直す前の原文）")
+        for args in (["--stdin", "--source", "o.md"], ["--stdin", "--final", "-"]):
+            with self.subTest(args=args):
+                code, out = self.run_cli(*args, stdin=good)
+                self.assertNotRunInput(code, out, "--stdin と --source、--final は一緒に使えません。")
+        code, out = self.run_cli("--stdin", "--json", stdin=b"")
+        self.assertEqual((code, json.loads(out)["status_line"]), (2, NOT_RUN_INPUT))
+
+    def test_text_output_names_counted_instead_of_fail_on(self):
+        # 能力の言い方が消えた候補と、原文にない「〜します」の候補。本体の文は「--fail-on には数えません。」
+        code, out = self.run_cli("--source", "o.md", "--final", "f.md")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.count("状態の行の counted= には数えません。"), 2, out)
+        self.assertNotIn("--fail-on", out)
 
 
 if __name__ == "__main__":

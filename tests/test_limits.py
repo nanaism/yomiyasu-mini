@@ -77,6 +77,16 @@ class LimitValuesTest(unittest.TestCase):
             "90,000": dict(base, **{"scripts/a.py": b"#" * 90001}),
             "socket": dict(base, **{"scripts/a.py": b"import socket\n"}),
             "subprocess": dict(base, **{"scripts/a.py": b"from subprocess import run\n"}),
+            "shutil": dict(base, **{"scripts/a.py": b"import shutil\n"}),
+            "os.system": dict(base, **{"scripts/a.py": b"import os\nos.system('echo hi')\n"}),
+            "os.remove": dict(base, **{"scripts/a.py": b"import os as o\no.remove('p')\n"}),
+            "os.execv": dict(base, **{"scripts/a.py": b"import os\nos.execv('a', ['a'])\n"}),
+            "from os import replace": dict(base, **{"scripts/a.py": b"from os import replace\n"}),
+            "open（モード w）": dict(base, **{"scripts/a.py": b"open('cache.txt', 'w')\n"}),
+            "open（モード r+b）": dict(base, **{"scripts/a.py": b"open('x', mode='r+b')\n"}),
+            "open（モードが定数でない）": dict(base, **{"scripts/a.py": b"m = 'a'\nopen('x', m)\n"}),
+            "__import__": dict(base, **{"scripts/a.py": b"__import__('subprocess')\n"}),
+            "import_module": dict(base, **{"scripts/a.py": b"import importlib\nimportlib.import_module('subprocess')\n"}),
             "読めません": dict(base, **{"scripts/a.py": b"def (:\n"}),
             "25,000,000": dict(base, **{"big.txt": b"x" * 25000001}),
             "100,000": dict(base, **{"references/rules.md": b"x" * 100001}),
@@ -88,9 +98,13 @@ class LimitValuesTest(unittest.TestCase):
         self.assertTrue(limits.files_problems({"a.md": b"x"}, "yomiyasu-mini"))
         self.assertTrue(limits.files_problems(base, "yomiyasu-mini", 3, True))
         self.assertTrue(limits.files_problems(base, "yomiyasu-mini", 1, False))
+        # 351個では、Copilot Cowork の20個の上限の行にも「350」が入るので、Microsoft の上限の行だけを探す
         many = dict(base, **{"f{}.txt".format(i): b"x" for i in range(349)})
-        self.assertTrue(any("350" in p for p in limits.files_problems(many, "yomiyasu-mini")))
+        self.assertTrue(any("ファイルが 351個あり、上限の 350個" in p for p in limits.files_problems(many, "yomiyasu-mini")))
         self.assertEqual(limits.files_problems({"SKILL.md": base["SKILL.md"], "scripts/a.py": b"import json\n"}, "yomiyasu-mini"), [])
+        # 読むだけの open と os.path は使ってよい
+        reading = b"import os\nwith open(os.path.join('a', 'b'), 'rb') as h:\n    h.read()\nopen('c')\nos.getcwd()\n"
+        self.assertEqual(limits.files_problems({"SKILL.md": base["SKILL.md"], "scripts/a.py": reading}, "yomiyasu-mini"), [])
         self.assertEqual(limits.files_problems(dict(base, **{"references/rules.md": b"x" * 100000}), "yomiyasu-mini"), [])
         # スキルの名前を None にすれば、SKILL.md の name は形だけを確かめる。
         self.assertEqual(limits.files_problems(base, None), [])

@@ -11,11 +11,11 @@
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "69841b8672f050eb0496ebac6c458d903a55bcf5143e414cdce97202bdd8dcb8"
+      "sha256": "d7cf3f536b68dde35fd51daa868be79b891b59f3559dfbb551d581242f29a94e"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "5b47d8f3bfdf6079b39d758698d20da97c9a1e90f22f6320f7946b81c8ce9753"
+      "sha256": "c5c20cec51e54fab629ad044f3b02c68e6a150c7f0959cb9af96d0e4beb709b2"
     }
   ],
   "files": [
@@ -27,9 +27,9 @@
     },
     {
       "path": "skills/yomiyasu-mini/SKILL.md",
-      "bytes": 39772,
-      "chars": 15036,
-      "sha256": "374f2dff653d8719f8cbfcdf7a81cdafbf846db77be1fcbad2211bcbdbf27751"
+      "bytes": 40188,
+      "chars": 15204,
+      "sha256": "a90db3d2d5b0c0bd5acef9485bceca1d968389ff74be67b8198a88ef97bbd161"
     },
     {
       "path": "skills/yomiyasu-mini/references/audience.md",
@@ -57,21 +57,21 @@
     },
     {
       "path": "skills/yomiyasu-mini/references/fact-recovery-details.md",
-      "bytes": 15135,
-      "chars": 5947,
-      "sha256": "9fb8d428f7531beb6ce1d83884fa72e3652b862b3bf73cf61edf28a8817dfcd7"
+      "bytes": 15148,
+      "chars": 5958,
+      "sha256": "28c7ac538fa96c02ddd604175fe498ec98fdf7d599c3980345a257405de3aa2b"
     },
     {
       "path": "skills/yomiyasu-mini/references/fact-recovery.md",
-      "bytes": 16674,
-      "chars": 6130,
-      "sha256": "ef91e8a826ae56bd7939a226a8682eee2cd12c4c049d7521a1554e88d542fb87"
+      "bytes": 16716,
+      "chars": 6160,
+      "sha256": "8f6910d92e239fe4a65522c6cf9919a4710c81168cbdae9d3bfe3eac351a17db"
     },
     {
       "path": "skills/yomiyasu-mini/references/gemini-syntax.md",
-      "bytes": 58018,
-      "chars": 21348,
-      "sha256": "fc9c7a9d1e52199ec9d932841433d10cef04131be5895fa8cee51d0bebd0b6c0"
+      "bytes": 58012,
+      "chars": 21346,
+      "sha256": "604ccd35b066e41fc5a03bc19c8cce575890aee6fcd9340c15abdab1d8831830"
     },
     {
       "path": "skills/yomiyasu-mini/references/persona.md",
@@ -87,9 +87,9 @@
     },
     {
       "path": "skills/yomiyasu-mini/references/review-points.md",
-      "bytes": 14460,
-      "chars": 5228,
-      "sha256": "b0c43906fc13cb37dec199eb379c9625a0a9d65047e7aeb800bf99bc71277407"
+      "bytes": 14741,
+      "chars": 5363,
+      "sha256": "73310f67d5cf80d0eac86aac481c4f38fb1d7f4683b3e0e036b4fad105be583b"
     },
     {
       "path": "skills/yomiyasu-mini/references/slop-catalog.md",
@@ -99,27 +99,27 @@
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
-      "bytes": 88177,
-      "chars": 75590,
-      "sha256": "92003ba1c132cb956f7c429fd9c12d81e20803388fa3199ea5ff89a05a7e0867"
+      "bytes": 82553,
+      "chars": 69986,
+      "sha256": "0c97edbd82bd9f2467af95ea23568b3acd1a0fa9ed3f8324245842e217951454"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
-      "bytes": 82556,
-      "chars": 80342,
-      "sha256": "4eff3544580958a68fc1743a22859c29292e28393fcc2959fd28d6419b84bc50"
+      "bytes": 82711,
+      "chars": 80471,
+      "sha256": "de6082075b98cad4ff91bb8981c92d9cd99f5b9dabcddcbb5b743699cd2246d0"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
-      "bytes": 80090,
-      "chars": 73246,
-      "sha256": "a9a1a3614497f6caba592a4ad4324f9f393295bdbbe75084e3b7ef9fb25f4635"
+      "bytes": 86751,
+      "chars": 79619,
+      "sha256": "e46c5d975a73fc7e503c59ceb3eb61ed93d9a5abd3433a52e77fb95ce4d2af81"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_3.py",
-      "bytes": 82778,
-      "chars": 68004,
-      "sha256": "2818de11244f42ebd41cd7ee6b4179fbc5aa9a44f1034d865b86ef29191d2564"
+      "bytes": 86283,
+      "chars": 70603,
+      "sha256": "c661f58785cbf61a3d68449c83cefa22ed5ea57d9b0379936374798c01a1670c"
     }
   ],
   "provenance": [
@@ -159,7 +159,7 @@
       "kind": "own",
       "id": "intro",
       "text": "extract/own/intro.md",
-      "text_sha256": "8cfe8edd59c2e5b75e50f2ce8dfa3ac879235bace59e9515e9edbfb9f9557d1a",
+      "text_sha256": "c40a5e2aca1ed35101422013db3418b91e0a03dd9ec5b253e7b2f52aff68e56f",
       "reason": "mini が何か、細部の場所、意味を守る規則を SKILL.md に置いていること（参照ファイルを読めないときもこのファイルで推敲できる）",
       "class": "own"
     },
@@ -651,6 +651,7 @@
       },
       "sha256": "8197812d49217a5c93ae261cd0963b5b809c798a0558f05e89f2b2a1b043df45",
       "class": "A",
+      "join": "tight",
       "note": "Step 2 の2から4。本体のまま"
     },
     {
@@ -694,7 +695,7 @@
       "kind": "rewritten",
       "id": "step3",
       "text": "extract/rewritten/step3.md",
-      "text_sha256": "bc252d04f3b32a298f72ea3afc22e3c4e5c67d25e93f86b91ceafedae661690b",
+      "text_sha256": "45374eccc198317e5d2e88d5f47fdcf1eefb36f404b84cd621684f8d0720ada1",
       "from": [
         {
           "source": "skills/yomiyasu/SKILL.md",
@@ -756,7 +757,7 @@
       "kind": "rewritten",
       "id": "step5",
       "text": "extract/rewritten/step5.md",
-      "text_sha256": "47a8f332ebe251a09ab4a9fbef51dba272b1b4c6046f2d6c330d01d0bfa5e440",
+      "text_sha256": "cb686f237402528ba107d7a91797c0ebd6bae1cdb69149f99b0ef66bb9bc0110",
       "from": [
         {
           "source": "skills/yomiyasu/SKILL.md",
@@ -844,6 +845,12 @@
           "new": "「yomiyasu-mini で整えた」",
           "count": 1,
           "note": "スキルの名前"
+        },
+        {
+          "old": "、not_allowed、check_error から選ぶ）",
+          "new": "、not_allowed、check_error から選ぶ。新規作成で mini_check を実行しなかったときは書かない）",
+          "count": 1,
+          "note": "新規作成で原文がないときは mini_check を実行しない（Step 3）"
         }
       ],
       "class": "A*",
@@ -2070,6 +2077,12 @@
           "new": "正しくても mini_check の「意味が変わる恐れ」に出る。",
           "count": 1,
           "note": "mini_check は本体の diff と同じ恐れを出す"
+        },
+        {
+          "old": "前の回の yomiyasu の最終稿と抜き書き（`.material.txt`。書き直す原稿を除く）",
+          "new": "前の回の yomiyasu と yomiyasu-mini の最終稿と、yomiyasu の抜き書き（`.material.txt`。どれも書き直す原稿を除く）",
+          "count": 1,
+          "note": "mini 自身の前の回の最終稿も使わない。抜き書きのファイルは本体だけが書く"
         }
       ],
       "class": "C",
@@ -2116,6 +2129,12 @@
           "new": "3行目の確度は資料の「かもしれない」と同じなので、そのままでよい。",
           "count": 1,
           "note": "mini_check は資料と照らさない"
+        },
+        {
+          "old": "yomiyasu の語（事実の穴、check、材料）",
+          "new": "yomiyasu の語（事実の穴、check、mini_check、材料）",
+          "count": 1,
+          "note": "mini の検査の名前も、書き手への問いに使わない"
         }
       ],
       "class": "C",
@@ -2244,9 +2263,9 @@
       "substitutions": [
         {
           "old": "yomiyasuの静的検査スクリプトは、確認した範囲のMarkdown構文を扱う限定的な検査であり、完全なCommonMarkやGFMのレンダラーではない。公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類の比較だけで完全な表示一致を保証するものではない。検査で指摘がないこと（PASS）も、あらゆる環境での完全な表示や文章の自然さ、意味の保持を保証するものではない。警告が出た太字を残す場合や修正案が不確かな場合は、",
-          "new": "公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類の比較だけで完全な表示一致を保証するものではない。修正案が不確かな場合は、",
+          "new": "公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類を比べるだけでは、表示が一致するとは限らない。修正案が不確かな場合は、",
           "count": 1,
-          "note": "mini には太字を調べる静的検査（本体の lint）がない"
+          "note": "mini には太字を調べる静的検査（本体の lint）がない。検査を主語にした文を外し、残る文は主語のない形に直した"
         },
         {
           "old": "（doc-types/promo.md）",
@@ -2450,6 +2469,12 @@
           "new": "mini_check では拾わない",
           "count": 1,
           "note": "mini の検査"
+        },
+        {
+          "old": "見直し候補にとどめる",
+          "new": "候補に出るが、状態の行の `counted=` には数えない",
+          "count": 2,
+          "note": "mini には見直し候補の行がない。本体の見直し候補は、mini_check では数えない候補として出る"
         }
       ],
       "class": "C",
@@ -2566,9 +2591,9 @@
         },
         {
           "old": "状態の行は `yomiyasu-check: not_run reason=no_python` にする。新規作成では diff の代わりに資料との照合を挙げる。",
-          "new": "状態の行は `yomiyasu-mini-check: not_run reason=no_python` にする（実行を断られたときは `reason=not_allowed`）。",
+          "new": "状態の行は `yomiyasu-mini-check: not_run reason=no_python` にする（実行を断られたときは `reason=not_allowed`）。新規作成では mini_check を実行しないので、「実行しなかった検査」を「mini_check（原文がないため）」にし、状態の行は書かない（SKILL.md「Step 3: 検査」）。",
           "count": 1,
-          "note": "mini_check の状態の行。新規作成では mini_check を実行しない"
+          "note": "mini_check の状態の行。新規作成では mini_check を実行せず、状態の行も書かない（SKILL.md の Step 3 と雛形）"
         }
       ],
       "class": "C",
@@ -2749,9 +2774,9 @@
       "outputs": [
         {
           "output": "scripts/mini_diff_1.py",
-          "bytes": 82556,
-          "units": 182,
-          "body_bytes": 79994,
+          "bytes": 82711,
+          "units": 184,
+          "body_bytes": 80147,
           "names": [
             "vis:_ASCII_PUNCT",
             "vis:_HTML_BLOCK_TAGS",
@@ -2787,6 +2812,8 @@
             "vis:decode_source",
             "vis:DOC_TYPES",
             "vis:_normalize_choice",
+            "vis:normalize_doc_type",
+            "diff:_END",
             "diff:_NORMALIZE_BOLD",
             "diff:_NORMALIZE_LIST",
             "diff:_NORMALIZE_HEADING",
@@ -2940,12 +2967,10 @@
         },
         {
           "output": "scripts/mini_diff_2.py",
-          "bytes": 80090,
-          "units": 167,
-          "body_bytes": 77328,
+          "bytes": 86751,
+          "units": 182,
+          "body_bytes": 84000,
           "names": [
-            "vis:normalize_doc_type",
-            "diff:_END",
             "diff:_TYPE_PATTERNS",
             "diff:TYPE_MARKERS",
             "diff:_TYPE_LITERALS",
@@ -3106,15 +3131,32 @@
             "diff:_qualifier_reach",
             "diff:_qualifier_states",
             "diff:_qualifier_change",
+            "diff:_qualifier_risks",
+            "diff:_BODY_SKIP_KINDS",
+            "diff:_BODY_MASK_KINDS",
             "diff:_K",
             "diff:_STIFF_KANJI",
+            "diff:_Body",
+            "diff:_Masker",
+            "diff:_CONTRAST",
+            "diff:_ZU_MARK",
+            "diff:_OKURI_MID",
+            "diff:_OKURI_TAIL",
+            "diff:_TOKEN_OKURI_MID",
+            "diff:_TOKEN",
+            "diff:CONTRAST_WEIGHTS",
+            "diff:_STOP_TOKENS",
             "diff:_ZU_PREV",
             "diff:_ZU_NEXT",
-            "diff:_negative_zu"
+            "diff:_CONTRAST_SKIP_KINDS",
+            "diff:_negative_zu",
+            "diff:_KATAKANA_HEAD",
+            "diff:_LATIN_HEAD",
+            "diff:_is_token"
           ],
           "bound": [
-            "mini_diff_1:DOC_TYPES",
             "mini_diff_1:_CHAR_ALIGN_LIMIT",
+            "mini_diff_1:_END",
             "mini_diff_1:_HALF_WIDTH",
             "mini_diff_1:_KeySet",
             "mini_diff_1:_UNITS",
@@ -3123,19 +3165,17 @@
             "mini_diff_1:_affix_ratio",
             "mini_diff_1:_common_affix",
             "mini_diff_1:_image_path_start",
-            "mini_diff_1:_normalize_choice",
             "mini_diff_1:_unit_pattern"
           ],
           "imports": []
         },
         {
           "output": "scripts/mini_diff_3.py",
-          "bytes": 82778,
-          "units": 172,
-          "body_bytes": 79862,
+          "bytes": 86283,
+          "units": 173,
+          "body_bytes": 83352,
           "names": [
             "diff:COUNTED_TYPES",
-            "diff:_qualifier_risks",
             "diff:BUILTIN_LISTS",
             "diff:_LIST_PATTERNS",
             "diff:_LIST_THIRD_COLUMN",
@@ -3149,24 +3189,12 @@
             "diff:_any_of",
             "diff:_list_problem_text",
             "diff:_load_list",
-            "diff:_BODY_SKIP_KINDS",
-            "diff:_BODY_MASK_KINDS",
-            "diff:_Body",
-            "diff:_Masker",
             "diff:_all_bodies",
-            "diff:_CONTRAST",
-            "diff:_ZU_MARK",
             "diff:_NOT_ONLY",
             "diff:_RHETORICAL",
             "diff:_SUBORDINATE",
             "diff:_CLAUSE_BREAK",
             "diff:_TOPIC",
-            "diff:_OKURI_MID",
-            "diff:_OKURI_TAIL",
-            "diff:_TOKEN_OKURI_MID",
-            "diff:_TOKEN",
-            "diff:CONTRAST_WEIGHTS",
-            "diff:_STOP_TOKENS",
             "diff:_NEG_AFTER",
             "diff:_DEMOTE_WORD",
             "diff:_OTHER_NOUN",
@@ -3184,7 +3212,6 @@
             "diff:_OTHER_OBJECT",
             "diff:_SWITCH_TO",
             "diff:_SWITCH_FROM",
-            "diff:_CONTRAST_SKIP_KINDS",
             "diff:_ALSO_AFTER",
             "diff:_COORD_AFTER",
             "diff:_COMPARE_CLAUSE",
@@ -3194,9 +3221,6 @@
             "diff:_WEIGHT_ONLY_CLAUSE",
             "diff:_neg_after",
             "diff:_clause_bounds",
-            "diff:_KATAKANA_HEAD",
-            "diff:_LATIN_HEAD",
-            "diff:_is_token",
             "diff:_ADJ_NOUN",
             "diff:_negated_tokens",
             "diff:_SHOWN_TAIL",
@@ -3266,6 +3290,7 @@
             "diff:_ADD_SEND_OFF_OBJECT",
             "diff:_ADD_DONE",
             "diff:_ADD_PROGRESSIVE",
+            "diff:_ADD_TOPIC_STOP",
             "diff:_ADD_APOLOGY",
             "diff:_ADD_ANY_NEG",
             "diff:_ADD_PERFORMATIVE",
@@ -3287,19 +3312,36 @@
             "diff:_ADD_E_ROW",
             "diff:_ADD_INTRANSITIVE_TAIL",
             "diff:_ADD_PAST_END",
+            "diff:_ADD_OLD_INTRANSITIVE",
+            "diff:_ADD_OLD_STATIVE",
             "diff:_ADD_PREVENT_ANY",
             "diff:_ADD_PREVENT_UNSETTLED",
             "diff:_ADD_PREVENT_ACT",
             "diff:_ADD_PREVENT_NOT_ACT",
+            "diff:_ADD_GUARANTEE_FAM",
             "diff:_ADD_CAUSAL",
             "diff:_ADD_CAUSAL_RX",
             "diff:_ADD_INQUIRY_RESULT",
+            "diff:_ADD_CONTENT",
             "diff:_addition_state_words",
+            "diff:_addition_topic",
+            "diff:_addition_on_topic",
             "diff:_addition_stem_neg",
             "diff:_addition_promise_clauses",
+            "diff:_addition_key_head",
+            "diff:_ADD_PRED_SKIP",
+            "diff:_ADD_PRED_SYNONYMS",
+            "diff:_addition_pred_stem",
+            "diff:_addition_old_futures",
+            "diff:_addition_old_negatives",
+            "diff:_addition_same_act",
             "diff:_addition_find_all",
             "diff:_addition_causal_words",
+            "diff:_addition_bigrams",
             "diff:_AdditionDocument",
+            "diff:_AdditionGroup",
+            "diff:_addition_state_risks",
+            "diff:_addition_cancel",
             "diff:_GAP_DEGREE",
             "diff:_GAP_CHANGE",
             "diff:_GAP_EFFECT",
@@ -3308,31 +3350,36 @@
           "bound": [
             "mini_diff_1:_line_sentences",
             "mini_diff_1:normalize",
+            "mini_diff_2:CONTRAST_WEIGHTS",
             "mini_diff_2:TYPE_MARKERS",
+            "mini_diff_2:_Body",
+            "mini_diff_2:_CONTRAST",
+            "mini_diff_2:_CONTRAST_SKIP_KINDS",
             "mini_diff_2:_K",
-            "mini_diff_2:_QUALIFIER_SENTENCE",
-            "mini_diff_2:_QUALIFIER_SPLIT_DECIMAL",
+            "mini_diff_2:_KATAKANA_HEAD",
+            "mini_diff_2:_LATIN_HEAD",
+            "mini_diff_2:_Masker",
+            "mini_diff_2:_OKURI_TAIL",
             "mini_diff_2:_STIFF_KANJI",
+            "mini_diff_2:_TOKEN",
+            "mini_diff_2:_ZU_MARK",
             "mini_diff_2:_bigrams",
             "mini_diff_2:_group_index",
             "mini_diff_2:_is_question",
+            "mini_diff_2:_is_token",
             "mini_diff_2:_mark_positions",
             "mini_diff_2:_negation_marks",
             "mini_diff_2:_negative_zu",
-            "mini_diff_2:_qualifier_change",
-            "mini_diff_2:_qualifier_reach",
-            "mini_diff_2:_qualifier_states",
             "mini_diff_2:_risk",
-            "mini_diff_2:_sentence_numbers",
             "mini_diff_2:_sentence_spans"
           ],
           "imports": []
         },
         {
           "output": "scripts/mini_check.py",
-          "bytes": 88177,
-          "units": 105,
-          "body_bytes": 76779,
+          "bytes": 82553,
+          "units": 87,
+          "body_bytes": 66464,
           "names": [
             "diff:MARKERS",
             "diff:_MARKER_REGEXES",
@@ -3384,29 +3431,11 @@
             "diff:_DIALOGUE",
             "diff:_QUOTE_CLOSE",
             "diff:_QUOTE_DROP",
-            "diff:_ADD_TOPIC_STOP",
-            "diff:_ADD_OLD_INTRANSITIVE",
-            "diff:_ADD_OLD_STATIVE",
-            "diff:_ADD_GUARANTEE_FAM",
             "diff:_ADD_TIME_LINK",
-            "diff:_ADD_CONTENT",
-            "diff:_addition_topic",
-            "diff:_addition_on_topic",
-            "diff:_addition_key_head",
-            "diff:_ADD_PRED_SKIP",
-            "diff:_ADD_PRED_SYNONYMS",
-            "diff:_addition_pred_stem",
-            "diff:_addition_old_futures",
-            "diff:_addition_old_negatives",
-            "diff:_addition_same_act",
-            "diff:_addition_bigrams",
             "diff:_addition_novelty",
             "diff:_addition_time_to_cause",
             "diff:_addition_cause_span",
-            "diff:_AdditionGroup",
-            "diff:_addition_state_risks",
             "diff:_addition_promise_risk",
-            "diff:_addition_cancel",
             "diff:_addition_claim_risks",
             "diff:_addition_risks",
             "diff:_quote_normalize",
@@ -3448,9 +3477,12 @@
             "mini_diff_1:decode_source",
             "mini_diff_1:full_diff",
             "mini_diff_1:normalize",
+            "mini_diff_1:normalize_doc_type",
+            "mini_diff_2:_BODY_MASK_KINDS",
+            "mini_diff_2:_Body",
             "mini_diff_2:_LAST_TYPE_RANGES",
+            "mini_diff_2:_Masker",
             "mini_diff_2:_RISK_ORDER",
-            "mini_diff_2:_is_question",
             "mini_diff_2:_is_quote_row",
             "mini_diff_2:_logic_risks",
             "mini_diff_2:_mark_positions",
@@ -3461,6 +3493,7 @@
             "mini_diff_2:_negation_risks",
             "mini_diff_2:_number_risks",
             "mini_diff_2:_protected_risks",
+            "mini_diff_2:_qualifier_risks",
             "mini_diff_2:_question_risks",
             "mini_diff_2:_range_sentences",
             "mini_diff_2:_risk",
@@ -3468,24 +3501,22 @@
             "mini_diff_2:_swap_risks",
             "mini_diff_2:_type_changes",
             "mini_diff_2:_type_ranges",
-            "mini_diff_2:normalize_doc_type",
             "mini_diff_3:_ADD_CAUSAL_RX",
+            "mini_diff_3:_ADD_CONTENT",
+            "mini_diff_3:_ADD_GUARANTEE_FAM",
             "mini_diff_3:_ADD_K",
-            "mini_diff_3:_ADD_OLD_FUTURE",
-            "mini_diff_3:_ADD_PAST_END",
             "mini_diff_3:_ADD_PROMISE_RX",
             "mini_diff_3:_ADD_REQUEST",
             "mini_diff_3:_ADD_STATE_ANY",
             "mini_diff_3:_AdditionDocument",
-            "mini_diff_3:_BODY_MASK_KINDS",
-            "mini_diff_3:_Body",
-            "mini_diff_3:_Masker",
-            "mini_diff_3:_addition_causal_words",
+            "mini_diff_3:_AdditionGroup",
+            "mini_diff_3:_addition_cancel",
+            "mini_diff_3:_addition_key_head",
+            "mini_diff_3:_addition_state_risks",
             "mini_diff_3:_certainty_risks",
             "mini_diff_3:_classify_hedge_marks",
             "mini_diff_3:_contrast_risks",
             "mini_diff_3:_feeling_risks",
-            "mini_diff_3:_qualifier_risks",
             "mini_diff_3:_same_review_sentence",
             "mini_diff_3:_unpaired_neighbors"
           ],

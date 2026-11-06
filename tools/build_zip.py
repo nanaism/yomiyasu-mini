@@ -6,7 +6,7 @@
 
 - 入れるのは MANIFEST.json の files のうち、output_dir（skills/yomiyasu-mini/）の下にあるものだけ。
   フォルダにほかのファイル（__pycache__、.DS_Store を含む）があるか、中身が MANIFEST.json の sha256 と違えば止める。
-- 項目の名前はフォルダの中のパスそのもの（SKILL.md、LICENSE.txt、references/rules.md、scripts/mini_check.py など）で、
+- 項目の名前はフォルダの中のパスそのもの（SKILL.md、LICENSE.txt、references/doc-types.md、scripts/mini_check.py など）で、
   先頭のフォルダを付けない。SKILL.md は .zip の根に来る。Microsoft の文書の Agent Builder の例
   （https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-skills ）が SKILL.md を
   .zip の根に置いているのに合わせた。Copilot Cowork の画面から上げる .zip の説明も、根に SKILL.md を置く形である。

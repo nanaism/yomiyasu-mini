@@ -262,6 +262,14 @@ class RealGenerateTest(unittest.TestCase):
                          "skills/yomiyasu-mini/ と MANIFEST.json が抽出表から作ったものと違います。"
                          "tools/generate.py で生成し直してください。\n" + done.stdout + done.stderr)
 
+    def test_step2_list_has_no_blank_line(self):
+        # Step 2 の1（mini の文）と2〜4（本体のまま）は別の part。join "tight" で本体と同じく1行ずつ続ける
+        _util.require_committed_output(self)
+        with open(os.path.join(_util.REPO, _util.OUTPUT_DIR, "SKILL.md"), encoding="utf-8") as handle:
+            lines = handle.read().split("\n")
+        start = lines.index("### Step 2: 上から読み、1か所ずつ直す")
+        self.assertEqual([line[:3] for line in lines[start + 1:start + 5]], ["1. ", "2. ", "3. ", "4. "])
+
     def test_tables_are_written_in_canonical_form(self):
         for path in _util.table_files(self.table):
             with open(path, encoding="utf-8") as handle:

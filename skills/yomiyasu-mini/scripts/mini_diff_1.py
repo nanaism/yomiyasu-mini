@@ -702,6 +702,11 @@ def _normalize_choice(option, value, rows):
     raise ValueError("{} に使えない値です: {}。使えるのは {}です。".format(
         option, shown, "、".join("{}（{}）".format(row[0], row[1]) for row in rows)))
 
+def normalize_doc_type(value):
+    return _normalize_choice("--doc-type", value, DOC_TYPES)
+
+_END = r"(?=[。、！!？?よねがけのかし]|です|$)"
+
 _NORMALIZE_BOLD = re.compile(r"\*\*(.+?)\*\*")
 _NORMALIZE_LIST = re.compile(r"(?m)^\s*(?:[*\-・]|\d+[.)])\s+")
 _NORMALIZE_HEADING = re.compile(r"(?m)^#+\s*")

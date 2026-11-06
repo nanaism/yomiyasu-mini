@@ -10,15 +10,15 @@ generate.py、build_zip.py、tests/test_limits.py が同じ値を使う。標準
 - Microsoft の文書（宣言型エージェントのカスタムスキル）の上限:
   https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-skills
   SKILL.md の指示は2万字未満、.zip は50MBまで、1ファイルは25MBまで、ファイルはすべてのスキルを合わせて350個まで、
-  フォルダの深さは3まで。深さは .zip の根から、ファイル名を含めて数える（SKILL.md は1段、references/rules.md は2段）。
+  フォルダの深さは3まで。深さは .zip の根から、ファイル名を含めて数える（SKILL.md は1段、references/doc-types.md は2段）。
 - Copilot Cowork の文書の上限（2026-11-06 に読んだ）:
-  https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/use-cowork
-  https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development
+  https://learn.microsoft.com/en-us/copilot/cowork/use-cowork
+  https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development
   SKILL.md は1MBまで。SKILL.md のほかのファイル（文書では companion files）は、1つのスキルで20個まで、1つ5MBまで、
   合わせて10MBまで。ドットで始まる名前と、Windows の予約名（CON、PRN、AUX、NUL、COM1〜COM9、LPT1〜LPT9）は置けない。
   名前に使える字は英数字と - _ . と空白と ! で、mini はこれより狭く、英数字と . _ - だけにする。予約名は、大文字と
   小文字を区別せず、拡張子が付いていても置かない。
-  画面からスキルを上げる手順の頁（https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-customize ）には、
+  画面からスキルを上げる手順の頁（https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize ）には、
   .zip は圧縮して10MBまで、展開して50MBまで、ファイルは100個まで、とある。ファイルの数は、上の2つの頁にある厳しいほうの
   20個（SKILL.md のほか）に合わせ、.zip の10MBも確かめる。展開した大きさは、ほかのファイルの合計（10MBまで）と
   SKILL.md（1MBまで）で50MBに収まるので、別には確かめない。
@@ -45,7 +45,7 @@ REFERENCE_MAX_BYTES = 100000        # references/ の参照ファイル1本
 FILE_MAX_BYTES = 25000000           # どのファイルも
 ZIP_MAX_BYTES = 50000000            # Agent Builder に上げる .zip
 MAX_FILES_TOTAL = 350               # すべてのスキルを合わせた数の上限
-MAX_DEPTH = 3                       # パスの段数（.zip の根から、ファイル名を含める。references/rules.md は2段）
+MAX_DEPTH = 3                       # パスの段数（.zip の根から、ファイル名を含める。references/doc-types.md は2段）
 # Copilot Cowork の上限（1つのスキルごと）。「ほかのファイル」は SKILL.md のほかのファイル（companion files）。
 COWORK_SKILL_MD_MAX_BYTES = 1000000             # SKILL.md
 COWORK_MAX_COMPANION_FILES = 20                 # ほかのファイルの数
@@ -59,8 +59,16 @@ WINDOWS_RESERVED_NAMES = (("AUX", "CON", "NUL", "PRN") + tuple("COM{}".format(i)
 ALLOWED_EXTENSIONS = (".csv", ".json", ".md", ".py", ".txt", ".yaml")
 FILE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-# スクリプトで使わないモジュール（ネットワークと別のプロセス）
-FORBIDDEN_IMPORTS = ("ftplib", "http", "smtplib", "socket", "ssl", "subprocess", "urllib", "xmlrpc")
+# スクリプトで使わないモジュール（ネットワーク、別のプロセス、ファイルを書く道具）
+FORBIDDEN_IMPORTS = ("asyncio", "ctypes", "ftplib", "http", "multiprocessing", "pathlib", "pty", "shutil", "smtplib",
+                     "socket", "ssl", "subprocess", "tempfile", "urllib", "xmlrpc")
+# スクリプトで使わない os の関数（ファイルを書く・消す・名前を変える、別のプロセスを動かす、作業フォルダを変える）。
+# exec と spawn で始まる名前も使わない。open() は読むだけのモード（"r"、"rb" など）にする。
+FORBIDDEN_OS_NAMES = ("chdir", "chmod", "chown", "fork", "forkpty", "ftruncate", "kill", "killpg", "lchown", "link",
+                      "makedirs", "mkdir", "mkfifo", "mknod", "open", "popen", "posix_spawn", "posix_spawnp", "putenv",
+                      "remove", "removedirs", "rename", "renames", "replace", "rmdir", "startfile", "symlink", "system",
+                      "truncate", "unlink", "unsetenv", "write")
+FORBIDDEN_OS_PREFIXES = ("exec", "spawn")
 # README に書かないこと（README には設計の狙いと測った数字だけを書く）。正規表現と、その理由。
 README_FORBIDDEN = (
     (r"claude\.ai", "claude.ai で使えるとは書かない"),
@@ -170,10 +178,58 @@ def script_problems(text, name="script.py"):
     stdlib = getattr(sys, "stdlib_module_names", None)
     for module in sorted(imported_modules(tree)):
         if module in FORBIDDEN_IMPORTS:
-            problems.append("{} が {} を読み込んでいます（ネットワークと別のプロセスは使いません）。".format(name, module))
+            problems.append("{} が {} を読み込んでいます（ネットワーク、別のプロセス、ファイルを書く道具は使いません）。".format(
+                name, module))
         elif stdlib is not None and module not in stdlib:
             problems.append("{} が標準ライブラリにない {} を読み込んでいます。".format(name, module))
+    for line, what in forbidden_calls(tree):
+        problems.append("{} の {}行目で {} を使っています（mini のスクリプトはファイルを書かず、別のプロセスを動かしません）。".format(
+            name, line, what))
     return problems
+
+
+def _forbidden_os_name(attr):
+    return attr in FORBIDDEN_OS_NAMES or attr.startswith(FORBIDDEN_OS_PREFIXES)
+
+
+def _open_mode(call):
+    """open(...) のモードの文字列。書いていなければ "r"、文字列の定数でなければ None。"""
+    node = call.args[1] if len(call.args) > 1 else next((k.value for k in call.keywords if k.arg == "mode"), None)
+    if node is None:
+        return "r"
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    return None
+
+
+def forbidden_calls(tree):
+    """ファイルを書く・消す、別のプロセスを動かす呼び出しと、名前で指した os の関数の [(行, 説明)]。
+    open は、書くモード（w、a、x、+ を含む）か、モードが定数でないものを挙げる。名前を文字列で渡す読み込み
+    （__import__、import_module）も、読み込むモジュールを確かめられないので挙げる。"""
+    os_names, found = set(), []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            os_names.update(alias.asname or "os" for alias in node.names if alias.name == "os")
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "os":
+            found.extend((node.lineno, "from os import " + alias.name) for alias in node.names
+                         if alias.name == "*" or _forbidden_os_name(alias.name))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in os_names \
+                and _forbidden_os_name(node.attr):
+            found.append((node.lineno, "os." + node.attr))
+        elif isinstance(node, ast.Call):
+            func = node.func
+            if isinstance(func, ast.Name) and func.id == "__import__":
+                found.append((node.lineno, "__import__"))
+            elif isinstance(func, ast.Attribute) and func.attr == "import_module":
+                found.append((node.lineno, "import_module"))
+            elif (isinstance(func, ast.Name) and func.id == "open") or (
+                    isinstance(func, ast.Attribute) and func.attr == "open" and isinstance(func.value, ast.Name)
+                    and func.value.id in ("io", "codecs")):
+                mode = _open_mode(node)
+                if mode is None or any(c in mode for c in "wax+"):
+                    found.append((node.lineno, "open（モードが定数でない）" if mode is None else "open（モード {}）".format(mode)))
+    return sorted(found)
 
 
 def imported_modules(tree):
@@ -192,7 +248,7 @@ def files_problems(files, skill_name, file_budget=None, exact_budget=False):
     """配る一式のファイルを確かめる。files は {一式の中のパス（/ 区切り）: バイト列}。
 
     パスは配る一式のフォルダの中のパスで、.zip ではそのまま項目の名前になる。深さは、このパスの段数をファイル名を
-    含めて数える（SKILL.md は1段、references/rules.md は2段）。skill_name はスキルの名前（配る一式のフォルダの名前、
+    含めて数える（SKILL.md は1段、references/doc-types.md は2段）。skill_name はスキルの名前（配る一式のフォルダの名前、
     yomiyasu-mini）で、SKILL.md の name がこれと同じかを確かめる。None なら比べない。"""
     problems = []
     count = len(files)

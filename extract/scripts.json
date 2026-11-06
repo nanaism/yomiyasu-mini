@@ -103,7 +103,7 @@
     "blank_lines": "collapse"
   },
   "limits": {
-    "part_body_bytes": 80000,
+    "part_body_bytes": 84000,
     "file_bytes": 90000
   },
   "packing": "scc",
@@ -131,7 +131,7 @@
     {
       "id": "check-head",
       "text": "extract/py/check_head.py",
-      "text_sha256": "a00f8147768a13902fa26f99f02b6975c337c0ca9c27aad4d5c964ec41af7b51",
+      "text_sha256": "bda8548558e2fcba220442b4aeec329af32ad108e32282119072e42ad55f81e2",
       "reason": "mini_check.py の docstring、import、使い方の文、状態の行。部品を読めないときに状態の行を出す扱い"
     },
     {
@@ -143,7 +143,7 @@
     {
       "id": "check-cli",
       "text": "extract/py/check_cli.py",
-      "text_sha256": "5ae91a356122e7454663b0875db283f96abebbc3ca5a1c8134b6d854b43503c5",
+      "text_sha256": "dd8218781ea75eda2a21fe13360fbd2f9f0c0e6a577bcfa6a1b035aff6b4ef12",
       "reason": "check() と CLI。markers、new_words、lost_words は本体の _rule_candidates の1と2と同じ手順で作る（_rule_candidates の閉包は 43,375 B で入らない）"
     }
   ],
