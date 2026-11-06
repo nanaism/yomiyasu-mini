@@ -4,16 +4,16 @@
 
 ## これは何？
 
-yomiyasu-mini は、AIが書いた日本語を推敲するスキル [yomiyasu](https://github.com/nanaism/yomiyasu)（以下「本体」）を、スキルの大きさに上限がある環境に入るように短くしたスキルです。本体 v2.5.0 から、抽出表と生成のスクリプトで作っています。
+yomiyasu-mini は、AIが書いた日本語を推敲するスキル [yomiyasu](https://github.com/nanaism/yomiyasu)（以下「本体」）を、スキルの大きさに上限がある環境に入るように短くしたスキルです。本体 v3.0.0 から、抽出表と生成のスクリプトで作っています。
 
-意味を守る決まりは SKILL.md の本文に置き、細部と事例は2つの参照ファイルに移しました。意味が変わる恐れを数える検査は、本体の `yomiyasu_diff.py` と `markdown_visibility.py` から要る定義だけを取り出したスクリプトで行います。
+SKILL.md は本体の SKILL.md を節ごとに写し、mini にない道具（lint、check の実行の記録など）を指す所だけを替えています。参照ファイルも本体の文を写し、文書の種類ごとと分野ごとのファイルは、それぞれ1本にまとめました。意味が変わる恐れを数える検査は、本体の `yomiyasu_diff.py` と `markdown_visibility.py` から要る定義だけを取り出したスクリプトで行います。
 
-**使うのは [`skills/yomiyasu-mini/`](./skills/yomiyasu-mini/) の8つのファイルだけです。** このリポジトリのほかのファイルは、Claude Code のプラグインとして入れるための設定（`.claude-plugin/`）と、本体から作り直したり、本体と比べて測ったりするためのものです。
+**使うのは [`skills/yomiyasu-mini/`](./skills/yomiyasu-mini/) の17個のファイルだけです。** このリポジトリのほかのファイルは、Claude Code のプラグインとして入れるための設定（`.claude-plugin/`）と、本体から作り直したり、本体と比べて測ったりするためのものです。
 
 | ファイル・フォルダ | 中身 |
 |---|---|
-| `skills/yomiyasu-mini/SKILL.md` | スキルの本文（先頭の YAML を含めて17,959字） |
-| `skills/yomiyasu-mini/references/` | `rules.md`（規則の細部と事例）と `doc-types.md`（文書の種類、分野、読者、書き手と読み手、文書の立場と文末） |
+| `skills/yomiyasu-mini/SKILL.md` | スキルの本文（先頭の YAML を含めて15,036字） |
+| `skills/yomiyasu-mini/references/` | 参照ファイル11個（`audience.md`、`calques.md`、`doc-types.md`、`domains.md`、`fact-recovery.md`、`fact-recovery-details.md`、`gemini-syntax.md`、`persona.md`、`rephrase-test.md`、`review-points.md`、`slop-catalog.md`）。`doc-types.md` と `domains.md` は本体の `doc-types/` の13個と `domains/` の3個をまとめたもので、ほかは本体と同じ名前のファイル |
 | `skills/yomiyasu-mini/scripts/` | 検査の `mini_check.py` と、本体の diff から取り出した `mini_diff_1.py`〜`mini_diff_3.py` |
 | `skills/yomiyasu-mini/LICENSE.txt` | MIT ライセンス |
 | `.claude-plugin/` | Claude Code のプラグインとして入れるための設定（`plugin.json` と `marketplace.json`） |
@@ -32,7 +32,7 @@ yomiyasu-mini は、AIが書いた日本語を推敲するスキル [yomiyasu](h
 - ファイルはすべてのスキルを合わせて350個まで、フォルダの深さは3まで
 - スクリプトはネットワークにつながらない場所で動き、パッケージを入れられない
 
-mini は SKILL.md を先頭の YAML を含めて18,000字以下、スクリプトを1本90KB以下、参照ファイルを1本100KB以下にし、標準ライブラリだけで動くようにしています。配るファイルは8個で、`.zip` の中のパスは `yomiyasu-mini/references/rules.md` のように、先頭のフォルダとファイル名を含めて3段までです。これらの上限は生成のたびに試験で確かめています。
+mini は SKILL.md を先頭の YAML を含めて18,000字以下、スクリプトを1本90KB以下、参照ファイルを1本100KB以下にし、標準ライブラリだけで動くようにしています。配るファイルは17個（SKILL.md のほかに16個）で、[Copilot Cowork の文書](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development)にある SKILL.md のほかのファイルの上限（1つのスキルで20個まで、1つ5MBまで、合わせて10MBまで）にも収めています。`.zip` には先頭のフォルダを付けずに SKILL.md を根に置き、中のパスは `references/doc-types.md` のように、ファイル名を含めて2段までです。これらの上限は、生成と `.zip` を作るたびに確かめています。
 
 ## なぜ作ったか
 
@@ -55,10 +55,10 @@ cd yomiyasu-mini
 ```
 
 ```bash
-python3 tools/build_zip.py --out dist/yomiyasu-mini-1.2.0.zip
+python3 tools/build_zip.py --out dist/yomiyasu-mini-2.0.0.zip
 ```
 
-`.zip` の中身は `yomiyasu-mini/` フォルダの下の8つのファイルです。`build_zip.py` は作る前と作ったあとに上の上限を確かめ、超えていれば何も書かずに止まります。同じ中身からは、いつ作っても同じバイトの `.zip` ができます。
+`.zip` の中身は `skills/yomiyasu-mini/` の17個のファイルで、先頭のフォルダを付けずに SKILL.md を `.zip` の根に置きます。[Microsoft の文書の Agent Builder の例](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-skills)と同じ形です。`build_zip.py` は作る前と作ったあとに上の上限を確かめ、超えていれば何も書かずに止まります。同じ中身からは、いつ作っても同じバイトの `.zip` ができます。
 
 ### Claude Code のプラグインとして入れる
 
@@ -107,15 +107,12 @@ python3 skills/yomiyasu-mini/scripts/mini_check.py --source 原文.md --final �
 
 SKILL.md は本体と同じ「基本原則」「実行手順」「出力フォーマット」の3つの章でできています。
 
-- 意味の保持、情報が足りないときの暫定文、専門用語と名称の扱い、言い直しテストの決まりは、参照ファイルを読めないときも SKILL.md だけで意味を守れるように、本体の文をそのまま SKILL.md に写しています。置き換えたのは、mini にない道具やファイルを指す句だけです。
-- 情報を足さないことは、本体の節の最初の2段落をそのまま写し、AIへの指示が本文に残った文の段落は短く書き直しています（全文は `references/rules.md`）。
-- 言い切りの強さを上げないことと、条件・否定・因果・時系列を保つことは、本体の節から短く書き直して SKILL.md に入れています。
-- 比喩、主語と目的語、AIらしい言い回し、文の長さ、見出し、装飾などの節は、短く書き直して SKILL.md に置き、SKILL.md に入らなかった文と事例を `references/rules.md` に写しています。
-- 文書の種類ごと（13種類）、分野ごと、読者、書き手と読み手の扱いは、`references/doc-types.md` に写しています。
-- 英語の短い術語に当てた漢字1字の名詞（版、頭、印）を含む直訳語の4つの型を SKILL.md に入れ、細部と事例を `references/rules.md` に写しています。他動詞を1語だけ名詞にして「の」で受ける形（「結果の確かめ」）の段落は `references/rules.md` に写し、SKILL.md には直し方を述べる1文だけを置いています。スライドの見出しと1行の箇条で間を作るだけの読点を外す決まりと、スライドの前後に付いた依頼者あての前置きや注記を残す決まりは、`references/doc-types.md` のスライドの節に写しています。
-- 本体 v2.5.0 で足された決まりのうち、コードやシステムを説明する文書の擬人化（コードや資料から動作が分かるときだけ書き直し、分からなければ残して尋ねる）、否定で終わる定義文（何であるかを先に書く）、漢語の名詞で動作を省いた文（資料から動作が分かるときだけ動作の文にする）、依頼で指定された見出しの形とまとめを保つこと、推敲で新しく置く読点を残す読点の所だけにすることは、SKILL.md にそれぞれ短い文で入れ、本体の段落の全文を `references/rules.md` に写しています。Step 4 の目で見る点検には、原文より増えた読点が残す読点に当たるかを足しました。本文に測定値を詰め込んだ文を表か箇条書きに分けるかを確かめる決まりは、`references/doc-types.md` の技術記事の分野の節に写しています。
+- 本体 v3.0.0 の SKILL.md を節ごとに写し、見出しの名前も h1 のほかは本体のままにしています。替えたのは、mini にない道具を指す所だけです（lint、check の run と verify と実行の記録、本体の CLI のオプション、本体の `allowed-tools` のスクリプト、本体の状態の行）。lint をかける手順（Step 2 の1）、検査（Step 3）、提出の前の照合（Step 5）は mini_check と目で見る点検の手順に書き直し、ほかの節は本体の文のままか、置き換えと削除だけを当てています。
+- front matter の `allowed-tools` には、`mini_check.py` を `python3`、`python`、`py -3` で呼ぶ3つだけを書いています。
+- 資料から事実を補う手順（Step 2 の3）と「事実の確かめ」の欄、相対の日付に日付を添える決まり、`python3`、`python`、`py -3` の順に試す決まりは、本体の道具を指していないので、本体の文のまま写しています。
+- 参照ファイルも本体の文を写し、mini にないファイルと道具を指す所を置き換えと削除で替えています。
 
-本体から外したのは、おもに mini にない道具に関わる手順と出力の欄です。lint の規則の名前、diff の文体の硬化と勢いの検査、diff の「原文にない人や担当を足した文」の候補、check の実行の記録、資料から事実を補う手順と「事実の確かめ」の欄、lint が読む語のファイル（`references/lists/`）、Step 5「提出の前の照合」がこれに当たります。ほかに、本体の「情報の不増補」の、相対の日付に日付を添える段落を入れていません。参照ファイルのうち、slop-catalog.md の3章（lint の語彙と同じ一覧）、gemini-syntax.md の調査の節と原則2〜14（SKILL.md や写した節と重なる）、persona.md と audience.md の一部の章（読む場面と決め方、読者像、例など）も写していません。本体 v2.5.0 で足されたもののうち、lint の変更（AI の文章によく出る言い回しの規則、直訳語の型1と型3、比喩の「効く」、短い目的語の「を、」の読点）と、lint が候補に出す言い回しの扱いを並べた slop-catalog.md の10章は、mini に lint がないので入れていません。diff と check の、見出しの形が変わった所と読点が増えた推敲を示す節も入れていません。検査のスクリプトの4本が上限の近くまで詰まっていて、入れるとスクリプトがもう1本要り、配るファイルが8つを超えるためです。本体の検査のスクリプトの呼び出し方の決まり（`python3`、`python`、`py -3` の順に試すこと）と、SKILL.md の `allowed-tools` も、mini はスクリプトの名前と呼び方が本体と違うので入れていません。audience.md の11章（読者像）に足された初心者向けの口調の項目は、参照ファイルの上限（100KB）に入らないので写していません。参照ファイルを上限に収めるために、SKILL.md や rules.md のほかの節と同じ中身の段落と行、言い直しテストの否定対比の節にある mini_check が出す形と出さない形の細部、同じ型の例が残る表の行を外しました。部品ごとの扱いと理由は [extract/NOTES-content.md](./extract/NOTES-content.md) の8章と、[extract/table.json](./extract/table.json) の各部品の `note` にあります。
+本体から外したのは、おもに mini にない道具に関わる手順と出力の欄です。lint と lint の規則の名前、diff の文体の硬化と勢いの検査、check の実行の記録、確認の記録の「硬化の検査」「勢いの検査」「見直し候補」の行、lint が読む語のファイル（`references/lists/`）がこれに当たります。参照ファイルのうち、lint と check と diff の出力だけを説明する章と節（audience.md の13章、fact-recovery-details.md の8章、review-points.md の1章と2章の多くの節）も写していません。部品ごとの扱いと理由は [extract/NOTES-content.md](./extract/NOTES-content.md) の9章と、[extract/table.json](./extract/table.json) の各部品の `note` にあります。
 
 ## 測った結果
 
@@ -139,12 +136,12 @@ mini の2件を1件ずつ読みました。1件は「外部APIの仕様変更や
 
 | | yomiyasu-mini | yomiyasu（本体） |
 |---|---|---|
-| SKILL.md | 17,959字 | 46,311字（v2.5.0） |
-| 参照ファイル | 2本（規則と事例、文書の種類と読者） | 種類ごと、分野ごとに分かれた参照ファイルと、lint が読む語のファイル |
+| SKILL.md | 15,036字 | 15,656字（v3.0.0） |
+| 参照ファイル | 11本（文書の種類ごとと分野ごとのファイルを、それぞれ1本にまとめた） | 種類ごと、分野ごとに分かれた参照ファイルと、lint が読む語のファイル |
 | 検査 | 意味が変わる恐れ（本体の diff と同じ結果） | lint（AIらしい言い回しの候補）、diff、最終稿の照合と記録 |
 | 状態の行 | `yomiyasu-mini-check: ran …` | `yomiyasu-check: executed …` |
 
-mini の検査は、本体の diff が出す意味が変わる恐れ（`meaning_risks`）を、本体と同じ結果で出します。本体の `tests/corpus/` の48組と、本体の試験から集めた4,153の入力で、本体 v2.5.0 の `yomiyasu_diff.py` と同じ結果になることを試験で確かめています。
+mini の検査は、本体の diff が出す意味が変わる恐れ（`meaning_risks`）を、本体と同じ結果で出します。本体の `tests/corpus/` の48組と、本体の試験から集めた4,166の入力で、本体 v3.0.0 の `yomiyasu_diff.py` と同じ結果になることを試験で確かめています。
 
 mini には lint がありません。AIらしい言い回しや直訳語、プロジェクトの語の一覧（`.yomiyasu-words/` の `allow.txt` と `flag.txt`）の語が残っていないかは、モデルが文を読んで確かめるように SKILL.md で決めています。本体の check の実行の記録（run と verify）もないので、mini の状態の行は本体と別の形にしています。
 
@@ -158,10 +155,10 @@ mini は、スキルの大きさに上限があって本体を入れられない
 
 本体のバージョンが上がったら、次の手順で mini を作り直せます。抽出表 `extract/table.json` と `extract/scripts.json` は本体のファイルの場所と見出し、関数の名前で節を指し、節ごとに中身の sha256 を持っています。生成に使うのは Python 3.9 以上の標準ライブラリだけです。
 
-1. 本体の新しいバージョンのタグを `_main/` に取り出します（下の例は v2.5.0 です）。
+1. 本体の新しいバージョンのタグを `_main/` に取り出します（下の例は v3.0.0 です）。
 
    ```bash
-   git clone --depth 1 --branch v2.5.0 https://github.com/nanaism/yomiyasu _main
+   git clone --depth 1 --branch v3.0.0 https://github.com/nanaism/yomiyasu _main
    ```
 
 2. 本体のバージョンが変わったら、`extract/table.json` と `extract/scripts.json` の `source`（tag と commit）を書き直します。`.github/workflows/ci.yml` の `ref` と、試験用の抽出表 `tests/fixtures/basic/extract/table.json` と `scripts.json` の `source` も同じ値にします。中身が変わったときは、mini 自身のバージョン（`version`）も上げてください。上げたときは、`.claude-plugin/plugin.json` と `.claude-plugin/marketplace.json` の `version` も同じ値にします（`tests/test_plugin.py` が確かめます）。

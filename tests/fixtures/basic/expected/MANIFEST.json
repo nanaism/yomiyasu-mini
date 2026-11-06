@@ -4,18 +4,18 @@
   "version": "1.0.0",
   "source": {
     "repository": "nanaism/yomiyasu",
-    "tag": "v2.5.0",
-    "commit": "29d67ccb05e370b5958d72920a9cd1aa829dee80"
+    "tag": "v3.0.0",
+    "commit": "e0177404840178cb6dfb648b19b9928380abd04a"
   },
   "output_dir": "skills/yomiyasu-mini",
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "96e0009922aac8f242b355d6706455bf7fe19de32a715b0e216fd9d27c856e90"
+      "sha256": "efa97cbd7165240004a74440c643e8d941be009c0bd6a64de6f156d887cd26d4"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "c861869af8f6829e851c699b275188235d3e537ac17b69eaed56ab4fb2ab2104"
+      "sha256": "7037f0815fabc926af5a01d07cf0281424e9e7e8b5d16705d23698f143051902"
     }
   ],
   "files": [
@@ -27,9 +27,9 @@
     },
     {
       "path": "skills/yomiyasu-mini/SKILL.md",
-      "bytes": 11893,
-      "chars": 4295,
-      "sha256": "8a5c75ad2d29a66e486b2c4008df7abb59c40c00b9a079822ceb9c0adb904883"
+      "bytes": 8568,
+      "chars": 3146,
+      "sha256": "c59b4228cb82647dcb3ff4cdf733262a75f98174e35120ab8664112445be304b"
     },
     {
       "path": "skills/yomiyasu-mini/UNICODE-LICENSE.txt",
@@ -47,19 +47,19 @@
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
       "bytes": 3495,
       "chars": 3221,
-      "sha256": "30cce1cc3c20348f9b6c66da1ca7e1e902c5dddac8099ca88f0cd0162d93e6cb"
+      "sha256": "27d9f8c8d3d77bb214aa8f6b8e1dc748a8bcc7671c1e6d11f90442e4bb89ed10"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
       "bytes": 1574,
       "chars": 1478,
-      "sha256": "9241052972bd2ff188d26183d767fdf358dccfe2869a23d81c55b98da97f76fb"
+      "sha256": "d48152066f78d17b2ebb9353c4c1dd6a5c0aef7b946fc01b0e55015753b77bbb"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
       "bytes": 1183,
       "chars": 937,
-      "sha256": "a073ae017405b89c1a1c7500a736de36b06028af82818f1a0f115f880e57f6e7"
+      "sha256": "c2c4a45d54c6e8fde821664c6a422550df9f76997c989f7122e8f7c30e8ca278"
     }
   ],
   "provenance": [
@@ -72,7 +72,7 @@
           {
             "source": "skills/yomiyasu/SKILL.md",
             "region": "front_matter",
-            "sha256": "a740a73a51d95c11f68dd66e867c668809f12e5c42a42d47190449d79a109b59"
+            "sha256": "27828fb3837c97a357c9067c6dd64a5ecbb37565a7fb8d626a979117fc78947e"
           }
         ],
         "text_sha256": "9f0fb879fc8608657429c50c8bda111fd72020b9ea46b9c4aa07664d6b868581"
@@ -104,7 +104,7 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "33ed485218d8cd5fa965c429680e78ca754e6b68aa2dcc543f7fc9f40e559f85"
+      "sha256": "0808993becdd96bd8691e5b850360b92d39af28219f940605ea82e60143698cc"
     },
     {
       "output": "SKILL.md",
@@ -124,21 +124,21 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "36a3949d3fab1d0d42e6d60be28da345e97d1766a173e0da8f4b77f458a7b15d"
+      "sha256": "ce730d099cb86d0a0e3ddf0e9621344d52cfe04c729d3f1aff8c875e9d259c4e"
     },
     {
       "output": "SKILL.md",
       "part": 3,
       "kind": "rewritten",
-      "id": "subject-head",
+      "id": "stance-head",
       "class": "B",
-      "text": "extract/rewritten/subject-head.md",
+      "text": "extract/rewritten/stance-head.md",
       "from": [
         {
           "source": "skills/yomiyasu/SKILL.md",
           "heading": {
             "level": 3,
-            "text": "主語と目的語の明確化",
+            "text": "文書の立場と文末",
             "parents": [
               "yomiyasu",
               "1. 基本原則"
@@ -147,21 +147,21 @@
           "selector": {
             "scope": "own"
           },
-          "sha256": "f93bd1b924d4e09a769fd30ba420d46ada6788c95d03de7b768703be55cc51ac"
+          "sha256": "06ad3c98fa1258fee8880cd33b8fa3d4ede34e1498f64856e7c7f57027751743"
         }
       ],
-      "text_sha256": "8b9c64c453e753f559a887ee89f7a020202305e44619afa35b47e3ad612c05d8"
+      "text_sha256": "d788e7b110a0d75cc32335612675501fd270109eb842a36c8123f70da6ca32c7"
     },
     {
       "output": "SKILL.md",
       "part": 4,
       "kind": "verbatim",
-      "id": "subject-first",
+      "id": "stance-first",
       "class": "A",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
-        "text": "主語と目的語の明確化",
+        "text": "文書の立場と文末",
         "parents": [
           "yomiyasu",
           "1. 基本原則"
@@ -173,18 +173,18 @@
           0
         ]
       },
-      "sha256": "834cf6919230cf7f4935ceb2d3f89678b0b32c2188f6577daeb35bf8c08c3e6b"
+      "sha256": "6a3b02b4a0c29fd2b877ffd2f4faace6c220ad2f42cb3e1ff9554f760718dcb0"
     },
     {
       "output": "SKILL.md",
       "part": 5,
       "kind": "verbatim_edited",
-      "id": "subject-third",
+      "id": "stance-third",
       "class": "A*",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
-        "text": "主語と目的語の明確化",
+        "text": "文書の立場と文末",
         "parents": [
           "yomiyasu",
           "1. 基本原則"
@@ -198,12 +198,12 @@
       },
       "substitutions": [
         {
-          "old": "（`references/persona.md` 5章）",
-          "new": "（`references/doc-types.md`）",
+          "old": "（論理を分断するなら地の文にします）",
+          "new": "",
           "count": 1
         }
       ],
-      "sha256": "b9fa544d054d290cd2b342ad8fbd0e0f1f2b9ad3dd54e76dbe6e0cb18922e31e"
+      "sha256": "e14906306909d7e394588422d679c0416b82cbe109ad8bf9ca3829a86c68b2cd"
     },
     {
       "output": "SKILL.md",
@@ -214,7 +214,7 @@
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
-        "text": "擬人化の解消",
+        "text": "比喩動詞の具体化と擬人化の解消",
         "parents": [
           "yomiyasu",
           "1. 基本原則"
@@ -225,7 +225,7 @@
       },
       "substitutions": [
         {
-          "old": "（gemini-syntax.md 原則3）",
+          "old": "（`references/slop-catalog.md` 8章）",
           "new": "",
           "count": 1
         }
@@ -233,13 +233,13 @@
       "transforms": {
         "drop_lines": [
           {
-            "pattern": "^コード、関数、クラス、サービスの働き",
+            "pattern": "^次の直しは、lint に",
             "count": 1
           }
         ],
         "heading_shift": 0
       },
-      "sha256": "aef69adec930885b30f3dc77364668dda0bd96881a8ebb42791cab1538346d92"
+      "sha256": "a5517c12e7500b23e4f33e222460c442120353d9b1ae0ffe971d47030c97fef2"
     },
     {
       "output": "SKILL.md",
@@ -256,7 +256,7 @@
           "1. 基本原則"
         ]
       },
-      "sha256": "68753d9f7dcdbea0e042004672624bf78445de3082e15fa6cf2494b20a7caa96"
+      "sha256": "9a88d95cafb15dd893a7831ac5edcf8613b55447bc91e04dc0ec9f7bddd94676"
     },
     {
       "output": "SKILL.md",
@@ -273,13 +273,13 @@
           "source": "skills/yomiyasu/SKILL.md",
           "heading": {
             "level": 3,
-            "text": "Step 3: 検査（リンターと Diff 検査をまとめて実行）",
+            "text": "Step 3: 検査",
             "parents": [
               "yomiyasu",
               "2. 実行手順"
             ]
           },
-          "sha256": "bb6cbc9050b223095beb7ab1218a75fb9d84d519f1d3bd77d5647c1928300d81"
+          "sha256": "cd6158908745e501285d47cc074a22e16f0660a74e33f56961156f8990927054"
         }
       ],
       "text_sha256": "8c84dabdf95159725b6f152204a90c00a0e861f0c1a322e381a6bd8495b92b60"

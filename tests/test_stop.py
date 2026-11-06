@@ -74,37 +74,39 @@ class FixtureStopTest(unittest.TestCase):
 
     # (b) 見出しの文字列を1字変える、レベルを変える、同じ見出しを足す
     def test_heading_text_changed_stops(self):
-        _util.edit(self.path(SKILL), "### 擬人化の解消\n", "### 擬人化を解消\n")
-        self.assertStopped(self.generate(), "MISSING heading", "擬人化の解消")
+        _util.edit(self.path(SKILL), "### 比喩動詞の具体化と擬人化の解消\n", "### 比喩動詞の具体化と擬人化を解消\n")
+        self.assertStopped(self.generate(), "MISSING heading", "比喩動詞の具体化と擬人化の解消")
 
     def test_heading_level_changed_stops(self):
-        _util.edit(self.path(SKILL), "### 擬人化の解消\n", "#### 擬人化の解消\n")
+        _util.edit(self.path(SKILL), "### 比喩動詞の具体化と擬人化の解消\n", "#### 比喩動詞の具体化と擬人化の解消\n")
         done = self.generate()
-        self.assertStopped(done, "MISSING heading", "擬人化の解消", "同じ文字列の見出し: L4")
+        self.assertStopped(done, "MISSING heading", "比喩動詞の具体化と擬人化の解消", "同じ文字列の見出し: L4")
 
     def test_duplicate_heading_stops(self):
-        _util.edit(self.path(SKILL), "### 比喩動詞の具体化\n", "### 擬人化の解消\n足した節。\n\n### 比喩動詞の具体化\n")
-        self.assertStopped(self.generate(), "AMBIGUOUS heading", "擬人化の解消")
+        _util.edit(self.path(SKILL), "### 文長と読点の調整\n",
+                   "### 比喩動詞の具体化と擬人化の解消\n足した節。\n\n### 文長と読点の調整\n")
+        self.assertStopped(self.generate(), "AMBIGUOUS heading", "比喩動詞の具体化と擬人化の解消")
 
     # (d) 指した節の本文を1字変えると、見直しの一覧にその節だけが出る
     def test_section_changed_lists_only_that_part(self):
-        _util.edit(self.path(SKILL), "道具や概念に感情や意志を持たせている", "道具や概念に感情や意思を持たせている")
+        _util.edit(self.path(SKILL), "道具や概念に感情や意志を持たせた", "道具や概念に感情や意思を持たせた")
         done = self.generate()
         self.assertReview(done, ["SKILL.md part 6 personify"],
-                          ["keep-meaning", "subject-first", "subject-third", "provisional", "step3", "front_matter"])
+                          ["keep-meaning", "stance-first", "stance-third", "provisional", "step3", "front_matter"])
         self.assertEqual(sum(1 for line in done.stdout.splitlines() if line.startswith("CHANGED")), 1)
 
     def test_line_changed_in_shared_section(self):
-        # 主語と目的語の明確化の3行目（2番目の行の番号）だけを変える。その行を使う part と、節全体を元にした
+        # 文書の立場と文末の3行目（2番目の行の番号）だけを変える。その行を使う part と、節全体を元にした
         # rewritten の from だけが出て、1行目を使う part は出ない
-        _util.edit(self.path(SKILL), "複数の述語で動作主が変わる文は、", "複数の述語で動作主の変わる文は、")
+        _util.edit(self.path(SKILL), "合わない文末だけを直し、", "合わない文末のみを直し、")
         done = self.generate()
-        self.assertReview(done, ["subject-third", "subject-head from 0"], ["subject-first", "personify"])
+        self.assertReview(done, ["stance-third", "stance-head from 0"], ["stance-first", "personify"])
 
-    # 置き換え元の語が本体から消えると止まる（v2.5.0 で同じ語がコードの段落にも入ったので、part が使う前の段落の1か所だけを消す）
+    # 置き換え元の語が本体から消えると止まる
     def test_substitution_source_removed_stops(self):
-        _util.edit(self.path(SKILL), "その人の行動として書きます（gemini-syntax.md 原則3）", "その人の行動として書きます")
-        self.assertStopped(self.generate(), "COUNT", "（gemini-syntax.md 原則3）")
+        _util.edit(self.path(SKILL), "あとの文で例えた理由を述べた比喩は残します（`references/slop-catalog.md` 8章）",
+                   "あとの文で例えた理由を述べた比喩は残します")
+        self.assertStopped(self.generate(), "COUNT", "（`references/slop-catalog.md` 8章）")
 
     def test_drop_lines_count_changed_stops(self):
         _util.edit(self.path(PR), "lint で外す規則: excess_list\n", "")
@@ -150,7 +152,7 @@ class FixtureStopTest(unittest.TestCase):
         self.assertReview(self.generate(), ["SKILL.md part 9 status"])
 
     def test_accept_writes_and_updates_table(self):
-        _util.edit(self.path(SKILL), "道具や概念に感情や意志を持たせている", "道具や概念に感情や意思を持たせている")
+        _util.edit(self.path(SKILL), "道具や概念に感情や意志を持たせた", "道具や概念に感情や意思を持たせた")
         self.assertEqual(self.generate().returncode, 3)
         done = self.generate("--accept")
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
@@ -158,7 +160,7 @@ class FixtureStopTest(unittest.TestCase):
         again = self.generate("--check")
         self.assertEqual(again.returncode, 0, again.stdout + again.stderr)
         with open(os.path.join(self.repo, "skills", "yomiyasu-mini", "SKILL.md"), encoding="utf-8") as handle:
-            self.assertIn("感情や意思を持たせている", handle.read())
+            self.assertIn("感情や意思を持たせた", handle.read())
 
     # (g) コミットが違うと止まる
     def test_wrong_commit_stops(self):
@@ -182,7 +184,7 @@ class FixtureStopTest(unittest.TestCase):
 
     # Markdown の形
     def test_setext_heading_in_source_stops(self):
-        _util.edit(self.path(SKILL), "### 比喩動詞の具体化\n", "下線の見出し\n---\n\n### 比喩動詞の具体化\n")
+        _util.edit(self.path(SKILL), "### 文長と読点の調整\n", "下線の見出し\n---\n\n### 文長と読点の調整\n")
         self.assertStopped(self.generate(), "setext")
 
     def test_unclosed_fence_stops(self):
@@ -310,9 +312,10 @@ class FixtureTableStopTest(unittest.TestCase):
         self.assertStopped(self.generate(), "知らないキー", "selecter")
 
     def test_paragraph_selector_takes_only_that_paragraph(self):
-        # 「Step 1: 文脈と段落の把握」の本文は空行で段落に分かれる（0: 判定の箇条書き、1: 種類の表）。表だけを選ぶ。
-        part = self.part("subject-first")
-        part["heading"] = {"level": 3, "text": "Step 1: 文脈と段落の把握", "parents": ["yomiyasu", "2. 実行手順"]}
+        # 「太字とラベル」の本文は空行で2つの段落に分かれる（0: ラベルとコロンの分け方、1: 太字のラベルが重なるとき）。
+        # 1だけを選ぶ。
+        part = self.part("stance-first")
+        part["heading"] = {"level": 3, "text": "太字とラベル", "parents": ["yomiyasu", "1. 基本原則"]}
         part["selector"] = {"paragraphs": [1, 1]}
         part.pop("sha256")
         self.save()
@@ -321,35 +324,37 @@ class FixtureTableStopTest(unittest.TestCase):
         skill_path = os.path.join(self.tree, "skills", "yomiyasu", "SKILL.md")
         with open(skill_path, encoding="utf-8") as handle:
             lines = handle.read().split("\n")
-        start = lines.index("### Step 1: 文脈と段落の把握") + 1
+        start = lines.index("### 太字とラベル") + 1
         while not lines[start]:
             start += 1
         blank = lines.index("", start)
-        first, table_head, table_row = lines[start], lines[blank + 1], lines[blank + 3]
-        self.assertTrue(table_head.lstrip().startswith("| 種類 |"), table_head)
+        first, second = lines[start], lines[blank + 1]
+        self.assertTrue(second.startswith("太字のラベルとコロンで始まる項目が"), second)
         with open(os.path.join(self.repo, _util.OUTPUT_DIR, "SKILL.md"), encoding="utf-8") as handle:
             out = handle.read()
-        self.assertIn(table_head + "\n", out)
-        self.assertIn(table_row + "\n", out)
+        self.assertIn(second + "\n", out)
         self.assertNotIn(first, out)
         # 選んでいない段落を変えても見直しに出ない。選んだ段落を1字変えると終了コード3で、その part だけが出る。
-        _util.edit(skill_path, first, first.replace("確認", "確かめ", 1))
+        self.assertIn("説明の文かで分けます", first)
+        _util.edit(skill_path, "説明の文かで分けます", "説明の文かで分けています")
         done = self.generate("--check")
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        _util.edit(skill_path, table_row, table_row.replace("|", "| ", 1))
+        self.assertIn("残すラベルの太字も多用として", second)
+        _util.edit(skill_path, "残すラベルの太字も多用として", "残すラベルの太字は多用として")
         done = self.generate()
         self.assertEqual(done.returncode, 3, done.stdout + done.stderr)
         changed = [l for l in done.stdout.splitlines() if l.startswith("CHANGED")]
         self.assertEqual(len(changed), 1, done.stdout)
-        self.assertIn("subject-first", changed[0])
+        self.assertIn("stance-first", changed[0])
 
     def test_paragraph_out_of_range_stops(self):
-        self.part("subject-first")["selector"] = {"paragraphs": [1, 1]}
+        # 「文書の立場と文末」の本文は空行のない1つの段落
+        self.part("stance-first")["selector"] = {"paragraphs": [1, 1]}
         self.save()
         self.assertStopped(self.generate("--accept"), "MISSING paragraph")
 
     def test_wrong_substitution_count_stops(self):
-        self.part("subject-third")["substitutions"][0]["count"] = 2
+        self.part("stance-third")["substitutions"][0]["count"] = 2
         self.save()
         self.assertStopped(self.generate("--accept"), "COUNT")
 

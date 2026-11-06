@@ -1,10 +1,10 @@
-# yomiyasu-mini 1.0.0。nanaism/yomiyasu v2.5.0（29d67ccb05e370b5958d72920a9cd1aa829dee80）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 1.0.0。nanaism/yomiyasu v3.0.0（e0177404840178cb6dfb648b19b9928380abd04a）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """試験用の部品。mini_check.py から読む。"""
 
 __version__ = "1.0.0"
-SOURCE_TAG = "v2.5.0"
-SOURCE_COMMIT = "29d67ccb05e370b5958d72920a9cd1aa829dee80"
+SOURCE_TAG = "v3.0.0"
+SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
 
 DOC_TYPES = (
     ("pr", "PR説明", ("business.md",)),
