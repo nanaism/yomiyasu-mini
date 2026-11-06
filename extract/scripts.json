@@ -1,11 +1,11 @@
 {
   "format": "yomiyasu-mini-extract-scripts",
   "format_version": 1,
-  "version": "1.2.0",
+  "version": "2.0.0",
   "source": {
     "repository": "nanaism/yomiyasu",
-    "tag": "v2.5.0",
-    "commit": "29d67ccb05e370b5958d72920a9cd1aa829dee80",
+    "tag": "v3.0.0",
+    "commit": "e0177404840178cb6dfb648b19b9928380abd04a",
     "skill_dir": "skills/yomiyasu"
   },
   "modules": [

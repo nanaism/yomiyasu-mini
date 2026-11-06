@@ -1,6 +1,6 @@
 # スクリプトの抽出の記録（extract/scripts.json と extract/py/）
 
-mini のスクリプトは、本体 v2.1.1（fbe02c9）の `skills/yomiyasu/scripts/yomiyasu_diff.py` と `markdown_visibility.py` から、意味が変わる恐れ（meaning_risks）の検出に要る定義だけを取り出したものです。取り出した定義は元の字のままで、docstring とコメントを落とし、続く空行を1行にまとめています。生成は `tools/generate.py` が `extract/scripts.json` を読んで行います。
+mini のスクリプトは、本体（初めは v2.1.1（fbe02c9）、今は v3.0.0（e017740））の `skills/yomiyasu/scripts/yomiyasu_diff.py` と `markdown_visibility.py` から、意味が変わる恐れ（meaning_risks）の検出に要る定義だけを取り出したものです。取り出した定義は元の字のままで、docstring とコメントを落とし、続く空行を1行にまとめています。生成は `tools/generate.py` が `extract/scripts.json` を読んで行います。
 
 ## 1. 抽出表 extract/scripts.json
 
@@ -97,7 +97,7 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 
 ## 7. 本体 v2.2.2 から作り直したとき
 
-抽出の元を本体 v2.2.2（488dd37）にした。上の1〜6章の数は v2.1.1 から作ったときのもので、今の数はこの章にある。
+抽出の元を本体 v2.2.2（488dd37）にした。上の1〜6章の数は v2.1.1 から作ったときのもので、v2.2.2 から作り直したときの数はこの章にある（2.0.0 の数は8章）。
 
 - 閉包の名前は623個（v2.1.3 から作ったときは621個）。v2.2.0 で `_FINAL_PERIOD_IN_QUOTE` と `_only_final_period_removed`（台詞の最後の「。」だけを外した組を、問いと平叙の変化に数えない）が `_question_risks` から入った。`DOC_TYPES` は script が足されて変わった。
 - v2.2.2 で変わったのは `_ExactSequenceMatcher` だけ（`_seeded` に上限 `cap` を渡し、上限と同じ長さの段で最初に一致が見つかった所で止める。種を伸ばす手順は `_extend_seeds` メソッドに分けた）。クラスの中の変化なので、閉包に新しい名前は入らない。本体は出力が1字も変わらない直しとしていて、mini でも下の parity で同じ値になった。
@@ -113,3 +113,26 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 | mini_check.py | 88,132 | 76,734 | 105 |
 
 - parity（tests/test_parity.py と同じ比べ方。Python 3.9.6 と 3.14.5 のどちらでも同じ結果）: 本体の tests/corpus の48組は、文書の種類なしと pr のどちらも恐れ20件、数える恐れ13件、食い違い0。本体の試験89本のうち本文に「diff(」がある41本（1,416件の試験）から集めた3,919件の入力で、食い違い0、恐れ2,311件、20種類すべてが出た。
+
+## 8. 本体 v3.0.0 から作り直したとき（2.0.0）
+
+抽出の元を本体 v3.0.0（e017740）にし、mini の版を 2.0.0 にした。scripts.json は source と version だけを書き換えた（modules、roots、own、outputs、names、watch は 1.2.0 のまま）。
+
+- 本体 v2.5.0 から v3.0.0 で、yomiyasu_diff.py の最上位の定義で変わったのは `__version__` と、CLI の `_EXIT_CODES`（終了コードの2の説明）と `_build_parser`（--words の help）だけ。どちらも flag-patterns.txt を説明に足した。markdown_visibility.py は、語の一覧に flag-patterns.txt（名前と正規表現の一覧）を読む部分（`PATTERNS_FILE` などの定数7個、`_words_text_rows`、`_PatternError`、`_PATTERN_META` などの4個、`_pattern_escape`、`_pattern_class`、`_pattern_sequence`、`check_pattern`、`_patterns_lines`）が足され、`__version__`、`_words_lines`、`load_words`、`words_context`、`words_label` が変わった。`__version__` のほかは、どれも閉包の外にある（`__version__` は生成の道具が書く名前で、取り出さない）。
+- 閉包の名前の組623個（vis 35、diff 588）は、名前も文の数も sha256 も v2.5.0 と同じだった。見張りの2つ（`diff` と `_rule_candidates`）も変わっていない。check-cli が写している markers、new_words、lost_words の作り方（`_rule_candidates` の1と2）と、type_changes と meaning_risks の作り方（`diff`）は v2.5.0 と同じ。生成は見直しの一覧を出さずに通った。
+- 生成した4本は、頭の版と出どころの行（`# yomiyasu-mini 2.0.0。…`、`__version__`、`SOURCE_TAG`、`SOURCE_COMMIT`）のほかは 1.2.0 と同じバイト。mini_check の CLI と状態の行も 1.2.0 と同じ（5章。version と base の値だけが変わる）。
+- mini_check は語の一覧（`.yomiyasu-words/`。v3.0.0 で足された flag-patterns.txt を含む）を読まない。本体の diff でも、語の一覧は context に残すだけで差分と候補を変えない。SKILL.md では、モデルが Step 1 で flag.txt と flag-patterns.txt を読み、Step 5 で残っていないかを目で探す。
+- 取り出した diff の定義（`_load_list`）は、`scripts/` の1つ上の `references/lists/` に一覧のファイルがなければ、定義の中の `BUILTIN_LISTS` を使う。mini は lists/ を配らない。v3.0.0 の lists/ は v2.5.0 と同じで、diff が読む5つの一覧（fact-gaps、feelings、hedges、intensifiers、nominalization）のファイルの中身が `BUILTIN_LISTS` と同じであることを、本体の `_load_list` と `BUILTIN_LISTS` を比べて確かめた。本体の diff はファイルを、mini は `BUILTIN_LISTS` を読むが、値は同じになる。
+- mini_check の CLI は check() に文書の種類を渡さない（1.x と同じ）。状態の行の counted= は、本体の diff を --doc-type なしで実行したときの --fail-on=meaning-risk の数と同じ。文書の種類で数え方が変わる確度の候補は、mini_check では見直し候補のままになる（NOTES-content.md 9.2）。
+- SKILL.md の front matter の allowed-tools に、mini_check.py を python3、python、py -3 で呼ぶ3つを書いた（NOTES-content.md 9.1）。部品の mini_diff_N.py は mini_check.py が読み込むので、allowed-tools には書かない。
+- 大きさ（Python 3.9.6 と 3.14.5 で同じバイト。上限は1本 90,000 バイト、取り出した文は1本 80,000 バイト）:
+
+| ファイル | バイト | 取り出した文 | 名前の数 |
+|---|---|---|---|
+| mini_diff_1.py | 82,556 | 79,994 | 181 |
+| mini_diff_2.py | 80,090 | 77,328 | 167 |
+| mini_diff_3.py | 82,778 | 79,862 | 170 |
+| mini_check.py | 88,177 | 76,779 | 105 |
+
+- parity（tests/test_parity.py と同じ比べ方。Python 3.9.6 と 3.14.5 のどちらでも同じ結果）: 本体の tests/corpus の48組は、文書の種類なしと pr のどちらも恐れ20件、数える恐れ13件、食い違い0（markers が出た組は41、new_words は46、lost_words は47、type_changes は5）。本体の試験108本のうち本文に「diff(」がある45本（1,472件の試験）から集めた4,166件の入力で、食い違い0、恐れ2,702件、20種類すべてが出た。test_parity.py の6件は、3.9.6 では約210秒、3.14.5 では約150秒で通った。
+- 種類ごとの件数（4,166件の入力）: number 678、sentence_type 469、contrast_reversal 263、number_qualifier 248、promise_review 201、protected 143、certainty_review 101、negation 76、claim 72、quote 64、state 60、feeling 58、promise 49、choice 49、certainty 41、modality 39、causality 33、modality_review 31、swap 18、citation 9。

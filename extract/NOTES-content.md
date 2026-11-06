@@ -1,6 +1,6 @@
 # 抽出表の文書の側の決め
 
-`extract/table.json` の文書の側（front_matter、documents、copies、forbidden_strings、reference_allow、measure_keep、file_budget、include）と、`extract/description.txt`、`extract/rewritten/`、`extract/own/` の決めを書く。表の形は tools/generate.py の頭の説明に合わせた。
+`extract/table.json` の文書の側（front_matter、documents、copies、forbidden_strings、reference_allow、file_budget、include。1.x では measure_keep も）と、`extract/description.txt`、`extract/rewritten/`、`extract/own/` の決めを書く。表の形は tools/generate.py の頭の説明に合わせた。1章から8章は 1.x（本体 v2.1.1 から v2.5.0 までを元にした版）の記録で、2.0.0 からの作り方は9章にある。
 
 ## 1. 出力と大きさ（本体 v2.1.1 から作ったとき）
 
@@ -82,7 +82,7 @@
 
 ## 7. 本体 v2.2.2 から作り直したときの決め
 
-抽出の元を本体 v2.2.2（タグ v2.2.2、488dd37c0baa67ec65bf155aced9fa1a01d261e2）にした。v2.2.0 から作り直しかけた状態を読み直して確かめ、そこから続けた。1章から6章の数は v2.1.1 から作ったときのもので、今の数はこの章の表にある。
+抽出の元を本体 v2.2.2（タグ v2.2.2、488dd37c0baa67ec65bf155aced9fa1a01d261e2）にした。v2.2.0 から作り直しかけた状態を読み直して確かめ、そこから続けた。1章から6章の数は v2.1.1 から作ったときのもので、v2.2.2 から作り直したときの数はこの章の表にある（2.0.0 の数は9章）。
 
 ### 7.1 生成の止まりと見直しの一覧
 
@@ -149,7 +149,7 @@
 
 ## 8. 本体から写していないもの
 
-部品ごとの扱いは extract/table.json の各部品の class と note にある。写していないもの（D）は次のとおり。
+1.2.0 までの記録（2.0.0 では、ここに挙げたものの多くを写した。9章）。部品ごとの扱いは extract/table.json の各部品の class と note にある。写していないもの（D）は次のとおり。
 
 - 本体の道具に関わる手順と欄: SKILL.md Step 3 の check の CLI（run、--stdin、--stance、--fact-gaps、--material、--doc-type、--reader）、Step 5「提出の前の照合」（verify、ハッシュ、記録、--no-record）、出力の雛形の「事実の確かめ」「硬化の検査」「勢いの検査」「見直し候補」と verify の行、lint の規則の名前と「lint は…候補として出す」の文、diff の文体の硬化と勢い。mini には lint も check の記録もない。Step 5 のうち、残った直訳語と flag.txt の語を見直す確かめは、Step 4 の目で見る点検（step4-calque）に書き直した。
 - 本体 v2.4.0 と v2.5.0 で diff と check に足された節: 原文にない人や担当を足した文の候補（v2.4.0）と、見出しの形が変わった所と読点が増えた推敲を示す節（v2.5.0）。mini の検査は意味が変わる恐れだけを本体と同じ値で出す。v2.5.0 の2つの節は、入れると検査のスクリプトがもう1本要り、配るファイルが8つを超える。
@@ -162,3 +162,89 @@
 - references/persona.md の1章（いつ読むか）と3章（決め方）、references/audience.md の1章、3〜5章、11〜14章。読むときと決め方は SKILL.md の Step 1 にあり、audience.md 13章の表は SKILL.md の種類の表と重なる。ほかは読者像の書き方と例。11章に v2.5.0 で足された初心者向けの口調の項目も、参照ファイルの上限（100KB）に入らないので写していない。
 - references/review-points.md の1章と2章（本体の check の出力の読み方）。
 - assets/ の画像と .codex-plugin/plugin.json。
+
+## 9. 本体 v3.0.0 から作り直したとき（2.0.0）
+
+抽出の元を本体 v3.0.0（タグ v3.0.0、e0177404840178cb6dfb648b19b9928380abd04a）にし、mini の版を 2.0.0 にした。本体 v3.0.0 では SKILL.md が作り直され（front matter を含めて15,656字。1章 基本原則、2章 実行手順の Step 1〜5 と「実行するコマンド」、3章 出力フォーマット）、mini の上限の 18,000字に収まる大きさになった。そこで 1.x の作り方（本体の節を短く書き直し、細部を rules.md に移す）をやめ、2.0.0 では次のように決めた。
+
+- SKILL.md は本体の SKILL.md を節ごとに写し、mini にない道具（lint、check の run と verify と記録、フック、--fact-gaps、--material、--doc-type、--reader、--stance、本体の allowed-tools のスクリプト、`yomiyasu-check:` の状態の行）を指す所だけを替える。替えた所は、どれも抽出表の置き換えか削除、書き直しの部品として記録した。
+- 参照ファイルも本体のファイルの名前のまま写し、mini にないファイルと道具を指す所だけを替える。種類ごとの13個と分野ごとの3個のファイルは、それぞれ doc-types.md と domains.md の節にまとめた。
+
+1.2.0 の抽出表のまま（source だけを v3.0.0 にして）生成すると118か所で止まった（SKILL.md の見出しが見つからない所が26、段落が足りない所が2、置き換えと削除の回数が合わない所が90）。抽出表の文書の側は作り直し、1.x の書き直しの部品（stance、logic、subject など27個）と自前の部品（rules-head、step3 など9個）のファイルを消した。
+
+### 9.1 SKILL.md
+
+部品は29個（own 2、A 18、A* 6、B 3）。本体の見出しの名前は、h1（yomiyasu-mini）のほかは変えていない。参照ファイルの中の SKILL.md「…」の指し先は本体の見出しのままで、生成の参照の検査で行き先の語句があることを確かめた。
+
+- own: h1 と、すぐ下の前書き（intro。mini が何か、本体の道具を使う所だけを替えたこと、細部が references/ にあること、意味を守る規則を SKILL.md に置いているので参照ファイルを読めなくても推敲できること）。
+- A*（本体の文に置き換えか削除だけを当てた部品）:
+  - h1-body（名前だけで呼ばれたときの段落）: 呼び名「/yomiyasu」「$yomiyasu」を mini の名前にし、「yomiyasu が作った抜き書き（最終稿の名前.material.txt）」を除く句を外した。mini は抜き書きのファイルを作らない（9.2 の fact-recovery.md）。
+  - hiyu-personify（比喩動詞の具体化と擬人化の解消）: 節の最後の「次の直しは、lint に出なくても当てます。」を外した。mini には lint がなく、続く節はどれも目で探して当てるので、この断りが要らない。
+  - step1（Step 1: 種類と読み手）: 種類と分野の参照ファイルの場所（`references/doc-types/<種類>.md` を doc-types.md のその種類の節に、`references/domains/` の該当するファイルを domains.md の該当する節に）。
+  - commands（実行するコマンド）: 状態の行の名前（yomiyasu-check を yomiyasu-mini-check に）と、目視の点検の観点の場所（review-points.md 4章）。python3、python、py -3 の順に試す決まりと、cd、&&、出力のリダイレクトを付けない決まりは本体のまま。
+  - step4（Step 4: 読み手として読み、候補を確かめる）: 検査の名前（diff の候補、Step 3 の run）を mini_check にした。
+  - output（3章）: 雛形の確認の記録のうち、mini_check が出さない「硬化の検査」「勢いの検査」「見直し候補」の行を外し、「実行した検査」「実行しなかった検査」を mini_check に、最後の行を最後に実行した mini_check の出力の2行目にした（理由の no_python、not_allowed、check_error は本体のまま）。check の「完了報告」の句と、`mode=compose` の行を外した。本文のあとの欄の見出しを雛形の字のまま書く決まりは残した。「yomiyasu で整えた」は「yomiyasu-mini で整えた」にした。
+- B（書き直し。from で本体の節のハッシュを見張る）:
+  - step2-lint（Step 2 の見出しと1）: 本体の1は原文に lint をかける手順（CLI、--doc-type、指摘の見方）。mini では、型を拾うスクリプトがないこと、型は2のあとで本文から目で探すこと、型に当たっても直す合図ではないこと、直訳語の2つの問いと slop-catalog.md 10章の問いを書いた。2〜4は本体の行のまま（step2）。部品の継ぎ目で1と2の間に空行が1つ入るが、番号の並びは続いている。
+  - step3（Step 3: 検査）: mini_check の CLI（--source と --final、片方だけを `-` にして標準入力から渡す形と例）、資料・立場・種類・読み手を受け取らずファイルを書かないこと、新規作成では実行せず状態の行も書かないこと、状態の行（ran、meaning_risk=、counted=、not_run の input と check_error）、候補の見方の場所（review-points.md 2章）。最終稿を別のファイルに保存すること、Bash から CLI を直接呼ぶこと、返答の本文を渡した最終稿と同じにすることは本体のまま。
+  - step5（Step 5: 提出の前の照合）: 本体は lint の info の指摘と、run と verify の「残した指摘の語」、verify のハッシュの照合、--no-record。mini では、残った直訳語と flag.txt、flag-patterns.txt の語を目で探して Step 2 の問いで読み直す確かめ（mini_check は数えない）、地の文の読点の数の比べ（本体の pause_comma の句は外した）、原文のファイルを更新する依頼なら最終稿を写すこと、mini_check のあとに本文を変えたらやり直すことを書いた。
+- 本体の文で、1.x では外していたが 2.0.0 で写したもの: 「情報の不増補（足さない）」の相対の日付に日付を添える文、Step 2 の3の事実の確かめ（`references/fact-recovery.md` を読む文）、3章の雛形の「事実の確かめ」の欄、「実行するコマンド」の python3、python、py -3 の順。どれも本体の道具を指していないので、そのまま写した。
+- front matter: 本体と同じ位置（license のあと）と形で allowed-tools を足した。mini_check.py を python3、python、py -3 で呼ぶ3つだけ。tools/generate.py の front_matter に allowed_tools を足し、`Bash(<python3|python|py -3> ${CLAUDE_SKILL_DIR}/scripts/<名前>.py *)` の形と、指すスクリプトが配る一式にあることを確かめるようにした（front matter の上限は、このために作り直しの前に 500字から 800字に上げてある）。description は 1.2.0 のまま（本体の description は v2.5.0 から変わっていない）。
+- 字数: ファイル全体 15,036字（上限 18,000字）、front matter を除いた本文 14,378字（Microsoft の上限は2万字未満）、front matter 658字（上限 800字）、description 265字（上限 280字）。UTF-8 で 39,772バイト。
+
+### 9.2 参照ファイル
+
+| 出力 | 本体の元 | 部品 | バイト | 字 |
+|---|---|---|---|---|
+| references/audience.md | audience.md（13章を除く） | 14 | 16,986 | 6,966 |
+| references/calques.md | calques.md | 1 | 13,500 | 5,023 |
+| references/doc-types.md | doc-types/ の13個（見出しを1段下げた） | 14 | 40,967 | 15,961 |
+| references/domains.md | domains/ の3個（見出しを1段下げた） | 4 | 21,646 | 7,766 |
+| references/fact-recovery.md | fact-recovery.md | 1 | 16,674 | 6,130 |
+| references/fact-recovery-details.md | fact-recovery-details.md（8章を除く） | 5 | 15,135 | 5,947 |
+| references/gemini-syntax.md | gemini-syntax.md | 1 | 58,018 | 21,348 |
+| references/persona.md | persona.md（そのまま） | 1 | 23,979 | 8,835 |
+| references/rephrase-test.md | rephrase-test.md | 1 | 9,475 | 3,597 |
+| references/review-points.md | review-points.md（1章と、2章の mini_check が出さない節を除く） | 6 | 14,460 | 5,228 |
+| references/slop-catalog.md | slop-catalog.md | 1 | 49,076 | 18,194 |
+
+- 章の番号は本体のまま（review-points.md は2章から、fact-recovery-details.md は本体と同じく5章から）。ほかのファイルが「〜.md N章」で指す先を変えないため。doc-types.md と domains.md は、自前の題と前書き（dt-head、dom-head）のあとに本体のファイルを見出しを1段下げて並べた。種類の節の見出しは本体の題のまま（「PR説明（pr）」のように種類の値を含む）で、SKILL.md の Step 1 の「その種類の節」はこの見出しで探せる。順は SKILL.md の種類の並びと同じ。
+- 写していない章と節:
+  - audience.md 13章（種類と外す規則の全体の表）: lint が種類ごとに外す規則と、diff の硬化と勢いの検査の種類ごとの扱いを並べた章。mini には lint もこの2つの検査もない。種類ごとの普通な書き方は doc-types.md の各節の1章にある。
+  - fact-recovery-details.md 8章（check への渡し方と出力の見方の細部）: check の資料の区切りの行、run --stdin、照合の節の読み方、--no-record の章。mini_check は資料を受け取らない。
+  - review-points.md 1章（check の出力の始めの行）と、2章のうち mini_check が出さない節（直した箇所、残した指摘の語、原文にない人や担当を足した文、見出しの形が変わった、読点が増えた、文体の硬化、勢い、慎重な言い方、動かしてはいけない値、敬語の度合い、文体の切り替え、表現・書式の見直し候補、資料との照合、全文差分）。2章の「■ 差分の見直し候補」は、見出しを mini_check が出す節の名前にし、mini_check が出す3つの項目（言い回しの種類の増減、文の種類を表す語、元にない語と消えた語）だけを残した。
+  - doc-types/ の各ファイルの「lint で外す規則」の行と、mail と paper の3章の diff の検査の項目（敬語の度合い、動かしてはいけない値、勢い、慎重な言い方、文体の硬化と勢い）。paper の引用の書き方の項目は、mini_check の「意味が変わる恐れ」にも出るので、項目の段を上げて残した。
+  - lists/ の8個: 本体の lint、check、diff が読む語の一覧。mini_check が取り出した diff の定義は、一覧のファイルがなければ定義の中の同じ一覧（BUILTIN_LISTS）を使う。v3.0.0 でも、diff が読む5つの一覧（fact-gaps、feelings、hedges、intensifiers、nominalization）のファイルの中身が BUILTIN_LISTS と同じであることを確かめた（lists/ は v2.5.0 から変わっていない）。カタログの行は例の語を行の中に持っているので、一覧のファイルを指す句だけを外した。
+- 主な置き換え（どれも表の substitutions と drop_lines にある）:
+  - 種類と分野のファイル（doc-types/<種類>.md、domains/<分野>.md）は、doc-types.md「PR説明（pr）」、domains.md「技術記事・エンジニア発信向け仕様」のように、まとめたファイルの名前と節の見出しの語句で指した。生成の参照の検査が、行き先のファイルにその語句があることを確かめる。
+  - lint の規則の名前と「lint は〜の候補として出す」の文、lint の指摘を前提にした句は外した。calques.md の「指摘の出た語」は「型に当たった語」と読み替えた（4か所）。slop-catalog.md 10章の言い回しの表は、mini では目で探す言い回しとその問いとして残し、規則の名前を外した（calque の型3は「直訳語の型3」と書いた）。script の台詞の句点は、lint の dialogue_period の条件（台詞が10個以上、「。」で終わる台詞が半分以上）を目で数える条件にした（1.2.0 と同じ）。slop-catalog.md 6章の「lint はこの文に指摘を出さないので、指摘の出ない「と言えるでしょう」は直さない。」は、lint の指摘で直す範囲を決める文なので外した（残す文は前の文にある）。
+  - diff の候補を指す文は、mini_check が同じ恐れを出すもの（否定対比の逆転、約束、因果、引用の書き方、補足と訂正）は mini_check にし、mini_check が出さない検査（文体の硬化、勢い、慎重な言い方、敬語の度合い、動かしてはいけない値、読点の増加）の文は外した。
+  - 「`--fail-on=meaning-risk` に数える／数えない」は「状態の行の `counted=` に数える／数えない」にした。mini_check の状態の行の counted= は、本体の fail_on_count と同じ数（SKILL.md の Step 3 には「数える種類の件数」と書き、どの種類を数えるかは review-points.md 2章に任せた）。文書の種類で数え方が変わる文は外した（mini_check の CLI は種類を受け取らないので、その数え方にならない）。
+  - fact-recovery.md 2章: 抜き書きは内部メモにし、ファイル（最終稿の名前.material.txt）に書かないことにした。check に抜き書きを渡す手順（5. run --material）と区切りの行の例を外した。check の照合の出力を読む手順（6）は、自分で補った値と名前が mini_check の「意味が変わる恐れ」か「元の文にない語」に出たら抜き書きと読み比べ、mini_check は資料と照らさないので候補に出ない値と名前も読み比べる手順にした。手順の番号は1〜7に詰めた。4章の、抜き書きを check に渡したときの確認の記録の行を外した。fact-recovery-details.md 9章の「照合の見張りがない」は「検査の見張りがない」に、verify は最後の mini_check に、check の --new-run は mini_check の --source に、区切りの行つきの抜き書きは出典を書いた抜き書きにした。
+  - review-points.md の「資料にない数値や名前」（check の照合）は外した。4章の確認の記録は「実行しなかった検査: mini_check（…）」と mini_check の状態の行にし、実行を断られたときの `reason=not_allowed` を添えた（SKILL.md の雛形の理由と合わせる。1.2.0 と同じ）。
+  - スキル自身を指す「yomiyasu」は yomiyasu-mini にした（promo の「yomiyasu は事実を確かめられない」、fact-recovery-details.md 9章の2か所）。fact-recovery.md 2章の「前の回の yomiyasu の最終稿と抜き書き（.material.txt）」と、fact-recovery-details.md 5章の「yomiyasu の語」は本体のまま（どちらも使わないもの、書かないものを挙げた文で、本体の yomiyasu の出力にも当てはまる）。
+  - gemini-syntax.md 原則14 の、本体の静的検査（lint の太字の検査）の断りを外した。domains/tech.md の「lint の `bold_not_rendered` の指摘と」も外した。
+  - essay と promo の「完了報告の最後（確認の記録の下）」は「確認の記録の下」にした（完了報告は本体の check の呼び名）。
+- reference_allow は20個（理由は表にある）。SKILL.md の章と Step を番号で指す本体の句（「SKILL.md 2章 Step 1」「SKILL.md 1章の」など。mini の SKILL.md も同じ章と Step を持つ）、SKILL.md の場所を指す句（「SKILL.md のあるフォルダ」）、本体の句で SKILL.md の文の言い方を少し変えて指すもの（「SKILL.md の「説明に活かす」」）、指示のファイルの例（AGENTS.md、CLAUDE.md）、合成の例のファイル名（harune/retry.py）、CommonMark の用語（delimiter run）、原文の記号を保つ規則の「■」。
+
+### 9.3 1.x から変えた決め
+
+- 参照ファイルは rules.md と doc-types.md の2個から、本体の名前のまま11個にした。配るファイルは8個から17個（SKILL.md のほかに16個。Copilot Cowork の上限は SKILL.md のほかに20個）。file_budget は17。
+- 1.x で写していなかった本体の材料のうち、2.0.0 で写したもの: fact-recovery.md と fact-recovery-details.md（Step 2 の3が指す。1.x では check の --fact-gaps と照合に頼る仕組みとして外していた）、相対の日付の文、slop-catalog.md の3章と10章、gemini-syntax.md の調査の節と原則2〜14、persona.md の全章、audience.md の13章のほかの章、review-points.md の2章の「意味が変わる恐れ」。どれも参照ファイルの目安（1本 100,000バイト）に収まる。
+- 事実を補う決まりは、本体では check の資料との照合が見張り、Python を実行できないときは補わない（fact-recovery-details.md 9章）。mini_check は資料と照らさないので、2.0.0 では mini_check の出力（意味が変わる恐れと元の文にない語）と抜き書きを読み比べることを見張りにした（9.2）。Python を実行できないときに補わない決まりは本体のまま。
+- 測定で外す単位（measure_keep と drop_with）は使わない。2.0.0 では群を外す測定をしないので、抽出表から外した。tools/generate.py の --drop と --measure-variant は、試験用の見本が使うのでそのまま残る。
+- 3章の雛形の「事実の確かめ」の欄は写した（1.x では外していた）。確認の記録の「硬化の検査」「勢いの検査」「見直し候補」の行は、1.x と同じく写していない。
+
+### 9.4 大きさ（本体 v3.0.0 から生成。Python 3.9.6 と 3.14.5 で同じバイト）
+
+| ファイル | バイト | 字 |
+|---|---|---|
+| SKILL.md | 39,772 | 15,036 |
+| references/（11個） | 279,916 | 104,995 |
+| scripts/mini_check.py | 88,177 | 75,590 |
+| scripts/mini_diff_1.py | 82,556 | 80,342 |
+| scripts/mini_diff_2.py | 80,090 | 73,246 |
+| scripts/mini_diff_3.py | 82,778 | 68,004 |
+| LICENSE.txt | 1,064 | 1,064 |
+
+合わせて17個、654,353バイト（SKILL.md のほかは16個、614,581バイト）。参照ファイルの1本ずつのバイトは 9.2 の表にある。
