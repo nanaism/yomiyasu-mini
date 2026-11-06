@@ -1,6 +1,6 @@
 """配る一式の上限の試験（値は tools/limits.py）。
 
-SKILL.md は18,000字以下、description は280字以下、front matter は500字以内、スクリプトは1本90,000バイト以下、
+SKILL.md は18,000字以下、description は280字以下、front matter は800字以内、スクリプトは1本90,000バイト以下、
 ファイルの数は file_budget と同じ、.zip の中の深さは3以内、拡張子は Microsoft の文書にあるものだけ、
 1ファイル25MB以下、.zip は50MB以下、README に書かないことがない、を確かめる。
 本番の生成物（skills/yomiyasu-mini/）があるときはそれを、なければ試験用の見本を確かめる。
@@ -31,7 +31,7 @@ class LimitValuesTest(unittest.TestCase):
         self.assertEqual(limits.SKILL_MD_MAX_CHARS, 18000)
         self.assertEqual(limits.SKILL_MD_BODY_LIMIT, 20000)
         self.assertEqual(limits.DESCRIPTION_MAX_CHARS, 280)
-        self.assertEqual(limits.FRONT_MATTER_MAX_CHARS, 500)
+        self.assertEqual(limits.FRONT_MATTER_MAX_CHARS, 800)
         self.assertEqual(limits.SCRIPT_MAX_BYTES, 90000)
         self.assertEqual(limits.REFERENCE_MAX_BYTES, 100000)
         self.assertEqual(limits.FILE_MAX_BYTES, 25000000)
@@ -47,8 +47,8 @@ class LimitValuesTest(unittest.TestCase):
         self.assertTrue(limits.skill_md_problems("# 見出しだけ\n"))
         bad = GOOD_FRONT.replace("試験の説明。", "あ" * 281)
         self.assertTrue(any("280字" in p for p in limits.skill_md_problems(skill(front=bad))))
-        self.assertTrue(any("500字" in p for p in limits.skill_md_problems(
-            skill(front=GOOD_FRONT.replace("試験の説明。", "あ" * 270).replace("license: MIT\n", "license: MIT\n" + "x: " + "y" * 200 + "\n")))))
+        self.assertTrue(any("800字" in p for p in limits.skill_md_problems(
+            skill(front=GOOD_FRONT.replace("試験の説明。", "あ" * 270).replace("license: MIT\n", "license: MIT\n" + "x: " + "y" * 500 + "\n")))))
         self.assertTrue(limits.skill_md_problems(skill(front=GOOD_FRONT.replace("name: yomiyasu-mini", "name: Yomiyasu_Mini"))))
         self.assertTrue(limits.skill_md_problems(skill(), "other-name"))
         self.assertTrue(limits.skill_md_problems(skill(front=GOOD_FRONT.replace('  source-commit: "488dd37c0baa67ec65bf155aced9fa1a01d261e2"\n', ""))))

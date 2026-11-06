@@ -21,7 +21,7 @@ sys.dont_write_bytecode = True
 
 SKILL_MD_MAX_CHARS = 18000          # SKILL.md のファイル全体（front matter を含む）
 SKILL_MD_BODY_LIMIT = 20000         # front matter を除いた本文はこれ未満（Microsoft の上限）
-FRONT_MATTER_MAX_CHARS = 500        # --- から --- までを含む
+FRONT_MATTER_MAX_CHARS = 800        # --- から --- までを含む（2.0.0 で allowed-tools を足すので 500 から上げた。Microsoft の上限は指示の字数）
 DESCRIPTION_MAX_CHARS = 280
 DESCRIPTION_SPEC_MAX_CHARS = 1024   # Agent Skills の規約
 NAME_MAX_CHARS = 64
