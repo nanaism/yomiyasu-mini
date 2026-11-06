@@ -1,8 +1,10 @@
 """配る一式の上限の試験（値は tools/limits.py）。
 
 SKILL.md は18,000字以下、description は280字以下、front matter は800字以内、スクリプトは1本90,000バイト以下、
-ファイルの数は file_budget と同じ、.zip の中の深さは3以内、拡張子は Microsoft の文書にあるものだけ、
+ファイルの数は file_budget と同じ、深さは .zip の根からファイル名を含めて3段以内、拡張子は Microsoft の文書にあるものだけ、
 1ファイル25MB以下、.zip は50MB以下、README に書かないことがない、を確かめる。
+Copilot Cowork の上限（SKILL.md は1,000,000バイト以下、SKILL.md のほかのファイルは20個以下で1つ5,000,000バイト以下、
+合わせて10,000,000バイト以下、.zip は10,000,000バイト以下、ドットで始まる名前と Windows の予約名を置かない）も確かめる。
 本番の生成物（skills/yomiyasu-mini/）があるときはそれを、なければ試験用の見本を確かめる。
 """
 import io
@@ -10,6 +12,7 @@ import os
 import shutil
 import sys
 import unittest
+import warnings
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +41,14 @@ class LimitValuesTest(unittest.TestCase):
         self.assertEqual(limits.ZIP_MAX_BYTES, 50000000)
         self.assertEqual(limits.MAX_FILES_TOTAL, 350)
         self.assertEqual(limits.MAX_DEPTH, 3)
+        self.assertEqual(limits.COWORK_SKILL_MD_MAX_BYTES, 1000000)
+        self.assertEqual(limits.COWORK_MAX_COMPANION_FILES, 20)
+        self.assertEqual(limits.COWORK_COMPANION_FILE_MAX_BYTES, 5000000)
+        self.assertEqual(limits.COWORK_COMPANION_TOTAL_MAX_BYTES, 10000000)
+        self.assertEqual(limits.COWORK_ZIP_MAX_BYTES, 10000000)
+        self.assertEqual(sorted(limits.WINDOWS_RESERVED_NAMES), sorted(
+            ["AUX", "CON", "NUL", "PRN"] + ["COM{}".format(i) for i in range(1, 10)]
+            + ["LPT{}".format(i) for i in range(1, 10)]))
 
     def test_skill_md(self):
         self.assertEqual(limits.skill_md_problems(skill(), "yomiyasu-mini"), [])
@@ -58,7 +69,7 @@ class LimitValuesTest(unittest.TestCase):
         base = {"SKILL.md": skill().encode("utf-8"), "LICENSE.txt": b"MIT\n"}
         self.assertEqual(limits.files_problems(base, "yomiyasu-mini", 2, True), [])
         cases = {
-            "深さ": dict(base, **{"references/lists/x.md": b"x"}),
+            "深さ": dict(base, **{"references/lists/a/x.md": b"x"}),
             "LICENSE の拡張子": dict(base, LICENSE=b"x"),
             "拡張子": dict(base, **{"a.exe": b"x"}),
             "ドット": dict(base, **{".hidden.md": b"x"}),
@@ -81,6 +92,57 @@ class LimitValuesTest(unittest.TestCase):
         self.assertTrue(any("350" in p for p in limits.files_problems(many, "yomiyasu-mini")))
         self.assertEqual(limits.files_problems({"SKILL.md": base["SKILL.md"], "scripts/a.py": b"import json\n"}, "yomiyasu-mini"), [])
         self.assertEqual(limits.files_problems(dict(base, **{"references/rules.md": b"x" * 100000}), "yomiyasu-mini"), [])
+        # スキルの名前を None にすれば、SKILL.md の name は形だけを確かめる。
+        self.assertEqual(limits.files_problems(base, None), [])
+        self.assertTrue(limits.files_problems(base, "other-name"))
+
+    def test_depth_counts_from_the_root(self):
+        # 深さは .zip の根（配る一式のフォルダの直下）から、ファイル名を含めて数える。先頭のフォルダは数えない。
+        base = {"SKILL.md": skill().encode("utf-8")}
+        for path in ("LICENSE.txt", "references/rules.md", "references/lists/x.md"):
+            with self.subTest(path=path):
+                self.assertEqual(limits.files_problems(dict(base, **{path: b"x"}), "yomiyasu-mini"), [])
+        problems = limits.files_problems(dict(base, **{"references/lists/a/x.md": b"x"}), "yomiyasu-mini")
+        self.assertTrue(any("references/lists/a/x.md の深さが 4段" in p and "上限の 3段" in p for p in problems), problems)
+        self.assertEqual(len(problems), 1, problems)
+
+    def test_cowork_limits(self):
+        skill_md = skill().encode("utf-8")
+        base = {"SKILL.md": skill_md, "LICENSE.txt": b"MIT\n"}
+        # SKILL.md のほかのファイルは20個まで（LICENSE.txt も数える。SKILL.md は数えない）。
+        twenty = dict(base, **{"references/f{}.md".format(i): b"x" for i in range(19)})
+        self.assertEqual(len(twenty), 21)
+        self.assertEqual(limits.files_problems(twenty, "yomiyasu-mini"), [])
+        problems = limits.files_problems(dict(twenty, **{"references/f19.md": b"x"}), "yomiyasu-mini")
+        self.assertTrue(any("ほかのファイルが 21個" in p and "Copilot Cowork の上限の 20個" in p for p in problems), problems)
+        # 1つ5,000,000バイトまで。
+        self.assertEqual(limits.files_problems(dict(base, **{"big.txt": b"x" * 5000000}), "yomiyasu-mini"), [])
+        problems = limits.files_problems(dict(base, **{"big.txt": b"x" * 5000001}), "yomiyasu-mini")
+        self.assertTrue(any("big.txt が 5,000,001バイト" in p and "5,000,000バイト" in p for p in problems), problems)
+        # 合わせて10,000,000バイトまで。
+        two = {"SKILL.md": skill_md, "a.txt": b"x" * 5000000, "b.txt": b"x" * 5000000}
+        self.assertEqual(limits.files_problems(two, "yomiyasu-mini"), [])
+        problems = limits.files_problems(dict(two, **{"c.txt": b"x"}), "yomiyasu-mini")
+        self.assertTrue(any("合わせて 10,000,001バイト" in p and "10,000,000バイト" in p for p in problems), problems)
+        # SKILL.md は1,000,000バイトまで（18,000字の上限のほうが先に当たるが、Copilot Cowork の上限も別に確かめる）。
+        head = skill("# yomiyasu-mini\n\n").encode("utf-8")
+        exact = limits.files_problems({"SKILL.md": head + b"x" * (1000000 - len(head))}, "yomiyasu-mini")
+        self.assertFalse(any("Copilot Cowork" in p for p in exact), exact)
+        problems = limits.files_problems({"SKILL.md": head + b"x" * (1000001 - len(head))}, "yomiyasu-mini")
+        self.assertTrue(any("SKILL.md が 1,000,001バイト" in p and "Copilot Cowork の上限の 1,000,000バイト" in p
+                            for p in problems), problems)
+        # ドットで始まる名前（隠しファイルとフォルダ）は置かない。
+        for path in (".hidden.md", "references/.x.md", ".config/x.md"):
+            with self.subTest(path=path):
+                problems = limits.files_problems(dict(base, **{path: b"x"}), "yomiyasu-mini")
+                self.assertTrue(any("ドットで始まる" in p for p in problems), problems)
+        # Windows の予約名は、大文字と小文字を区別せず、拡張子が付いていても置かない。
+        for path in ("CON.md", "references/aux.md", "nul/x.md", "scripts/com1.py", "LPT9.txt", "prn.tar.txt"):
+            with self.subTest(path=path):
+                problems = limits.files_problems(dict(base, **{path: b"x"}), "yomiyasu-mini")
+                self.assertTrue(any("Windows の予約名" in p for p in problems), problems)
+        self.assertEqual(limits.files_problems(dict(base, **{"references/console.md": b"x", "references/com10.md": b"x",
+                                                             "references/lpt.md": b"x"}), "yomiyasu-mini"), [])
 
     def test_bundle_rejects_symlink(self):
         folder = os.path.join(_util.temp_dir(self), "yomiyasu-mini")
@@ -90,18 +152,48 @@ class LimitValuesTest(unittest.TestCase):
         os.symlink(os.path.join(folder, "SKILL.md"), os.path.join(folder, "link.md"))
         self.assertTrue(any("シンボリックリンク" in p for p in limits.bundle_problems(folder)))
 
-    def test_zip(self):
-        buffer = io.BytesIO()
-        with zipfile.ZipFile(buffer, "w") as archive:
-            archive.writestr("yomiyasu-mini/", b"")
-            archive.writestr("yomiyasu-mini/SKILL.md", skill().encode("utf-8"))
-            archive.writestr("other/x.md", b"x")
+    def write_zip(self, entries):
         path = os.path.join(_util.temp_dir(self), "a.zip")
-        with open(path, "wb") as handle:
-            handle.write(buffer.getvalue())
-        problems = limits.zip_problems(path, "yomiyasu-mini")
-        self.assertTrue(any("フォルダの項目" in p for p in problems), problems)
-        self.assertTrue(any("other/x.md" in p for p in problems), problems)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # 同じ名前の項目を入れたときの zipfile の警告
+            with zipfile.ZipFile(path, "w") as archive:
+                for name, data in entries:
+                    archive.writestr(name, data)
+        return path
+
+    def test_zip(self):
+        # SKILL.md を .zip の根に置き、先頭のフォルダを付けない形だけを通す。
+        good = [("LICENSE.txt", b"MIT\n"), ("SKILL.md", skill().encode("utf-8")), ("references/rules.md", b"x")]
+        self.assertEqual(limits.zip_problems(self.write_zip(good), "yomiyasu-mini"), [])
+        self.assertEqual(limits.zip_problems(self.write_zip(good), None), [])
+        problems = limits.zip_problems(self.write_zip(good), "other-name")
+        self.assertTrue(any("other-name" in p for p in problems), problems)
+        # 1.2.0 までの形（先頭のフォルダ yomiyasu-mini/ の下に入れる）は通さない。
+        problems = limits.zip_problems(self.write_zip([("yomiyasu-mini/" + n, d) for n, d in good]), "yomiyasu-mini")
+        self.assertTrue(any("先頭のフォルダ yomiyasu-mini/" in p for p in problems), problems)
+        self.assertTrue(any("SKILL.md がフォルダの直下（.zip では根）" in p for p in problems), problems)
+        problems = limits.zip_problems(self.write_zip([("other/SKILL.md", good[1][1])]), None)
+        self.assertTrue(any("SKILL.md がフォルダの直下（.zip では根）" in p for p in problems), problems)
+        cases = {
+            "フォルダの項目 references/": good[:2] + [("references/", b"")] + good[2:],
+            "順に並んでいません": [good[1], good[0], good[2]],
+            "同じ名前": good + [("references/rules.md", b"y")],
+            "深さが 4段": good[:2] + [("references/lists/a/x.md", b"x")] + good[2:],
+            "Copilot Cowork の上限の 20個": good + [("scripts/f{:02d}.py".format(i), b"x = 1\n") for i in range(19)],
+        }
+        for needle, entries in cases.items():
+            with self.subTest(needle=needle):
+                problems = limits.zip_problems(self.write_zip(entries), "yomiyasu-mini")
+                self.assertTrue(any(needle in p for p in problems), problems)
+
+    def test_zip_size(self):
+        self.assertEqual(limits.zip_size_problems(10000000), [])
+        problems = limits.zip_size_problems(10000001)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("Copilot Cowork", problems[0])
+        problems = limits.zip_size_problems(50000001)
+        self.assertEqual(len(problems), 2, problems)
+        self.assertTrue(any("Agent Builder の上限の 50,000,000バイト" in p for p in problems), problems)
 
     def test_readme_words(self):
         self.assertEqual(limits.readme_problems("Microsoft が公開している上限に合わせ、SKILL.md を18,000字以下にしています。\n"), [])
@@ -153,12 +245,25 @@ class BundleCheck:
                     self.assertNotIn(item, text, path)
                 self.assertNotIn("Co-Authored-By", text, path)
 
+    def test_cowork_limits(self):
+        # Copilot Cowork の上限を、値ごとに確かめる（test_bundle_limits でも files_problems が確かめる）。
+        files = _util.read_tree(self.bundle)
+        companions = {path: data for path, data in files.items() if path != "SKILL.md"}
+        self.assertLessEqual(len(files["SKILL.md"]), limits.COWORK_SKILL_MD_MAX_BYTES)
+        self.assertLessEqual(len(companions), limits.COWORK_MAX_COMPANION_FILES)
+        self.assertLessEqual(sum(len(data) for data in companions.values()), limits.COWORK_COMPANION_TOTAL_MAX_BYTES)
+        for path, data in sorted(companions.items()):
+            self.assertLessEqual(len(data), limits.COWORK_COMPANION_FILE_MAX_BYTES, path)
+
     def test_zip_size(self):
+        # .zip の項目の名前は、配る一式のフォルダの中のパスそのもの（先頭のフォルダを付けない）。
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:
             for path, data in sorted(_util.read_tree(self.bundle).items()):
-                archive.writestr("yomiyasu-mini/" + path, data)
+                archive.writestr(path, data)
+        self.assertEqual(limits.zip_size_problems(len(buffer.getvalue())), [])
         self.assertLessEqual(len(buffer.getvalue()), limits.ZIP_MAX_BYTES)
+        self.assertLessEqual(len(buffer.getvalue()), limits.COWORK_ZIP_MAX_BYTES)
 
 
 class FixtureBundleTest(BundleCheck, unittest.TestCase):

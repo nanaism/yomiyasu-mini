@@ -3,12 +3,27 @@
 
 generate.py、build_zip.py、tests/test_limits.py が同じ値を使う。標準ライブラリだけで動き、外へ通信しない。
 どの関数も、問題を日本語の1行ずつのリストで返す（問題がなければ空のリスト）。
+パスは、配る一式のフォルダ（skills/yomiyasu-mini/）の中のパスを / で区切って書く。.zip では、このパスがそのまま
+項目の名前になる（SKILL.md を .zip の根に置き、先頭のフォルダを付けない）。
 
 値の出どころ:
-- Microsoft の文書（宣言型エージェントのカスタムスキル）の上限: SKILL.md の指示は2万字未満、.zip は50MBまで、
-  1ファイルは25MBまで、ファイルはすべてのスキルを合わせて350個まで、フォルダの深さは3まで。
+- Microsoft の文書（宣言型エージェントのカスタムスキル）の上限:
+  https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-skills
+  SKILL.md の指示は2万字未満、.zip は50MBまで、1ファイルは25MBまで、ファイルはすべてのスキルを合わせて350個まで、
+  フォルダの深さは3まで。深さは .zip の根から、ファイル名を含めて数える（SKILL.md は1段、references/rules.md は2段）。
+- Copilot Cowork の文書の上限（2026-11-06 に読んだ）:
+  https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/use-cowork
+  https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development
+  SKILL.md は1MBまで。SKILL.md のほかのファイル（文書では companion files）は、1つのスキルで20個まで、1つ5MBまで、
+  合わせて10MBまで。ドットで始まる名前と、Windows の予約名（CON、PRN、AUX、NUL、COM1〜COM9、LPT1〜LPT9）は置けない。
+  名前に使える字は英数字と - _ . と空白と ! で、mini はこれより狭く、英数字と . _ - だけにする。予約名は、大文字と
+  小文字を区別せず、拡張子が付いていても置かない。
+  画面からスキルを上げる手順の頁（https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-customize ）には、
+  .zip は圧縮して10MBまで、展開して50MBまで、ファイルは100個まで、とある。ファイルの数は、上の2つの頁にある厳しいほうの
+  20個（SKILL.md のほか）に合わせ、.zip の10MBも確かめる。展開した大きさは、ほかのファイルの合計（10MBまで）と
+  SKILL.md（1MBまで）で50MBに収まるので、別には確かめない。
 - 設計の目安: SKILL.md はファイル全体で18,000字以下、スクリプトは1本90KB以下。
-- 設計の決め: front matter は500字以内、description は280字以内。
+- 設計の決め: front matter は800字以内（2.0.0 で allowed-tools を足すので500字から上げた）、description は280字以内。
 - 自前の目安: references/ の参照ファイルは1本100,000バイト以下（Microsoft の上限ではない。v2.2.2 から作り直したときに決めた）。
 KB と MB は10進で数える（90KB は 90,000 バイト、25MB は 25,000,000 バイト）。字は Python の len で数える。
 """
@@ -28,9 +43,18 @@ NAME_MAX_CHARS = 64
 SCRIPT_MAX_BYTES = 90000            # .py 1本
 REFERENCE_MAX_BYTES = 100000        # references/ の参照ファイル1本
 FILE_MAX_BYTES = 25000000           # どのファイルも
-ZIP_MAX_BYTES = 50000000
+ZIP_MAX_BYTES = 50000000            # Agent Builder に上げる .zip
 MAX_FILES_TOTAL = 350               # すべてのスキルを合わせた数の上限
-MAX_DEPTH = 3                       # .zip の中のパスの段数（先頭のフォルダとファイル名を含める）
+MAX_DEPTH = 3                       # パスの段数（.zip の根から、ファイル名を含める。references/rules.md は2段）
+# Copilot Cowork の上限（1つのスキルごと）。「ほかのファイル」は SKILL.md のほかのファイル（companion files）。
+COWORK_SKILL_MD_MAX_BYTES = 1000000             # SKILL.md
+COWORK_MAX_COMPANION_FILES = 20                 # ほかのファイルの数
+COWORK_COMPANION_FILE_MAX_BYTES = 5000000       # ほかのファイル1つ
+COWORK_COMPANION_TOTAL_MAX_BYTES = 10000000     # ほかのファイルの合計
+COWORK_ZIP_MAX_BYTES = 10000000                 # 画面から上げる .zip（圧縮したあとの大きさ）
+# Windows の予約名。Copilot Cowork に置けない。名前の最初の . より前を、大文字と小文字を区別せずに比べる。
+WINDOWS_RESERVED_NAMES = (("AUX", "CON", "NUL", "PRN") + tuple("COM{}".format(i) for i in range(1, 10))
+                          + tuple("LPT{}".format(i) for i in range(1, 10)))
 # 配る一式に置いてよい拡張子。拡張子のないファイル（LICENSE など）は Agent Builder に上げられないので入れない。
 ALLOWED_EXTENSIONS = (".csv", ".json", ".md", ".py", ".txt", ".yaml")
 FILE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -164,10 +188,12 @@ def imported_modules(tree):
     return out
 
 
-def files_problems(files, root_name, file_budget=None, exact_budget=False):
-    """配る一式のファイルを確かめる。files は {フォルダの中のパス（/ 区切り）: バイト列}。
+def files_problems(files, skill_name, file_budget=None, exact_budget=False):
+    """配る一式のファイルを確かめる。files は {一式の中のパス（/ 区切り）: バイト列}。
 
-    root_name は .zip の中の先頭のフォルダの名前（yomiyasu-mini）。深さはこのフォルダとファイル名を含めて数える。"""
+    パスは配る一式のフォルダの中のパスで、.zip ではそのまま項目の名前になる。深さは、このパスの段数をファイル名を
+    含めて数える（SKILL.md は1段、references/rules.md は2段）。skill_name はスキルの名前（配る一式のフォルダの名前、
+    yomiyasu-mini）で、SKILL.md の name がこれと同じかを確かめる。None なら比べない。"""
     problems = []
     count = len(files)
     if count > MAX_FILES_TOTAL:
@@ -178,22 +204,36 @@ def files_problems(files, root_name, file_budget=None, exact_budget=False):
         elif count > file_budget:
             problems.append("ファイルが {}個あり、決めた数（file_budget）の {}個を超えています。".format(count, file_budget))
     if "SKILL.md" not in files:
-        problems.append("SKILL.md がフォルダの直下にありません。")
+        problems.append("SKILL.md がフォルダの直下（.zip では根）にありません。")
+    companions = [path for path in files if path != "SKILL.md"]
+    if len(companions) > COWORK_MAX_COMPANION_FILES:
+        problems.append("SKILL.md のほかのファイルが {}個あり、Copilot Cowork の上限の {}個を超えています。".format(
+            len(companions), COWORK_MAX_COMPANION_FILES))
+    companion_bytes = sum(len(files[path]) for path in companions)
+    if companion_bytes > COWORK_COMPANION_TOTAL_MAX_BYTES:
+        problems.append("SKILL.md のほかのファイルが合わせて {:,}バイトあり、Copilot Cowork の上限の {:,}バイトを超えています。".format(
+            companion_bytes, COWORK_COMPANION_TOTAL_MAX_BYTES))
     for path in sorted(files):
         data = files[path]
         parts = path.split("/")
-        depth = len([root_name] + parts)
-        if depth > MAX_DEPTH:
-            problems.append("{} の深さが {}段あり、上限の {}段を超えています。".format(path, depth, MAX_DEPTH))
+        if len(parts) > MAX_DEPTH:
+            problems.append("{} の深さが {}段あり、上限の {}段を超えています（一式の根から、ファイル名を含めて数えます）。".format(
+                path, len(parts), MAX_DEPTH))
         for part in parts:
             if not FILE_NAME_RE.match(part) or part.startswith("."):
                 problems.append("{} の名前に、英数字と . _ - 以外の字があるか、ドットで始まる部分があります。".format(path))
                 break
+        reserved = [part for part in parts if part.split(".")[0].upper() in WINDOWS_RESERVED_NAMES]
+        if reserved:
+            problems.append("{} の {} は Windows の予約名で、Copilot Cowork に置けません。".format(path, reserved[0]))
         ext = os.path.splitext(parts[-1])[1].lower()
         if ext not in ALLOWED_EXTENSIONS:
             problems.append("{} の拡張子は配る一式に置けません（置けるのは {}）。".format(path, "、".join(ALLOWED_EXTENSIONS)))
         if len(data) > FILE_MAX_BYTES:
             problems.append("{} が {:,}バイトあり、上限の {:,}バイトを超えています。".format(path, len(data), FILE_MAX_BYTES))
+        if path != "SKILL.md" and len(data) > COWORK_COMPANION_FILE_MAX_BYTES:
+            problems.append("{} が {:,}バイトあり、Copilot Cowork の SKILL.md のほかのファイル1つの上限の {:,}バイトを超えています。".format(
+                path, len(data), COWORK_COMPANION_FILE_MAX_BYTES))
         if parts[0] == "references" and len(data) > REFERENCE_MAX_BYTES:
             problems.append("{} が {:,}バイトあり、参照ファイルの目安の {:,}バイトを超えています。".format(
                 path, len(data), REFERENCE_MAX_BYTES))
@@ -205,8 +245,11 @@ def files_problems(files, root_name, file_budget=None, exact_budget=False):
                 continue
             problems.extend(script_problems(text, path))
         if path == "SKILL.md":
+            if len(data) > COWORK_SKILL_MD_MAX_BYTES:
+                problems.append("SKILL.md が {:,}バイトあり、Copilot Cowork の上限の {:,}バイトを超えています。".format(
+                    len(data), COWORK_SKILL_MD_MAX_BYTES))
             try:
-                problems.extend(skill_md_problems(data.decode("utf-8"), root_name))
+                problems.extend(skill_md_problems(data.decode("utf-8"), skill_name))
             except UnicodeDecodeError:
                 problems.append("SKILL.md が UTF-8 で読めません。")
     return problems
@@ -234,37 +277,50 @@ def read_bundle(bundle_dir):
     return files, problems
 
 
-def bundle_problems(bundle_dir, root_name=None, file_budget=None, exact_budget=False):
-    """フォルダの配る一式を確かめる。"""
-    root_name = root_name or os.path.basename(os.path.normpath(bundle_dir))
+def bundle_problems(bundle_dir, skill_name=None, file_budget=None, exact_budget=False):
+    """フォルダの配る一式を確かめる。skill_name を省けば、フォルダの名前をスキルの名前にする。"""
+    skill_name = skill_name or os.path.basename(os.path.normpath(bundle_dir))
     files, problems = read_bundle(bundle_dir)
-    return problems + files_problems(files, root_name, file_budget, exact_budget)
+    return problems + files_problems(files, skill_name, file_budget, exact_budget)
 
 
-def zip_problems(path, root_name):
-    """作った .zip を確かめる。"""
-    import zipfile
+def zip_size_problems(size):
+    """.zip の大きさ（バイト）を、Agent Builder と Copilot Cowork の上限と比べる。"""
     problems = []
-    size = os.path.getsize(path)
     if size > ZIP_MAX_BYTES:
-        problems.append(".zip が {:,}バイトあり、上限の {:,}バイトを超えています。".format(size, ZIP_MAX_BYTES))
+        problems.append(".zip が {:,}バイトあり、Agent Builder の上限の {:,}バイトを超えています。".format(size, ZIP_MAX_BYTES))
+    if size > COWORK_ZIP_MAX_BYTES:
+        problems.append(".zip が {:,}バイトあり、Copilot Cowork に上げる .zip の上限の {:,}バイトを超えています。".format(
+            size, COWORK_ZIP_MAX_BYTES))
+    return problems
+
+
+def zip_problems(path, skill_name):
+    """作った .zip を確かめる。項目の名前は配る一式の中のパスそのもので、SKILL.md は .zip の根にあるものとする。
+
+    skill_name はスキルの名前（配る一式のフォルダの名前）。.zip にはフォルダの名前がないので、SKILL.md の name と
+    比べる値をここで渡す。None なら比べない。"""
+    import zipfile
+    problems = zip_size_problems(os.path.getsize(path))
     with zipfile.ZipFile(path) as archive:
         infos = archive.infolist()
         names = [info.filename for info in infos]
-        if names != sorted(names):
+        if names != sorted(names, key=lambda name: name.encode("utf-8")):
             problems.append(".zip の項目がパスの順に並んでいません。")
+        if len(set(names)) != len(names):
+            problems.append(".zip に同じ名前の項目があります。")
+        if skill_name and any(name.startswith(skill_name + "/") for name in names):
+            problems.append(".zip に先頭のフォルダ {}/ があります。フォルダを付けずに、SKILL.md を .zip の根に置きます。".format(
+                skill_name))
         files = {}
         for info in infos:
             if info.is_dir() or info.filename.endswith("/"):
                 problems.append(".zip にフォルダの項目 {} があります。".format(info.filename))
                 continue
-            if not info.filename.startswith(root_name + "/"):
-                problems.append(".zip の項目 {} が {}/ の下にありません。".format(info.filename, root_name))
-                continue
             if info.file_size > FILE_MAX_BYTES:
                 problems.append(".zip の項目 {} が {:,}バイトあり、上限を超えています。".format(info.filename, info.file_size))
-            files[info.filename[len(root_name) + 1:]] = archive.read(info)
-        problems.extend(files_problems(files, root_name))
+            files[info.filename] = archive.read(info)
+        problems.extend(files_problems(files, skill_name))
     return problems
 
 
