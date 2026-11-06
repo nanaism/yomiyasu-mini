@@ -125,8 +125,9 @@ COMP_NODES = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 MAIN_TOOLS = ("yomiyasu_lint", "yomiyasu_diff", "yomiyasu_check", "yomiyasu_hook")
 # front matter の allowed-tools の1項目（本体 SKILL.md と同じ形）。2つ目の組がスクリプトのパス
 # allowed-tools の1つ。スクリプトのあとに引数の語（英数字と . _ = -）を並べてよく、最後の「 *」は省ける（狭めた許しも書ける）
-ALLOWED_TOOL_RE = re.compile(r"^Bash\((python3|python|py -3) \$\{CLAUDE_SKILL_DIR\}/(scripts/[A-Za-z0-9_.-]+\.py)"
-                             r"(?: [A-Za-z0-9_.=-]+)*(?: \*)?\)$")
+# fullmatch で使う（末尾の改行を通さない）
+ALLOWED_TOOL_RE = re.compile(r"Bash\((python3|python|py -3) \$\{CLAUDE_SKILL_DIR\}/(scripts/[A-Za-z0-9_.-]+\.py)"
+                             r"((?: [A-Za-z0-9_.=-]+)*)(?: \*)?\)")
 
 
 def _load_limits():
@@ -1238,7 +1239,9 @@ class Generator:
             return []
         out = []
         for item in tools:
-            m = ALLOWED_TOOL_RE.match(item)
+            m = ALLOWED_TOOL_RE.fullmatch(item)
+            if m and not self.tool_args_ok(item, m.group(3)):
+                continue
             if not m:
                 r.stop("FORMAT  front_matter の allowed_tools の「{}」が「Bash(python3 ${{CLAUDE_SKILL_DIR}}/scripts/"
                        "<名前>.py *)」の形ではありません（使えるのは python3、python、py -3。スクリプトのあとに英数字と . _ = - の"
@@ -1251,6 +1254,36 @@ class Generator:
             if m.group(2) not in self.tool_paths:
                 self.tool_paths.append(m.group(2))
         return out
+
+    def tool_args_ok(self, item, args):
+        """狭めた allowed-tools の引数の語が、mini_check の引数の形か。オプションは「--名前」（英小文字で始まり、英小文字、
+        数字、- だけ。値を取るのは --source と --final だけで、「--source=値」か、次の語が値。最後の --source と --final の値は
+        「 *」に任せられる）、値は「-」かファイルの名前。オプションの名前が mini のスクリプトにあるかは参照の検査で見る。"""
+        words = args.split()
+        star = item.endswith(" *)")
+        i = 0
+        while i < len(words):
+            word = words[i]
+            name, eq, value = word.partition("=")
+            takes_value = name in ("--source", "--final")
+            problem = None
+            if not re.fullmatch(r"--[a-z][a-z0-9-]*", name):
+                problem = "オプションは英小文字で始まる --名前"
+            elif eq and not takes_value:
+                problem = "値を取るのは --source と --final だけ"
+            elif eq and not value:
+                problem = "= のあとの値が空"
+            elif takes_value and not eq:
+                if i + 1 < len(words):
+                    i += 1
+                elif not star:
+                    problem = "値がない（最後の「 *」もない）"
+            if problem:
+                self.report.stop("FORMAT  front_matter の allowed_tools の「{}」の引数「{}」は、mini_check の引数の形ではありません"
+                                 "（{}）。".format(item, word, problem))
+                return False
+            i += 1
+        return True
 
     def check_tool_paths(self):
         """allowed-tools が指すスクリプトが配る一式にあるか。測定用の写しでは知らせだけにする。"""
@@ -1405,15 +1438,26 @@ class Generator:
                 r.stop("FORMAT  {} の parts がありません。".format(out))
                 continue
             texts = []
+            prev_dropped = False
             for i, part in enumerate(parts):
                 if not isinstance(part, dict):
                     r.stop("FORMAT  {} の part {} がオブジェクトではありません。".format(out, i))
                     continue
-                if self.dropped(part):
-                    continue
                 if part.get("join", "tight") != "tight":
                     r.stop("FORMAT  {} part {} {} の join は \"tight\" にしてください（書かなければ空行1つでつなぐ）。".format(
                         out, i, part.get("id")))
+                    continue
+                if "join" in part and i == 0:
+                    r.stop("FORMAT  {} part 0 {} は最初の part なので、join を書けません。".format(out, part.get("id")))
+                    continue
+                dropped = self.dropped(part)
+                if "join" in part and prev_dropped and not dropped:
+                    # 前の part を外すと、空行なしで別の節の続きになる（Step 2 の2〜4が Step 1 の項目に入るなど）
+                    r.stop("DROP  {} part {} {} は join \"tight\" で前の part につなぐので、前の part を外すときは一緒に外して"
+                           "ください（drop_with）。".format(out, i, part.get("id")))
+                    continue
+                prev_dropped = dropped
+                if dropped:
                     continue
                 text = self.build_part(out, i, part)
                 if text is not None:

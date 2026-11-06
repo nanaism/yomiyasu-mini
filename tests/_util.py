@@ -54,7 +54,7 @@ _REAL_OUTPUT = {}
 
 
 def real_output(test):
-    """本番の抽出表から一時フォルダに生成し、その根（MANIFEST.json と skills/yomiyasu-mini/ があるフォルダ）を返す。
+    """本番の抽出表から一時フォルダに生成し、そのルート（MANIFEST.json と skills/yomiyasu-mini/ があるフォルダ）を返す。
 
     1つの試験の実行の中では1回だけ生成して使い回す。コミット済みの生成物がまだなくても、抽出表が作るものの
     上限と zip を確かめられるようにするため。本体の木か抽出表がなければ飛ばす。
@@ -124,7 +124,7 @@ def table_commit(table_path):
 
 
 def copy_main(test, tree, whole=False):
-    """本体の木を、.git を除いて一時フォルダに写す。whole=False なら skills/ だけ。写しの根を返す。"""
+    """本体の木を、.git を除いて一時フォルダに写す。whole=False なら skills/ だけ。写しのルートを返す。"""
     dest = os.path.join(temp_dir(test, "yomiyasu-main-copy-"), "tree")
     ignore = shutil.ignore_patterns(".git", "__pycache__", "*.pyc")
     if whole:

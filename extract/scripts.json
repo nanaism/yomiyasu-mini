@@ -131,7 +131,7 @@
     {
       "id": "check-head",
       "text": "extract/py/check_head.py",
-      "text_sha256": "bda8548558e2fcba220442b4aeec329af32ad108e32282119072e42ad55f81e2",
+      "text_sha256": "ff15f811bd40775882210cc836fe690259672a3561d28def32a1f323bcca73af",
       "reason": "mini_check.py の docstring、import、使い方の文、状態の行。部品を読めないときに状態の行を出す扱い"
     },
     {
@@ -143,7 +143,7 @@
     {
       "id": "check-cli",
       "text": "extract/py/check_cli.py",
-      "text_sha256": "dd8218781ea75eda2a21fe13360fbd2f9f0c0e6a577bcfa6a1b035aff6b4ef12",
+      "text_sha256": "2570c8f21571182fd1878c7afe0a930fd0d9acf1a1767731b34a3b0f5aa56f1b",
       "reason": "check() と CLI。markers、new_words、lost_words は本体の _rule_candidates の1と2と同じ手順で作る（_rule_candidates の閉包は 43,375 B で入らない）"
     }
   ],

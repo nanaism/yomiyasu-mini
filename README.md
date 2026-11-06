@@ -12,7 +12,7 @@ SKILL.md は本体の SKILL.md を節ごとに写し、mini にない道具（li
 
 | ファイル・フォルダ | 中身 |
 |---|---|
-| `skills/yomiyasu-mini/SKILL.md` | スキルの本文（先頭の YAML を含めて15,204字） |
+| `skills/yomiyasu-mini/SKILL.md` | スキルの本文（先頭の YAML を含めて15,215字） |
 | `skills/yomiyasu-mini/references/` | 参照ファイル11個（`audience.md`、`calques.md`、`doc-types.md`、`domains.md`、`fact-recovery.md`、`fact-recovery-details.md`、`gemini-syntax.md`、`persona.md`、`rephrase-test.md`、`review-points.md`、`slop-catalog.md`）。`doc-types.md` と `domains.md` は本体の `doc-types/` の13個と `domains/` の3個をまとめたもので、ほかは本体と同じ名前のファイル |
 | `skills/yomiyasu-mini/scripts/` | 検査の `mini_check.py` と、本体の diff から取り出した `mini_diff_1.py`〜`mini_diff_3.py` |
 | `skills/yomiyasu-mini/LICENSE.txt` | MIT ライセンス |
@@ -32,15 +32,15 @@ SKILL.md は本体の SKILL.md を節ごとに写し、mini にない道具（li
 - ファイルはすべてのスキルを合わせて350個まで、フォルダの深さは3まで
 - スクリプトはネットワークにつながらない場所で動き、パッケージを入れられない
 
-mini は SKILL.md を先頭の YAML を含めて18,000字以下、スクリプトを1本90KB以下、参照ファイルを1本100KB以下にし、標準ライブラリだけで動くようにしています。配るファイルは17個（SKILL.md のほかに16個）で、[Copilot Cowork の文書](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development)にある SKILL.md のほかのファイルの上限（1つのスキルで20個まで、1つ5MBまで、合わせて10MBまで）にも収めています。`.zip` には先頭のフォルダを付けずに SKILL.md を根に置き、中のパスは `references/doc-types.md` のように、ファイル名を含めて2段までです。これらの上限は、生成と `.zip` を作るたびに確かめています。
+mini は SKILL.md を先頭の YAML を含めて18,000字以下、スクリプトを1本90KB以下、参照ファイルを1本100KB以下にし、標準ライブラリだけで動くようにしています。配るファイルは17個（SKILL.md のほかに16個）で、[Copilot Cowork の文書](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development)にある SKILL.md のほかのファイルの上限（1つのスキルで20個まで、1つ5MBまで、合わせて10MBまで）にも収めています。`.zip` には先頭のフォルダを付けずに SKILL.md をルートに置き、中のパスは `references/doc-types.md` のように、ファイル名を含めて2段までです。これらの上限は生成と `.zip` を作るたびに確かめています。
 
 ## なぜ作ったか
 
-本体 v3.0.0 は、SKILL.md（先頭の YAML を含めて15,656字）と参照ファイル、検査のための Python スクリプトなど、43個のファイルでできています。SKILL.md の字数は Microsoft の文書の上限（指示は2万字未満）に収まりますが、SKILL.md のほかのファイルは42個あり、Copilot Cowork の文書の上限（20個まで）を超えます。ほかに、Copilot Cowork の文書が置けないとするドットで始まる名前のフォルダ（`.codex-plugin/`）と、Microsoft の文書の表にない拡張子のない `LICENSE` があります。スクリプトのうち lint、diff、check は、どれも1本で100KBを超えます。
+本体 v3.0.0 は SKILL.md（先頭の YAML を含めて15,656字）と参照ファイル、検査のための Python スクリプトなど、43個のファイルでできています。SKILL.md の字数は Microsoft の文書の上限（指示は2万字未満）に収まりますが、SKILL.md のほかのファイルは42個あり、Copilot Cowork の文書の上限（20個まで）を超えます。ほかに、Copilot Cowork の文書が置けないとするドットで始まる名前のフォルダ（`.codex-plugin/`）と、Microsoft の文書の表にない、拡張子のない `LICENSE` があります。スクリプトのうち lint、diff、check は、どれも1本で100KBを超えます。
 
-Copilot の Agent Builder で、v2.0.0 から v2.1.0 までの本体を読み込めなかったという報告が、複数の利用者からありました。別の利用者からは、Copilot のほかのアプリで、ファイルの数やスクリプト1本の大きさで引っかかったという報告がありました。
+Copilot の Agent Builder で、v2.0.0 から v2.1.0 までの本体を読み込めなかったという報告が、複数の利用者からありました。別の利用者からは Copilot のほかのアプリで、ファイルの数やスクリプト1本の大きさで引っかかったという報告がありました。
 
-本体は、以前に短くしたとき、推敲の質が落ち、意味を変える書き直しが戻ってきたことがあります。そのため本体は削らず、別のものとして mini を作りました。
+mini は本体の文を写したうえで、ファイルの数と大きさをこれらの上限に収める形にまとめた、本体とは別のスキルです。本体は lint、diff、check の検査と、種類ごと・分野ごとの参照ファイルを含めた形のままです。
 
 ## 使い方
 
@@ -58,7 +58,7 @@ cd yomiyasu-mini
 python3 tools/build_zip.py --out dist/yomiyasu-mini-2.0.0.zip
 ```
 
-`.zip` の中身は `skills/yomiyasu-mini/` の17個のファイルで、先頭のフォルダを付けずに SKILL.md を `.zip` の根に置きます。[Microsoft の文書の Agent Builder の例](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-skills)と同じ形です。`build_zip.py` は作る前と作ったあとに上の上限を確かめ、超えていれば何も書かずに止まります。同じ中身からは、いつ作っても同じバイトの `.zip` ができます。
+`.zip` の中身は `skills/yomiyasu-mini/` の17個のファイルで、先頭のフォルダを付けずに SKILL.md を `.zip` のルートに置きます。[Microsoft の文書の Agent Builder の例](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-skills)と同じ形です。`build_zip.py` は作る前と作ったあとに上の上限を確かめ、超えていれば何も書かずに止まります。同じ中身からは、いつ作っても同じバイトの `.zip` ができます。
 
 ### Claude Code のプラグインとして入れる
 
@@ -92,18 +92,18 @@ claude plugin update yomiyasu-mini@yomiyasu-mini
 SKILL.md では、出力の形の指定がなければ、書き直した本文、変えたところ、確認の記録を返すように決めています。残したAIっぽいところ、書き手に確かめたい点、事実の確かめの欄は、あるときだけ付けます。確認の記録には、検査のスクリプトが出した状態の行をそのまま写します。測定（Claude Code）では、mini の153回の返事のすべてにこの行がありました。
 
 ```text
-yomiyasu-mini-check: ran version=1.2.0 base=v2.5.0@29d67cc meaning_risk=0 counted=0
+yomiyasu-mini-check: ran version=2.0.0 base=v3.0.0@e017740 meaning_risk=0 counted=0
 ```
 
 `ran` は検査を最後まで実行したこと、`meaning_risk` は意味が変わる恐れの件数、`counted` はそのうち本体の `--fail-on meaning-risk` が数える件数です。Python がないときは `not_run reason=no_python`、実行を断られたときは `not_run reason=not_allowed` と書き、検査をしたとは書かないように決めています。
 
-検査のスクリプトだけを動かすこともできます。`mini_check.py` はファイルを書かず、作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読みません。
+検査のスクリプトだけを動かすこともできます。`mini_check.py` はファイルを書かず、引数で渡されたファイルが作業フォルダの外か、作業フォルダから下の点で始まる名前のファイルやフォルダの中にあるときと、通常のファイルでないとき（FIFO など）は読みません。最終稿が空のときと、原文と最終稿が同じファイルのときは、本体と同じく検査しません。
 
 ```bash
 python3 skills/yomiyasu-mini/scripts/mini_check.py --source 原文.md --final 最終稿.md
 ```
 
-ファイルにできないときは、`--stdin` で原文と最終稿を1つの標準入力にまとめて渡します。区切りの行は本体の `yomiyasu_check.py run --stdin` と同じです。
+ファイルにできないときと、作業フォルダの外や作業フォルダから下の点で始まる名前の場所にあるファイルを検査するときは、`--stdin` で原文と最終稿を1つの標準入力にまとめて渡します。区切りの行は本体の `yomiyasu_check.py run --stdin` と同じです。
 
 ```bash
 python3 skills/yomiyasu-mini/scripts/mini_check.py --stdin <<'EOF'
@@ -118,8 +118,8 @@ EOF
 
 SKILL.md は本体と同じ「基本原則」「実行手順」「出力フォーマット」の3つの章でできています。
 
-- 本体 v3.0.0 の SKILL.md を節ごとに写し、見出しの名前も h1 のほかは本体のままにしています。替えたのは、mini にない道具を指す所（lint、check の run と verify と実行の記録、本体の CLI のオプション、本体の `allowed-tools` のスクリプト、本体の状態の行）と、まとめた参照ファイルの場所です。lint をかける手順（Step 2 の1）、検査（Step 3）、提出の前の照合（Step 5）は mini_check と目で見る点検の手順に書き直し、ほかの節は本体の文のままか、置き換えと削除だけを当てています。
-- front matter の `allowed-tools` には、`mini_check.py` を `python3`、`python`、`py -3` で呼ぶ3つだけを書いています。`mini_check.py` は作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中を読まないので、前もって許しても、読めるのは作業フォルダの中のファイルだけです。
+- 本体 v3.0.0 の SKILL.md を節ごとに写し、見出しの名前も h1 のほかは本体のままにしています。替えたのは、mini にない道具を指す所（lint、check の run と verify と実行の記録、本体の CLI のオプション、本体の `allowed-tools` のスクリプト、本体の状態の行）と、まとめた参照ファイルの場所です。lint をかける手順（Step 2 の1）、検査（Step 3）、提出の前の照合（Step 5）は mini_check と目で見る点検の手順に書き直し、ほかの節は本体の文のままか、置き換えと削除だけを当てています。ほかに、h1 のすぐ下に mini の前書きを足し、front matter の description を280字に収まるように言い換えています。
+- front matter の `allowed-tools` には `mini_check.py` を `python3`、`python`、`py -3` で呼ぶ3つだけを書いています。`mini_check.py` は、引数で渡されたパスが作業フォルダの外か、作業フォルダから下の点で始まる名前のファイルやフォルダの中にあれば、開かずに止まります（標準入力で渡された本文は読みます）。
 - 資料から事実を補う手順（Step 2 の3）と「事実の確かめ」の欄、相対の日付に日付を添える決まり、`python3`、`python`、`py -3` の順に試す決まりは、本体の道具を指していないので、本体の文のまま写しています。
 - 参照ファイルも本体の文を写し、mini にないファイルと道具を指す所を置き換えと削除で替えています。
 
@@ -127,34 +127,36 @@ SKILL.md は本体と同じ「基本原則」「実行手順」「出力フォ�
 
 ## 測った結果
 
-本体 v2.5.0 の `tests/corpus/` の51本（`raw_ai/` 26本、`blacklist_ai/` 24本、`edge_cases/` 1本。mini 1.1.0 の測定と同じ51本）を、本体 v2.5.0 と mini で3回ずつ推敲させました。推敲させたのは Claude Code の claude-opus-5-5 で、effort は high です。本体と mini で同じモデルと設定を使いました。意味が変わる恐れは本体 v2.5.0 の `yomiyasu_diff.py --fail-on meaning-risk` で、残った候補は `yomiyasu_lint.py` で数えました。
+本体 v3.0.0 の `tests/corpus/` の51本（`raw_ai/` 26本、`blacklist_ai/` 24本、`edge_cases/` 1本。mini 1.1.0 と 1.2.0 の測定と同じ51本）を、本体 v3.0.0 と mini で3回ずつ推敲させました。推敲させたのは Claude Code の claude-opus-5-5 で、effort は high です。本体と mini で同じモデルと設定を使いました。意味が変わる恐れは本体の `yomiyasu_diff.py --fail-on meaning-risk` で、残った候補は本体 v2.5.0 の `yomiyasu_lint.py` で数えました。
 
 | | 本体 | mini |
 |---|---|---|
-| 意味が変わる恐れ（`--fail-on meaning-risk` が数える件数。51本×3回の合計） | 3 | 2 |
-| 意味が変わる恐れ（1回目・2回目・3回目） | 2・1・0 | 1・1・0 |
-| 書き直した文に残った warn 以上の候補（1回目・2回目・3回目。元の文では30） | 22・21・22 | 22・22・23 |
-| 書き換えた量の中央値（元の文の空白を除く1,000字あたりの字数。1回目・2回目・3回目） | 13.3・13.6・13.7 | 13.6・25.6・18.1 |
-| 入力トークンの中央値（1本） | 277,827 | 123,589 |
+| 意味が変わる恐れ（`--fail-on meaning-risk` が数える件数。51本×3回の合計） | 4 | 3 |
+| 意味が変わる恐れ（1回目・2回目・3回目） | 1・2・1 | 1・1・1 |
+| 書き直した文に残った warn 以上の候補（1回目・2回目・3回目。元の文では30） | 19・20・19 | 20・22・20 |
+| 書き換えた量の中央値（元の文の空白を除く1,000字あたりの字数。1回目・2回目・3回目） | 21.2・28.0・20.6 | 18.2・22.2・15.7 |
+| 入力トークンの中央値（1本） | 164,403 | 135,247 |
 
-測る前に決めた合格の条件は、mini の3回の合計が、同じ51本の本体の3回の合計を超えないことです。mini は2件で、本体の3件を超えていないので、この条件を満たしています。
+測る前に決めた合格の条件は、mini の3回の合計が、同じ51本の本体の3回の合計を超えないことです。mini は3件で、本体の4件を超えていないので、この条件を満たしています。
 
-mini の2件を1件ずつ読みました。1件は「外部APIの仕様変更やスキーマ変更が、業務ロジックの修正を伴う」を「外部APIの仕様やスキーマを変更すると業務ロジックも修正が必要になる」にした文です。変更があれば修正も要るという関係は同じですが、事実を述べる「伴う」が、必要を述べる「必要になる」に変わっています。もう1件は「1メソッド」を「1つのメソッド」にした文で、意味は変わっていません。本体の3件は提案の文末の「〜ようにします」を「〜ようにしてください」にした文（2回）と、「お願いしたいことは3点あります。」を「次の3点をお願いします。」にした文です。
+測ったのは、検査のスクリプトが入力を確かめる所と人向けの出力の文、SKILL.md の Step 3 の `--stdin` を使う場面を直す前の一式です。測った153回について、それぞれ最後に検査を呼び出したコマンドを直したあとのスクリプトで動かし直すと、状態の行の `base=` の値のほかは記録と同じ出力になりました（[measurement/README.md](./measurement/README.md)）。
 
-測り方と1件ずつの読みは [measurement/README.md](./measurement/README.md) に、1本ごとの数は [measurement/results.json](./measurement/results.json) にあります。本体 v2.4.0 から作った mini 1.1.0 の測定は [measurement/v2.4.0/README.md](./measurement/v2.4.0/README.md) に、本体 v2.2.2 から作った mini 1.0.0 の測定は [measurement/v2.2.2/README.md](./measurement/v2.2.2/README.md) にあります。
+mini の3件を1件ずつ読みました。1件は「1メソッド」を「1つのメソッド」にした文で、本体も3回とも同じ書き換えをしています。意味は変わっていません。1件はコードレビューの2つ目の提案の文末「…見えないようにします」を「…見えないようにしてください」にした文です。書き手の意志の言い方が依頼の言い方に替わっていて、mini の返事は書き手に確かめたい点でこの文末を尋ねています。もう1件は「BFFを1枚挟む」を「BFFの層を1つ挟む」にした文で、意味は変わっていません。本体の4件は「1メソッド」を「1つのメソッド」にした文（3回）と、「業務ロジックの修正を伴う」を「業務ロジックの修正が必要になる」にした文です。
+
+測り方と1件ずつの読みは [measurement/README.md](./measurement/README.md) に、1本ごとの数は [measurement/results.json](./measurement/results.json) にあります。前のバージョンの測定は、mini 1.2.0 のものが [measurement/v2.5.0/README.md](./measurement/v2.5.0/README.md) に、mini 1.1.0 のものが [measurement/v2.4.0/README.md](./measurement/v2.4.0/README.md) に、mini 1.0.0 のものが [measurement/v2.2.2/README.md](./measurement/v2.2.2/README.md) にあります。
 
 ## 本体との違い
 
 | | yomiyasu-mini | yomiyasu（本体） |
 |---|---|---|
-| SKILL.md | 15,204字 | 15,656字（v3.0.0） |
+| SKILL.md | 15,215字 | 15,656字（v3.0.0） |
 | 参照ファイル | 11本（文書の種類ごとと分野ごとのファイルを、それぞれ1本にまとめた） | 種類ごと、分野ごとに分かれた参照ファイルと、lint が読む語のファイル |
 | 検査 | 意味が変わる恐れ（本体の diff と同じ結果） | lint（AIらしい言い回しの候補）、diff、最終稿の照合と記録 |
 | 状態の行 | `yomiyasu-mini-check: ran …` | `yomiyasu-check: executed …` |
 
 mini の検査は、本体の diff が出す意味が変わる恐れ（`meaning_risks`）を、本体と同じ結果で出します。本体の `tests/corpus/` の48組と、本体の試験から集めた4,166の入力で、本体 v3.0.0 の `yomiyasu_diff.py` と同じ結果になることを試験で確かめています。
 
-mini には lint がありません。AIらしい言い回しや直訳語、プロジェクトの語の一覧（`.yomiyasu-words/` の `allow.txt`、`flag.txt`、`flag-patterns.txt`）の語が残っていないかは、モデルが文を読んで確かめるように SKILL.md で決めています。本体の check の実行の記録（run と verify）もないので、mini の状態の行は本体と別の形にしています。
+mini には lint がありません。AIらしい言い回しや直訳語と、プロジェクトの語の一覧（`.yomiyasu-words/` の `flag.txt` と `flag-patterns.txt`）の語が残っていないかは、モデルが文を読んで確かめるように SKILL.md で決めています（`allow.txt` の語は直しません）。本体の check の実行の記録（run と verify）もないので、mini の状態の行は本体と別の形にしています。
 
 ## どちらを使えばいいか
 

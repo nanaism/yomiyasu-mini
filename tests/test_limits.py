@@ -1,7 +1,7 @@
 """配る一式の上限の試験（値は tools/limits.py）。
 
 SKILL.md は18,000字以下、description は280字以下、front matter は800字以内、スクリプトは1本90,000バイト以下、
-ファイルの数は file_budget と同じ、深さは .zip の根からファイル名を含めて3段以内、拡張子は Microsoft の文書にあるものだけ、
+ファイルの数は file_budget と同じ、深さは .zip のルートからファイル名を含めて3段以内、拡張子は Microsoft の文書にあるものだけ、
 1ファイル25MB以下、.zip は50MB以下、README に書かないことがない、を確かめる。
 Copilot Cowork の上限（SKILL.md は1,000,000バイト以下、SKILL.md のほかのファイルは20個以下で1つ5,000,000バイト以下、
 合わせて10,000,000バイト以下、.zip は10,000,000バイト以下、ドットで始まる名前と Windows の予約名を置かない）も確かめる。
@@ -87,6 +87,21 @@ class LimitValuesTest(unittest.TestCase):
             "open（モードが定数でない）": dict(base, **{"scripts/a.py": b"m = 'a'\nopen('x', m)\n"}),
             "__import__": dict(base, **{"scripts/a.py": b"__import__('subprocess')\n"}),
             "import_module": dict(base, **{"scripts/a.py": b"import importlib\nimportlib.import_module('subprocess')\n"}),
+            "getattr(os, 'remove')": dict(base, **{"scripts/a.py": b"import os\ngetattr(os, 'remove')('x')\n"}),
+            "vars(os)": dict(base, **{"scripts/a.py": b"import os\nvars(os)['system']('id')\n"}),
+            "os.__dict__": dict(base, **{"scripts/a.py": b"import os\nos.__dict__['system']('id')\n"}),
+            "3行目で os.system": dict(base, **{"scripts/a.py": b"import os\n\nos.path.os.system('id')\n"}),
+            "os.utime": dict(base, **{"scripts/a.py": b"import os\nos.utime('x')\n"}),
+            "os.fdopen": dict(base, **{"scripts/a.py": b"import os\nos.fdopen(1, 'w')\n"}),
+            "3行目で open（モードが定数でない）": dict(base, **{"scripts/a.py": b"\n\nopen('x', **{'mode': 'w'})\n"}),
+            "4行目で open（モードが定数でない）": dict(base, **{"scripts/a.py": b"\n\na = ('x', 'w')\nopen(*a)\n"}),
+            "2行目で os.system": dict(base, **{"scripts/a.py": b"import os.path\nos.system('id')\n"}),
+            "os.fchmod": dict(base, **{"scripts/a.py": b"import os\nos.fchmod(1, 0)\n"}),
+            "5行目で open（モード w）": dict(base, **{"scripts/a.py": b"\n\n\nimport builtins\nbuiltins.open('x', 'w')\n"}),
+            "6行目で open（モード w）": dict(base, **{"scripts/a.py": b"\n\n\n\nimport io\nio.FileIO('x', 'w')\n"}),
+            "7行目で open（モード w）": dict(base, **{"scripts/a.py": b"\n\n\n\n\nfrom io import open as o\no('x', 'w')\n"}),
+            "sys.modules['os']": dict(base, **{"scripts/a.py": b"import sys\nsys.modules['os'].remove('x')\n"}),
+            "exec（文字列）": dict(base, **{"scripts/a.py": b"exec('import subprocess')\n"}),
             "読めません": dict(base, **{"scripts/a.py": b"def (:\n"}),
             "25,000,000": dict(base, **{"big.txt": b"x" * 25000001}),
             "100,000": dict(base, **{"references/rules.md": b"x" * 100001}),
@@ -103,7 +118,9 @@ class LimitValuesTest(unittest.TestCase):
         self.assertTrue(any("ファイルが 351個あり、上限の 350個" in p for p in limits.files_problems(many, "yomiyasu-mini")))
         self.assertEqual(limits.files_problems({"SKILL.md": base["SKILL.md"], "scripts/a.py": b"import json\n"}, "yomiyasu-mini"), [])
         # 読むだけの open と os.path は使ってよい
-        reading = b"import os\nwith open(os.path.join('a', 'b'), 'rb') as h:\n    h.read()\nopen('c')\nos.getcwd()\n"
+        reading = (b"import os\nwith open(os.path.join('a', 'b'), 'rb') as h:\n    h.read()\nopen('c')\nos.getcwd()\n"
+                   b"os.path.samestat(os.stat('.'), os.stat('..'))\nos.path.samefile('a', 'b')\n"
+                   b"q = os.sep.replace('a', 'b')\nflag = getattr(os, 'O_NONBLOCK', 0)\nexec(compile('', 'x', 'exec'))\n")
         self.assertEqual(limits.files_problems({"SKILL.md": base["SKILL.md"], "scripts/a.py": reading}, "yomiyasu-mini"), [])
         self.assertEqual(limits.files_problems(dict(base, **{"references/rules.md": b"x" * 100000}), "yomiyasu-mini"), [])
         # スキルの名前を None にすれば、SKILL.md の name は形だけを確かめる。
@@ -111,7 +128,7 @@ class LimitValuesTest(unittest.TestCase):
         self.assertTrue(limits.files_problems(base, "other-name"))
 
     def test_depth_counts_from_the_root(self):
-        # 深さは .zip の根（配る一式のフォルダの直下）から、ファイル名を含めて数える。先頭のフォルダは数えない。
+        # 深さは .zip のルート（配る一式のフォルダの直下）から、ファイル名を含めて数える。先頭のフォルダは数えない。
         base = {"SKILL.md": skill().encode("utf-8")}
         for path in ("LICENSE.txt", "references/rules.md", "references/lists/x.md"):
             with self.subTest(path=path):
@@ -176,7 +193,7 @@ class LimitValuesTest(unittest.TestCase):
         return path
 
     def test_zip(self):
-        # SKILL.md を .zip の根に置き、先頭のフォルダを付けない形だけを通す。
+        # SKILL.md を .zip のルートに置き、先頭のフォルダを付けない形だけを通す。
         good = [("LICENSE.txt", b"MIT\n"), ("SKILL.md", skill().encode("utf-8")), ("references/rules.md", b"x")]
         self.assertEqual(limits.zip_problems(self.write_zip(good), "yomiyasu-mini"), [])
         self.assertEqual(limits.zip_problems(self.write_zip(good), None), [])
@@ -185,9 +202,9 @@ class LimitValuesTest(unittest.TestCase):
         # 1.2.0 までの形（先頭のフォルダ yomiyasu-mini/ の下に入れる）は通さない。
         problems = limits.zip_problems(self.write_zip([("yomiyasu-mini/" + n, d) for n, d in good]), "yomiyasu-mini")
         self.assertTrue(any("先頭のフォルダ yomiyasu-mini/" in p for p in problems), problems)
-        self.assertTrue(any("SKILL.md がフォルダの直下（.zip では根）" in p for p in problems), problems)
+        self.assertTrue(any("SKILL.md がフォルダの直下（.zip ではルート）" in p for p in problems), problems)
         problems = limits.zip_problems(self.write_zip([("other/SKILL.md", good[1][1])]), None)
-        self.assertTrue(any("SKILL.md がフォルダの直下（.zip では根）" in p for p in problems), problems)
+        self.assertTrue(any("SKILL.md がフォルダの直下（.zip ではルート）" in p for p in problems), problems)
         cases = {
             "フォルダの項目 references/": good[:2] + [("references/", b"")] + good[2:],
             "順に並んでいません": [good[1], good[0], good[2]],
@@ -318,7 +335,7 @@ class RealBundleTest(BundleCheck, unittest.TestCase):
             self.assertLessEqual(size, limits.REFERENCE_MAX_BYTES, "references/{} が {:,}バイトあります".format(name, size))
 
     def test_readme_has_only_facts(self):
-        # 公開する README は2つ（リポジトリの根と、測定の記録）。どちらも同じ決まりで見る。
+        # 公開する README は2つ（リポジトリのルートと、測定の記録）。どちらも同じ決まりで見る。
         for name in ("README.md", os.path.join("measurement", "README.md")):
             with self.subTest(name=name):
                 path = os.path.join(_util.REPO, name)

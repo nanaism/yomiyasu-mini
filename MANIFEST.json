@@ -11,11 +11,11 @@
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "d7cf3f536b68dde35fd51daa868be79b891b59f3559dfbb551d581242f29a94e"
+      "sha256": "bf230552a83f52f6b2c419f77d2a30a648d29eba174cec351b439750338538d3"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "c5c20cec51e54fab629ad044f3b02c68e6a150c7f0959cb9af96d0e4beb709b2"
+      "sha256": "5d2e956bb06ac564ace0e5984bfdee07f22ea2b67f2b92c64bec6c77af41fa3e"
     }
   ],
   "files": [
@@ -27,9 +27,9 @@
     },
     {
       "path": "skills/yomiyasu-mini/SKILL.md",
-      "bytes": 40188,
-      "chars": 15204,
-      "sha256": "a90db3d2d5b0c0bd5acef9485bceca1d968389ff74be67b8198a88ef97bbd161"
+      "bytes": 40197,
+      "chars": 15215,
+      "sha256": "6271d80f45a9f4f67ae8efc6a5b82165a67786ffa7223d4c4611af907ab20399"
     },
     {
       "path": "skills/yomiyasu-mini/references/audience.md",
@@ -99,9 +99,9 @@
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
-      "bytes": 82553,
-      "chars": 69986,
-      "sha256": "0c97edbd82bd9f2467af95ea23568b3acd1a0fa9ed3f8324245842e217951454"
+      "bytes": 86307,
+      "chars": 72492,
+      "sha256": "cd42179590a7f0cb7ccdc9315ab655b3cb074136fecf8d8057a211f869003d3c"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
@@ -695,7 +695,7 @@
       "kind": "rewritten",
       "id": "step3",
       "text": "extract/rewritten/step3.md",
-      "text_sha256": "45374eccc198317e5d2e88d5f47fdcf1eefb36f404b84cd621684f8d0720ada1",
+      "text_sha256": "2440bf9dba3cdf26cab65f9a24872a2dff208bc3a3ec97c5a428f705286184e3",
       "from": [
         {
           "source": "skills/yomiyasu/SKILL.md",
@@ -3377,7 +3377,7 @@
         },
         {
           "output": "scripts/mini_check.py",
-          "bytes": 82553,
+          "bytes": 86307,
           "units": 87,
           "body_bytes": 66464,
           "names": [

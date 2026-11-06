@@ -307,6 +307,15 @@ class FixtureTableStopTest(unittest.TestCase):
                       ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py * *)"],
                       ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py; rm *)"],
                       ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py $(id) *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)\n"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --json=1)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py foo *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --json - *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --JSON *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py -- *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --_x *)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --source)"],
+                      ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py --source= *)"],
                       [], "Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)"):
             with self.subTest(value=value):
                 self.table["front_matter"]["allowed_tools"] = value
@@ -335,6 +344,11 @@ class FixtureTableStopTest(unittest.TestCase):
         with open(os.path.join(self.repo, _util.OUTPUT_DIR, "SKILL.md"), encoding="utf-8") as handle:
             tight = handle.read()
         self.assertEqual(tight, loose.replace("### 文書の立場と文末\n\n文末を選ぶ前に", "### 文書の立場と文末\n文末を選ぶ前に", 1))
+
+    def test_join_on_first_part_stops(self):
+        self.part("intro")["join"] = "tight"
+        self.save()
+        self.assertStopped(self.generate("--accept"), "FORMAT", "join")
 
     def test_join_other_value_stops(self):
         for value in ("loose", "", True, None):

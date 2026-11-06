@@ -142,6 +142,25 @@ class FixtureGenerateTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(repo, "skills")), "本番の出力に書いている")
         self.assertFalse(os.path.exists(os.path.join(repo, "MANIFEST.json")), "本番の出力に書いている")
 
+    def test_measure_variant_tight_part_needs_its_previous_part(self):
+        # join "tight" の part は前の part につなぐ。前の part だけを外すと別の節の続きになるので止まる
+        repo = _util.copy_fixture(self)
+        path = os.path.join(repo, "extract", "table.json")
+        table = _util.load_json(path)
+        parts = {part["id"]: part for doc in table["documents"] for part in doc["parts"]}
+        parts["stance-first"]["join"] = "tight"
+        parts["status"]["join"] = "tight"
+        _util.write_json(path, table)
+        out = self.variant_out(repo, "no-stance-head")
+        done = self.generate(repo, "--measure-variant", "--drop", "stance-head", "--out", out)
+        self.assertEqual(done.returncode, 2, done.stdout + done.stderr)
+        self.assertIn("DROP", done.stderr)
+        self.assertIn("stance-first", done.stderr)
+        # 前の part と一緒に外れるなら作れる（step3 を外すと drop_with で status も外れる）
+        out = self.variant_out(repo, "no-step3-tight")
+        done = self.generate(repo, "--measure-variant", "--drop", "step3", "--out", out)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
     def test_measure_variant_without_scripts_allows_missing_reference(self):
         repo = _util.copy_fixture(self)
         out = self.variant_out(repo, "no-scripts")

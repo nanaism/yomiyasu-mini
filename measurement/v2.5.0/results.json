@@ -1,0 +1,8022 @@
+{
+ "runs": [
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 59.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 48.3,
+   "input_tokens": 277346,
+   "cached_input_tokens": 224488,
+   "output_tokens": 4011
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 30.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 51.2,
+   "input_tokens": 227215,
+   "cached_input_tokens": 173469,
+   "output_tokens": 4503
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 48.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 62.8,
+   "input_tokens": 285328,
+   "cached_input_tokens": 228737,
+   "output_tokens": 6212
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 11.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.5,
+   "input_tokens": 385477,
+   "cached_input_tokens": 332519,
+   "output_tokens": 3909
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 15.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.8,
+   "input_tokens": 223732,
+   "cached_input_tokens": 172133,
+   "output_tokens": 3151
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 30.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.4,
+   "input_tokens": 285649,
+   "cached_input_tokens": 231299,
+   "output_tokens": 4628
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 15.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 51.7,
+   "input_tokens": 349694,
+   "cached_input_tokens": 291783,
+   "output_tokens": 4529
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 2.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.8,
+   "input_tokens": 328476,
+   "cached_input_tokens": 277044,
+   "output_tokens": 2917
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 45.5,
+   "input_tokens": 224553,
+   "cached_input_tokens": 172234,
+   "output_tokens": 3908
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.5,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.0,
+   "input_tokens": 275505,
+   "cached_input_tokens": 224319,
+   "output_tokens": 3308
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.0,
+   "input_tokens": 225269,
+   "cached_input_tokens": 172745,
+   "output_tokens": 4261
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 20.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 59.1,
+   "input_tokens": 333562,
+   "cached_input_tokens": 280063,
+   "output_tokens": 5170
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 27.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.1,
+   "input_tokens": 222838,
+   "cached_input_tokens": 171220,
+   "output_tokens": 3599
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.9,
+   "input_tokens": 272528,
+   "cached_input_tokens": 221990,
+   "output_tokens": 2969
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 25.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 52.9,
+   "input_tokens": 226022,
+   "cached_input_tokens": 173005,
+   "output_tokens": 4114
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 20.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.8,
+   "input_tokens": 281803,
+   "cached_input_tokens": 228353,
+   "output_tokens": 4556
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 48.0,
+   "input_tokens": 226754,
+   "cached_input_tokens": 173745,
+   "output_tokens": 4567
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.3,
+   "input_tokens": 221827,
+   "cached_input_tokens": 170924,
+   "output_tokens": 3376
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 1,
+   "counted": 1,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 18.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 55.7,
+   "input_tokens": 292608,
+   "cached_input_tokens": 234374,
+   "output_tokens": 5089
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "changed_per_1000": 7.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.8,
+   "input_tokens": 333501,
+   "cached_input_tokens": 279578,
+   "output_tokens": 3477
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.8,
+   "input_tokens": 275253,
+   "cached_input_tokens": 223259,
+   "output_tokens": 3314
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 27.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 57.2,
+   "input_tokens": 278192,
+   "cached_input_tokens": 225010,
+   "output_tokens": 4080
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 11.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.1,
+   "input_tokens": 277694,
+   "cached_input_tokens": 224702,
+   "output_tokens": 3626
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.6,
+   "input_tokens": 329266,
+   "cached_input_tokens": 277410,
+   "output_tokens": 3624
+  },
+  {
+   "cond": "main",
+   "doc": "edge_cases/edge_kiku_45",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 26.2,
+   "input_tokens": 270843,
+   "cached_input_tokens": 221258,
+   "output_tokens": 1835
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 30.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 63.3,
+   "input_tokens": 331340,
+   "cached_input_tokens": 278668,
+   "output_tokens": 4134
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 110.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 72.5,
+   "input_tokens": 338312,
+   "cached_input_tokens": 283005,
+   "output_tokens": 5664
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.6,
+   "input_tokens": 273253,
+   "cached_input_tokens": 222308,
+   "output_tokens": 2375
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 34.2,
+   "input_tokens": 221908,
+   "cached_input_tokens": 171001,
+   "output_tokens": 3014
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 50.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 58.7,
+   "input_tokens": 282440,
+   "cached_input_tokens": 227183,
+   "output_tokens": 5461
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 2.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.1,
+   "input_tokens": 276068,
+   "cached_input_tokens": 224695,
+   "output_tokens": 2975
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.8,
+   "input_tokens": 274845,
+   "cached_input_tokens": 224010,
+   "output_tokens": 3110
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 7.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.5,
+   "input_tokens": 278924,
+   "cached_input_tokens": 225848,
+   "output_tokens": 3672
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 17.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.7,
+   "input_tokens": 225440,
+   "cached_input_tokens": 172684,
+   "output_tokens": 3789
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.4,
+   "input_tokens": 222027,
+   "cached_input_tokens": 170841,
+   "output_tokens": 3146
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 1,
+   "counted": 1,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 131.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.9,
+   "input_tokens": 226312,
+   "cached_input_tokens": 173088,
+   "output_tokens": 4402
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.4,
+   "input_tokens": 337938,
+   "cached_input_tokens": 284058,
+   "output_tokens": 3221
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 13.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.4,
+   "input_tokens": 330088,
+   "cached_input_tokens": 277672,
+   "output_tokens": 3386
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.9,
+   "input_tokens": 220703,
+   "cached_input_tokens": 170486,
+   "output_tokens": 2676
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 20.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.6,
+   "input_tokens": 330895,
+   "cached_input_tokens": 277501,
+   "output_tokens": 4083
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.6,
+   "input_tokens": 273371,
+   "cached_input_tokens": 222501,
+   "output_tokens": 3418
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 28.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 56.1,
+   "input_tokens": 446191,
+   "cached_input_tokens": 391754,
+   "output_tokens": 4985
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.1,
+   "input_tokens": 276326,
+   "cached_input_tokens": 223746,
+   "output_tokens": 4029
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 7.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.1,
+   "input_tokens": 277318,
+   "cached_input_tokens": 224648,
+   "output_tokens": 3523
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 62.5,
+   "input_tokens": 276509,
+   "cached_input_tokens": 223942,
+   "output_tokens": 3890
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 4.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 61.8,
+   "input_tokens": 277827,
+   "cached_input_tokens": 224567,
+   "output_tokens": 4574
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 18.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 53.3,
+   "input_tokens": 277624,
+   "cached_input_tokens": 224566,
+   "output_tokens": 4259
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 36.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.8,
+   "input_tokens": 329838,
+   "cached_input_tokens": 277715,
+   "output_tokens": 3627
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 18.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 64.0,
+   "input_tokens": 390467,
+   "cached_input_tokens": 336419,
+   "output_tokens": 4360
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/09_listicle_patterns",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 8,
+    "info": 5
+   },
+   "changed_per_1000": 389.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 94.6,
+   "input_tokens": 377297,
+   "cached_input_tokens": 310310,
+   "output_tokens": 7731
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/10_essay_fragments",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 2
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 6
+   },
+   "changed_per_1000": 130.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.8,
+   "input_tokens": 284555,
+   "cached_input_tokens": 230439,
+   "output_tokens": 3477
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 141.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 86.7,
+   "input_tokens": 353092,
+   "cached_input_tokens": 294287,
+   "output_tokens": 7376
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.8,
+   "input_tokens": 274470,
+   "cached_input_tokens": 223787,
+   "output_tokens": 2985
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 30.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 56.5,
+   "input_tokens": 287288,
+   "cached_input_tokens": 231685,
+   "output_tokens": 5297
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 13.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.2,
+   "input_tokens": 224100,
+   "cached_input_tokens": 172287,
+   "output_tokens": 3546
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 15.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.9,
+   "input_tokens": 279554,
+   "cached_input_tokens": 226331,
+   "output_tokens": 3570
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 134.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 63.8,
+   "input_tokens": 285774,
+   "cached_input_tokens": 229297,
+   "output_tokens": 6162
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 23.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 60.4,
+   "input_tokens": 281902,
+   "cached_input_tokens": 227554,
+   "output_tokens": 4618
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 2.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.7,
+   "input_tokens": 273347,
+   "cached_input_tokens": 222583,
+   "output_tokens": 2323
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 30.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.6,
+   "input_tokens": 225965,
+   "cached_input_tokens": 172880,
+   "output_tokens": 4181
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.7,
+   "input_tokens": 221367,
+   "cached_input_tokens": 170616,
+   "output_tokens": 3259
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 74.1,
+   "input_tokens": 279029,
+   "cached_input_tokens": 225419,
+   "output_tokens": 5198
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 20.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.7,
+   "input_tokens": 224377,
+   "cached_input_tokens": 171984,
+   "output_tokens": 4208
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.7,
+   "input_tokens": 224099,
+   "cached_input_tokens": 171904,
+   "output_tokens": 3691
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.2,
+   "input_tokens": 272894,
+   "cached_input_tokens": 222196,
+   "output_tokens": 3042
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 23.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.6,
+   "input_tokens": 330964,
+   "cached_input_tokens": 278182,
+   "output_tokens": 3792
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 26.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 55.9,
+   "input_tokens": 405465,
+   "cached_input_tokens": 347030,
+   "output_tokens": 5291
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.8,
+   "input_tokens": 227449,
+   "cached_input_tokens": 174077,
+   "output_tokens": 4741
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.4,
+   "input_tokens": 339956,
+   "cached_input_tokens": 284456,
+   "output_tokens": 3415
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 1,
+   "counted": 1,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 22.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 62.1,
+   "input_tokens": 335808,
+   "cached_input_tokens": 281335,
+   "output_tokens": 4867
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "changed_per_1000": 7.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.3,
+   "input_tokens": 330758,
+   "cached_input_tokens": 278125,
+   "output_tokens": 3013
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 62.2,
+   "input_tokens": 277621,
+   "cached_input_tokens": 224502,
+   "output_tokens": 4564
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 8.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.3,
+   "input_tokens": 330024,
+   "cached_input_tokens": 277611,
+   "output_tokens": 3919
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 7.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.1,
+   "input_tokens": 330414,
+   "cached_input_tokens": 277945,
+   "output_tokens": 3369
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.6,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.9,
+   "input_tokens": 272799,
+   "cached_input_tokens": 222113,
+   "output_tokens": 2955
+  },
+  {
+   "cond": "main",
+   "doc": "edge_cases/edge_kiku_45",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 26.6,
+   "input_tokens": 323255,
+   "cached_input_tokens": 273497,
+   "output_tokens": 1871
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 62.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 61.1,
+   "input_tokens": 338616,
+   "cached_input_tokens": 284095,
+   "output_tokens": 4860
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 21.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.7,
+   "input_tokens": 277372,
+   "cached_input_tokens": 224588,
+   "output_tokens": 3352
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 45.6,
+   "input_tokens": 338293,
+   "cached_input_tokens": 282685,
+   "output_tokens": 4174
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.3,
+   "input_tokens": 328827,
+   "cached_input_tokens": 276806,
+   "output_tokens": 3372
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 9.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.1,
+   "input_tokens": 226312,
+   "cached_input_tokens": 173521,
+   "output_tokens": 3994
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.8,
+   "input_tokens": 221149,
+   "cached_input_tokens": 170499,
+   "output_tokens": 3034
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 33.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 45.3,
+   "input_tokens": 335699,
+   "cached_input_tokens": 282370,
+   "output_tokens": 4154
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 7.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.4,
+   "input_tokens": 278327,
+   "cached_input_tokens": 224952,
+   "output_tokens": 4359
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 20.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 48.6,
+   "input_tokens": 282376,
+   "cached_input_tokens": 227721,
+   "output_tokens": 4396
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.2,
+   "input_tokens": 223297,
+   "cached_input_tokens": 171571,
+   "output_tokens": 3490
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 110.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.0,
+   "input_tokens": 226169,
+   "cached_input_tokens": 173420,
+   "output_tokens": 3756
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 13.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.0,
+   "input_tokens": 329828,
+   "cached_input_tokens": 277484,
+   "output_tokens": 3769
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 31.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 45.0,
+   "input_tokens": 225665,
+   "cached_input_tokens": 172694,
+   "output_tokens": 4320
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 17.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.6,
+   "input_tokens": 276989,
+   "cached_input_tokens": 224295,
+   "output_tokens": 3763
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.9,
+   "input_tokens": 224165,
+   "cached_input_tokens": 172182,
+   "output_tokens": 3437
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 11.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.3,
+   "input_tokens": 275844,
+   "cached_input_tokens": 223693,
+   "output_tokens": 3626
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 11.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 45.7,
+   "input_tokens": 222931,
+   "cached_input_tokens": 171330,
+   "output_tokens": 3378
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 19.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.7,
+   "input_tokens": 225091,
+   "cached_input_tokens": 172499,
+   "output_tokens": 3906
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 18.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 56.4,
+   "input_tokens": 226314,
+   "cached_input_tokens": 173104,
+   "output_tokens": 4098
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 43.2,
+   "input_tokens": 278650,
+   "cached_input_tokens": 226026,
+   "output_tokens": 4036
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 47.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 68.0,
+   "input_tokens": 405071,
+   "cached_input_tokens": 345861,
+   "output_tokens": 6284
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.4,
+   "input_tokens": 222249,
+   "cached_input_tokens": 170943,
+   "output_tokens": 3273
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 36.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 56.5,
+   "input_tokens": 276535,
+   "cached_input_tokens": 224144,
+   "output_tokens": 3833
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 4.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.9,
+   "input_tokens": 225805,
+   "cached_input_tokens": 172942,
+   "output_tokens": 3975
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/09_listicle_patterns",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 3
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 8,
+    "info": 5
+   },
+   "changed_per_1000": 291.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 61.3,
+   "input_tokens": 346658,
+   "cached_input_tokens": 288475,
+   "output_tokens": 5832
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/10_essay_fragments",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 2
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 6
+   },
+   "changed_per_1000": 130.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 64.0,
+   "input_tokens": 407544,
+   "cached_input_tokens": 347606,
+   "output_tokens": 4975
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 125.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 81.7,
+   "input_tokens": 337481,
+   "cached_input_tokens": 281982,
+   "output_tokens": 5627
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 197.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 51.4,
+   "input_tokens": 226870,
+   "cached_input_tokens": 173383,
+   "output_tokens": 4111
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 14.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.7,
+   "input_tokens": 281044,
+   "cached_input_tokens": 228036,
+   "output_tokens": 4029
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 11.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 51.7,
+   "input_tokens": 332670,
+   "cached_input_tokens": 279002,
+   "output_tokens": 4445
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 13.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.9,
+   "input_tokens": 403026,
+   "cached_input_tokens": 345554,
+   "output_tokens": 3918
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/02_incident_report_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 59.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 55.9,
+   "input_tokens": 345963,
+   "cached_input_tokens": 287396,
+   "output_tokens": 5540
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 2.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 66.9,
+   "input_tokens": 327970,
+   "cached_input_tokens": 276529,
+   "output_tokens": 2837
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 4.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.1,
+   "input_tokens": 226976,
+   "cached_input_tokens": 174205,
+   "output_tokens": 3565
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/03_pr_description_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 33.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 53.0,
+   "input_tokens": 282058,
+   "cached_input_tokens": 227374,
+   "output_tokens": 4621
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.8,
+   "input_tokens": 274812,
+   "cached_input_tokens": 223324,
+   "output_tokens": 3515
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.3,
+   "input_tokens": 332731,
+   "cached_input_tokens": 279403,
+   "output_tokens": 4354
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 17.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 54.7,
+   "input_tokens": 328763,
+   "cached_input_tokens": 276732,
+   "output_tokens": 3754
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 12.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 60.9,
+   "input_tokens": 279398,
+   "cached_input_tokens": 226591,
+   "output_tokens": 3869
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.9,
+   "input_tokens": 272580,
+   "cached_input_tokens": 222035,
+   "output_tokens": 2816
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/05_comparison_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 25.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.3,
+   "input_tokens": 226595,
+   "cached_input_tokens": 173391,
+   "output_tokens": 4434
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 22.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.5,
+   "input_tokens": 279314,
+   "cached_input_tokens": 225638,
+   "output_tokens": 4470
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 31.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 71.1,
+   "input_tokens": 287031,
+   "cached_input_tokens": 230272,
+   "output_tokens": 6800
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.4,
+   "input_tokens": 221717,
+   "cached_input_tokens": 171142,
+   "output_tokens": 3306
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 45.5,
+   "input_tokens": 280413,
+   "cached_input_tokens": 227399,
+   "output_tokens": 4126
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "changed_per_1000": 7.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 59.8,
+   "input_tokens": 278737,
+   "cached_input_tokens": 225256,
+   "output_tokens": 3830
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 67.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 51.7,
+   "input_tokens": 278061,
+   "cached_input_tokens": 224599,
+   "output_tokens": 4697
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 32.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 59.6,
+   "input_tokens": 278531,
+   "cached_input_tokens": 224953,
+   "output_tokens": 4190
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 11.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.4,
+   "input_tokens": 225158,
+   "cached_input_tokens": 172742,
+   "output_tokens": 3235
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.9,
+   "input_tokens": 275558,
+   "cached_input_tokens": 223485,
+   "output_tokens": 3418
+  },
+  {
+   "cond": "main",
+   "doc": "edge_cases/edge_kiku_45",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 34.0,
+   "input_tokens": 321802,
+   "cached_input_tokens": 272287,
+   "output_tokens": 1781
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 32.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 58.7,
+   "input_tokens": 226479,
+   "cached_input_tokens": 173285,
+   "output_tokens": 4682
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 90.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 62.9,
+   "input_tokens": 281338,
+   "cached_input_tokens": 226602,
+   "output_tokens": 4812
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/01_tech_arch_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 14.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.0,
+   "input_tokens": 223784,
+   "cached_input_tokens": 171813,
+   "output_tokens": 3504
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 32.7,
+   "input_tokens": 273890,
+   "cached_input_tokens": 223297,
+   "output_tokens": 2761
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 10.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 72.4,
+   "input_tokens": 286701,
+   "cached_input_tokens": 230090,
+   "output_tokens": 7027
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/02_incident_report_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 32.2,
+   "input_tokens": 273161,
+   "cached_input_tokens": 223029,
+   "output_tokens": 2569
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.0,
+   "input_tokens": 271962,
+   "cached_input_tokens": 222149,
+   "output_tokens": 2227
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 7.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.6,
+   "input_tokens": 224681,
+   "cached_input_tokens": 172248,
+   "output_tokens": 3609
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/03_pr_description_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 17.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 57.1,
+   "input_tokens": 345440,
+   "cached_input_tokens": 289383,
+   "output_tokens": 4294
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.1,
+   "input_tokens": 222733,
+   "cached_input_tokens": 171276,
+   "output_tokens": 3420
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 104.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.5,
+   "input_tokens": 283244,
+   "cached_input_tokens": 228729,
+   "output_tokens": 3511
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 8.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.6,
+   "input_tokens": 276365,
+   "cached_input_tokens": 224798,
+   "output_tokens": 3338
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 43.0,
+   "input_tokens": 277021,
+   "cached_input_tokens": 225156,
+   "output_tokens": 3287
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 30.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.5,
+   "input_tokens": 274808,
+   "cached_input_tokens": 223087,
+   "output_tokens": 3325
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/05_comparison_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.2,
+   "input_tokens": 331924,
+   "cached_input_tokens": 279927,
+   "output_tokens": 3632
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 47.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 65.7,
+   "input_tokens": 343995,
+   "cached_input_tokens": 287656,
+   "output_tokens": 5327
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 43.6,
+   "input_tokens": 279407,
+   "cached_input_tokens": 227008,
+   "output_tokens": 4255
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/06_spec_draft_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 60.1,
+   "input_tokens": 225897,
+   "cached_input_tokens": 173091,
+   "output_tokens": 4782
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 7.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.1,
+   "input_tokens": 223898,
+   "cached_input_tokens": 171837,
+   "output_tokens": 3403
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 9.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.3,
+   "input_tokens": 223945,
+   "cached_input_tokens": 172014,
+   "output_tokens": 3275
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/07_code_review_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 6.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 61.2,
+   "input_tokens": 279638,
+   "cached_input_tokens": 225326,
+   "output_tokens": 5692
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 18.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.2,
+   "input_tokens": 277570,
+   "cached_input_tokens": 224563,
+   "output_tokens": 4279
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 36.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 52.3,
+   "input_tokens": 277678,
+   "cached_input_tokens": 225726,
+   "output_tokens": 3690
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 16.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 57.5,
+   "input_tokens": 280699,
+   "cached_input_tokens": 226474,
+   "output_tokens": 4647
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/09_listicle_patterns",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 3
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 8,
+    "info": 5
+   },
+   "changed_per_1000": 276.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 76.7,
+   "input_tokens": 289230,
+   "cached_input_tokens": 230991,
+   "output_tokens": 5936
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/10_essay_fragments",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 2
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 6
+   },
+   "changed_per_1000": 140.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 53.2,
+   "input_tokens": 282920,
+   "cached_input_tokens": 227835,
+   "output_tokens": 4245
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 99.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.9,
+   "input_tokens": 122025,
+   "cached_input_tokens": 96620,
+   "output_tokens": 4324
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 27.8,
+   "input_tokens": 125886,
+   "cached_input_tokens": 83934,
+   "output_tokens": 2791
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 56.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 80.2,
+   "input_tokens": 205144,
+   "cached_input_tokens": 149958,
+   "output_tokens": 6932
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 32.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 55.0,
+   "input_tokens": 157273,
+   "cached_input_tokens": 127573,
+   "output_tokens": 3848
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 15.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.6,
+   "input_tokens": 159449,
+   "cached_input_tokens": 131000,
+   "output_tokens": 3035
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 10.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 59.6,
+   "input_tokens": 206822,
+   "cached_input_tokens": 171763,
+   "output_tokens": 4417
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 12.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.0,
+   "input_tokens": 154038,
+   "cached_input_tokens": 126463,
+   "output_tokens": 3740
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 13.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 25.7,
+   "input_tokens": 63025,
+   "cached_input_tokens": 39299,
+   "output_tokens": 2526
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 44.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.1,
+   "input_tokens": 123119,
+   "cached_input_tokens": 94951,
+   "output_tokens": 4319
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.9,
+   "input_tokens": 121133,
+   "cached_input_tokens": 95429,
+   "output_tokens": 2272
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 23.5,
+   "input_tokens": 89223,
+   "cached_input_tokens": 65969,
+   "output_tokens": 1985
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 20.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.1,
+   "input_tokens": 63110,
+   "cached_input_tokens": 39168,
+   "output_tokens": 2936
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.1,
+   "input_tokens": 119676,
+   "cached_input_tokens": 95083,
+   "output_tokens": 3382
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.6,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 26.2,
+   "input_tokens": 117229,
+   "cached_input_tokens": 93438,
+   "output_tokens": 2503
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 28.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.9,
+   "input_tokens": 125380,
+   "cached_input_tokens": 96747,
+   "output_tokens": 3670
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 13.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 56.2,
+   "input_tokens": 119379,
+   "cached_input_tokens": 94893,
+   "output_tokens": 2912
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 29.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.9,
+   "input_tokens": 156778,
+   "cached_input_tokens": 129366,
+   "output_tokens": 4377
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.2,
+   "input_tokens": 164870,
+   "cached_input_tokens": 132957,
+   "output_tokens": 3516
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 25.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 34.8,
+   "input_tokens": 123897,
+   "cached_input_tokens": 96481,
+   "output_tokens": 3409
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "changed_per_1000": 4.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 26.1,
+   "input_tokens": 90022,
+   "cached_input_tokens": 66444,
+   "output_tokens": 2309
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 1,
+   "counted": 1,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 121.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 30.4,
+   "input_tokens": 63393,
+   "cached_input_tokens": 39151,
+   "output_tokens": 3090
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 27.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.6,
+   "input_tokens": 100222,
+   "cached_input_tokens": 71228,
+   "output_tokens": 2989
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 9.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.3,
+   "input_tokens": 63423,
+   "cached_input_tokens": 39287,
+   "output_tokens": 2972
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 25.5,
+   "input_tokens": 62025,
+   "cached_input_tokens": 39239,
+   "output_tokens": 1870
+  },
+  {
+   "cond": "mini",
+   "doc": "edge_cases/edge_kiku_45",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 13.3,
+   "input_tokens": 60798,
+   "cached_input_tokens": 38921,
+   "output_tokens": 881
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 48.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.1,
+   "input_tokens": 128670,
+   "cached_input_tokens": 99764,
+   "output_tokens": 4566
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 51.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 29.0,
+   "input_tokens": 63424,
+   "cached_input_tokens": 39298,
+   "output_tokens": 3050
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 30.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 24.5,
+   "input_tokens": 116956,
+   "cached_input_tokens": 93259,
+   "output_tokens": 2417
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 24.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.5,
+   "input_tokens": 124703,
+   "cached_input_tokens": 96740,
+   "output_tokens": 3741
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 46.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.5,
+   "input_tokens": 125655,
+   "cached_input_tokens": 98591,
+   "output_tokens": 3304
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 4.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.5,
+   "input_tokens": 125738,
+   "cached_input_tokens": 97361,
+   "output_tokens": 2843
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 26.5,
+   "input_tokens": 121445,
+   "cached_input_tokens": 95516,
+   "output_tokens": 2038
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 2.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 23.8,
+   "input_tokens": 62235,
+   "cached_input_tokens": 39232,
+   "output_tokens": 1842
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 85.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.3,
+   "input_tokens": 166333,
+   "cached_input_tokens": 132318,
+   "output_tokens": 3810
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.0,
+   "input_tokens": 124978,
+   "cached_input_tokens": 97070,
+   "output_tokens": 2858
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 3.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 27.9,
+   "input_tokens": 124739,
+   "cached_input_tokens": 97291,
+   "output_tokens": 2688
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 8.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 28.3,
+   "input_tokens": 62826,
+   "cached_input_tokens": 39223,
+   "output_tokens": 2343
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 34.6,
+   "input_tokens": 118237,
+   "cached_input_tokens": 94093,
+   "output_tokens": 2910
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 24.1,
+   "input_tokens": 89954,
+   "cached_input_tokens": 66057,
+   "output_tokens": 2548
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 43.3,
+   "input_tokens": 123322,
+   "cached_input_tokens": 97009,
+   "output_tokens": 3224
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 26.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.1,
+   "input_tokens": 130427,
+   "cached_input_tokens": 101588,
+   "output_tokens": 3850
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.5,
+   "input_tokens": 120589,
+   "cached_input_tokens": 95451,
+   "output_tokens": 2420
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.3,
+   "input_tokens": 163262,
+   "cached_input_tokens": 132161,
+   "output_tokens": 3497
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 7.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.9,
+   "input_tokens": 92840,
+   "cached_input_tokens": 67574,
+   "output_tokens": 3037
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 11.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.4,
+   "input_tokens": 91027,
+   "cached_input_tokens": 66949,
+   "output_tokens": 3071
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 51.2,
+   "input_tokens": 93704,
+   "cached_input_tokens": 68314,
+   "output_tokens": 4489
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 18.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.7,
+   "input_tokens": 159040,
+   "cached_input_tokens": 129734,
+   "output_tokens": 4075
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_default",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 36.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.3,
+   "input_tokens": 155369,
+   "cached_input_tokens": 127517,
+   "output_tokens": 3067
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 2.3,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 23.7,
+   "input_tokens": 89840,
+   "cached_input_tokens": 66038,
+   "output_tokens": 2567
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/09_listicle_patterns",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 2
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 8,
+    "info": 5
+   },
+   "changed_per_1000": 370.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 71.1,
+   "input_tokens": 221049,
+   "cached_input_tokens": 177023,
+   "output_tokens": 5912
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/10_essay_fragments",
+   "rep": 1,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 3
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 6
+   },
+   "changed_per_1000": 62.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 59.1,
+   "input_tokens": 254830,
+   "cached_input_tokens": 203539,
+   "output_tokens": 5511
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 68.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.7,
+   "input_tokens": 63928,
+   "cached_input_tokens": 39262,
+   "output_tokens": 3760
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 127.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 31.9,
+   "input_tokens": 119533,
+   "cached_input_tokens": 94982,
+   "output_tokens": 3300
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 34.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 42.4,
+   "input_tokens": 121348,
+   "cached_input_tokens": 96137,
+   "output_tokens": 4273
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 41.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.3,
+   "input_tokens": 276364,
+   "cached_input_tokens": 241216,
+   "output_tokens": 4636
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 13.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 27.1,
+   "input_tokens": 151928,
+   "cached_input_tokens": 123467,
+   "output_tokens": 2503
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 74.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.5,
+   "input_tokens": 133786,
+   "cached_input_tokens": 104030,
+   "output_tokens": 3398
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 55.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.3,
+   "input_tokens": 156514,
+   "cached_input_tokens": 128609,
+   "output_tokens": 3747
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 31.9,
+   "input_tokens": 121671,
+   "cached_input_tokens": 96222,
+   "output_tokens": 2363
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 41.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.1,
+   "input_tokens": 123977,
+   "cached_input_tokens": 95904,
+   "output_tokens": 4387
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.2,
+   "input_tokens": 124239,
+   "cached_input_tokens": 97177,
+   "output_tokens": 2477
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 13.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.8,
+   "input_tokens": 91322,
+   "cached_input_tokens": 67082,
+   "output_tokens": 3360
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 32.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 48.3,
+   "input_tokens": 191560,
+   "cached_input_tokens": 162333,
+   "output_tokens": 3800
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 32.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.0,
+   "input_tokens": 123589,
+   "cached_input_tokens": 96240,
+   "output_tokens": 3645
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.4,
+   "input_tokens": 154778,
+   "cached_input_tokens": 126116,
+   "output_tokens": 2586
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 56.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.0,
+   "input_tokens": 162438,
+   "cached_input_tokens": 132997,
+   "output_tokens": 3463
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 1.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 21.7,
+   "input_tokens": 62791,
+   "cached_input_tokens": 39394,
+   "output_tokens": 1902
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 34.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 32.6,
+   "input_tokens": 119759,
+   "cached_input_tokens": 95227,
+   "output_tokens": 3370
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 16.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 49.1,
+   "input_tokens": 129050,
+   "cached_input_tokens": 100592,
+   "output_tokens": 3662
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 1,
+   "counted": 1,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 38.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.6,
+   "input_tokens": 157108,
+   "cached_input_tokens": 129237,
+   "output_tokens": 3900
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "changed_per_1000": 4.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 22.3,
+   "input_tokens": 89478,
+   "cached_input_tokens": 65838,
+   "output_tokens": 2325
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 111.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 54.9,
+   "input_tokens": 257411,
+   "cached_input_tokens": 224712,
+   "output_tokens": 5154
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.4,
+   "input_tokens": 96243,
+   "cached_input_tokens": 69283,
+   "output_tokens": 3406
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 20.7,
+   "input_tokens": 88774,
+   "cached_input_tokens": 65846,
+   "output_tokens": 1885
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 23.9,
+   "input_tokens": 89215,
+   "cached_input_tokens": 66041,
+   "output_tokens": 2111
+  },
+  {
+   "cond": "mini",
+   "doc": "edge_cases/edge_kiku_45",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 20.3,
+   "input_tokens": 113660,
+   "cached_input_tokens": 91059,
+   "output_tokens": 1318
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 48.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.3,
+   "input_tokens": 149677,
+   "cached_input_tokens": 124062,
+   "output_tokens": 3710
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 101.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.8,
+   "input_tokens": 121396,
+   "cached_input_tokens": 96191,
+   "output_tokens": 4317
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 73.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.7,
+   "input_tokens": 125793,
+   "cached_input_tokens": 97482,
+   "output_tokens": 3958
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 31.2,
+   "input_tokens": 124707,
+   "cached_input_tokens": 97100,
+   "output_tokens": 2098
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 74.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 43.1,
+   "input_tokens": 126982,
+   "cached_input_tokens": 97254,
+   "output_tokens": 4598
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 22.7,
+   "input_tokens": 124772,
+   "cached_input_tokens": 97452,
+   "output_tokens": 1732
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 63.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.7,
+   "input_tokens": 122369,
+   "cached_input_tokens": 95732,
+   "output_tokens": 3135
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 22.3,
+   "input_tokens": 121034,
+   "cached_input_tokens": 95127,
+   "output_tokens": 2020
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 34.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 32.1,
+   "input_tokens": 122558,
+   "cached_input_tokens": 95634,
+   "output_tokens": 2731
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 32.3,
+   "input_tokens": 90206,
+   "cached_input_tokens": 66549,
+   "output_tokens": 2561
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 104.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 43.7,
+   "input_tokens": 191636,
+   "cached_input_tokens": 162399,
+   "output_tokens": 3488
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 8.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.9,
+   "input_tokens": 153928,
+   "cached_input_tokens": 126003,
+   "output_tokens": 3232
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 28.1,
+   "input_tokens": 63267,
+   "cached_input_tokens": 39212,
+   "output_tokens": 2965
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 30.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.9,
+   "input_tokens": 156679,
+   "cached_input_tokens": 129089,
+   "output_tokens": 3630
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.0,
+   "input_tokens": 129921,
+   "cached_input_tokens": 100397,
+   "output_tokens": 3508
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 45.9,
+   "input_tokens": 196767,
+   "cached_input_tokens": 165628,
+   "output_tokens": 4040
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 32.9,
+   "input_tokens": 133006,
+   "cached_input_tokens": 101404,
+   "output_tokens": 2425
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.4,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.5,
+   "input_tokens": 92293,
+   "cached_input_tokens": 67250,
+   "output_tokens": 4023
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 31.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 54.9,
+   "input_tokens": 201409,
+   "cached_input_tokens": 167286,
+   "output_tokens": 5467
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 25.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 40.0,
+   "input_tokens": 128652,
+   "cached_input_tokens": 99459,
+   "output_tokens": 3321
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 65.5,
+   "input_tokens": 235469,
+   "cached_input_tokens": 203227,
+   "output_tokens": 6062
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.5,
+   "input_tokens": 171447,
+   "cached_input_tokens": 136965,
+   "output_tokens": 4466
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_default",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 36.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.1,
+   "input_tokens": 169567,
+   "cached_input_tokens": 137802,
+   "output_tokens": 3917
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 20.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 34.9,
+   "input_tokens": 90535,
+   "cached_input_tokens": 66341,
+   "output_tokens": 3060
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/09_listicle_patterns",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 2
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 8,
+    "info": 5
+   },
+   "changed_per_1000": 364.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 77.5,
+   "input_tokens": 198069,
+   "cached_input_tokens": 145763,
+   "output_tokens": 7668
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/10_essay_fragments",
+   "rep": 2,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 3
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 6
+   },
+   "changed_per_1000": 140.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 48.8,
+   "input_tokens": 319599,
+   "cached_input_tokens": 264237,
+   "output_tokens": 4640
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 80.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 44.4,
+   "input_tokens": 91360,
+   "cached_input_tokens": 66822,
+   "output_tokens": 3464
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.0,
+   "input_tokens": 122693,
+   "cached_input_tokens": 96653,
+   "output_tokens": 3588
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/01_tech_arch_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 52.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 30.5,
+   "input_tokens": 63699,
+   "cached_input_tokens": 39345,
+   "output_tokens": 3281
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.6,
+   "input_tokens": 124287,
+   "cached_input_tokens": 96899,
+   "output_tokens": 2191
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 15.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 28.4,
+   "input_tokens": 126254,
+   "cached_input_tokens": 97590,
+   "output_tokens": 3044
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/02_incident_report_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 39.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.2,
+   "input_tokens": 160093,
+   "cached_input_tokens": 130677,
+   "output_tokens": 4186
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 55.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 71.8,
+   "input_tokens": 263582,
+   "cached_input_tokens": 208972,
+   "output_tokens": 4598
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 18.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 36.5,
+   "input_tokens": 122736,
+   "cached_input_tokens": 95222,
+   "output_tokens": 3554
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/03_pr_description_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 69.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 47.6,
+   "input_tokens": 157625,
+   "cached_input_tokens": 129843,
+   "output_tokens": 3738
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.5,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 28.2,
+   "input_tokens": 62706,
+   "cached_input_tokens": 39279,
+   "output_tokens": 2255
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 29.0,
+   "input_tokens": 90046,
+   "cached_input_tokens": 66163,
+   "output_tokens": 2816
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/04_slack_announce_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 17.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 31.4,
+   "input_tokens": 63156,
+   "cached_input_tokens": 39189,
+   "output_tokens": 2908
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 2.5,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 24.9,
+   "input_tokens": 116939,
+   "cached_input_tokens": 93231,
+   "output_tokens": 2494
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 29.3,
+   "input_tokens": 61887,
+   "cached_input_tokens": 39208,
+   "output_tokens": 1812
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/05_comparison_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 1,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 42.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 63.7,
+   "input_tokens": 225369,
+   "cached_input_tokens": 184281,
+   "output_tokens": 5056
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.0,
+   "input_tokens": 126434,
+   "cached_input_tokens": 98229,
+   "output_tokens": 3549
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.0,
+   "input_tokens": 127092,
+   "cached_input_tokens": 98948,
+   "output_tokens": 4245
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/06_spec_draft_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.7,
+   "input_tokens": 63414,
+   "cached_input_tokens": 39386,
+   "output_tokens": 2943
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 27.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.7,
+   "input_tokens": 63753,
+   "cached_input_tokens": 39322,
+   "output_tokens": 3311
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 3,
+    "info": 0
+   },
+   "changed_per_1000": 4.7,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 19.6,
+   "input_tokens": 62614,
+   "cached_input_tokens": 39247,
+   "output_tokens": 2071
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 19.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.2,
+   "input_tokens": 89948,
+   "cached_input_tokens": 66363,
+   "output_tokens": 2548
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 27.0,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 62.5,
+   "input_tokens": 127033,
+   "cached_input_tokens": 98757,
+   "output_tokens": 4349
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.6,
+   "input_tokens": 123572,
+   "cached_input_tokens": 96790,
+   "output_tokens": 2451
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 23.1,
+   "input_tokens": 61854,
+   "cached_input_tokens": 39239,
+   "output_tokens": 1707
+  },
+  {
+   "cond": "mini",
+   "doc": "edge_cases/edge_kiku_45",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 20.0,
+   "input_tokens": 118352,
+   "cached_input_tokens": 94262,
+   "output_tokens": 1492
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 56.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 54.6,
+   "input_tokens": 164043,
+   "cached_input_tokens": 134785,
+   "output_tokens": 4671
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 62.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 38.2,
+   "input_tokens": 91773,
+   "cached_input_tokens": 67353,
+   "output_tokens": 3445
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/01_tech_arch_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 54.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 31.8,
+   "input_tokens": 90086,
+   "cached_input_tokens": 66484,
+   "output_tokens": 2502
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 22.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.6,
+   "input_tokens": 135159,
+   "cached_input_tokens": 102240,
+   "output_tokens": 3229
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 14.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 30.5,
+   "input_tokens": 122665,
+   "cached_input_tokens": 95544,
+   "output_tokens": 2366
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/02_incident_report_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 25.0,
+   "input_tokens": 118397,
+   "cached_input_tokens": 93946,
+   "output_tokens": 1976
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 22.8,
+   "input_tokens": 121438,
+   "cached_input_tokens": 95435,
+   "output_tokens": 2083
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 0
+   },
+   "changed_per_1000": 20.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 30.8,
+   "input_tokens": 153409,
+   "cached_input_tokens": 126490,
+   "output_tokens": 2823
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/03_pr_description_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 82.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 61.5,
+   "input_tokens": 198948,
+   "cached_input_tokens": 165963,
+   "output_tokens": 4279
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 7.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 35.3,
+   "input_tokens": 162450,
+   "cached_input_tokens": 130951,
+   "output_tokens": 3087
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 104.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 32.0,
+   "input_tokens": 63415,
+   "cached_input_tokens": 39402,
+   "output_tokens": 2771
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/04_slack_announce_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 30.9,
+   "input_tokens": 118407,
+   "cached_input_tokens": 94162,
+   "output_tokens": 2833
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 15.9,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.4,
+   "input_tokens": 62678,
+   "cached_input_tokens": 39220,
+   "output_tokens": 2204
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 5.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.9,
+   "input_tokens": 123113,
+   "cached_input_tokens": 96310,
+   "output_tokens": 2581
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/05_comparison_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 20.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 39.7,
+   "input_tokens": 129122,
+   "cached_input_tokens": 99781,
+   "output_tokens": 3379
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 89.5,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 50.0,
+   "input_tokens": 191587,
+   "cached_input_tokens": 162093,
+   "output_tokens": 4721
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 0.0,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 28.0,
+   "input_tokens": 122983,
+   "cached_input_tokens": 96565,
+   "output_tokens": 2574
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/06_spec_draft_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 31.6,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 46.4,
+   "input_tokens": 127764,
+   "cached_input_tokens": 98682,
+   "output_tokens": 3643
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "changed_per_1000": 18.2,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 41.5,
+   "input_tokens": 147474,
+   "cached_input_tokens": 122628,
+   "output_tokens": 3163
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 23.3,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 30.7,
+   "input_tokens": 89754,
+   "cached_input_tokens": 66304,
+   "output_tokens": 2291
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/07_code_review_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 19.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 55.8,
+   "input_tokens": 162747,
+   "cached_input_tokens": 133751,
+   "output_tokens": 5638
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_casual",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 10.4,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 28.5,
+   "input_tokens": 125219,
+   "cached_input_tokens": 97262,
+   "output_tokens": 2626
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_default",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 0
+   },
+   "changed_per_1000": 39.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 33.8,
+   "input_tokens": 125952,
+   "cached_input_tokens": 97329,
+   "output_tokens": 3561
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/08_essay_retrospective_sonnet_formal",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 0,
+    "info": 1
+   },
+   "changed_per_1000": 2.3,
+   "identical": true,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 37.5,
+   "input_tokens": 116896,
+   "cached_input_tokens": 93198,
+   "output_tokens": 2544
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/09_listicle_patterns",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 2
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 8,
+    "info": 5
+   },
+   "changed_per_1000": 389.8,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 77.0,
+   "input_tokens": 229321,
+   "cached_input_tokens": 176872,
+   "output_tokens": 6465
+  },
+  {
+   "cond": "mini",
+   "doc": "raw_ai/10_essay_fragments",
+   "rep": 3,
+   "status": "ok",
+   "meaning_risk": 0,
+   "counted": 0,
+   "lint_after": {
+    "error": 0,
+    "warn": 1,
+    "info": 3
+   },
+   "lint_before": {
+    "error": 0,
+    "warn": 2,
+    "info": 6
+   },
+   "changed_per_1000": 53.1,
+   "identical": false,
+   "check_ran": true,
+   "status_line": true,
+   "wall_seconds": 60.1,
+   "input_tokens": 176555,
+   "cached_input_tokens": 138718,
+   "output_tokens": 4560
+  }
+ ],
+ "risks": [
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 1,
+   "kind": "sentence_type",
+   "subkind": "marks",
+   "counted": true,
+   "old_line": 3,
+   "new_line": 3,
+   "old": "次に決済APIの呼び出しは `PaymentGateway` というインターフェースの裏に隠し、サービスからはHTTPの詳細が見えないようにします。",
+   "new": "次に決済APIの呼び出しは `PaymentGateway` というインターフェースの裏に隠し、サービスからはHTTPの詳細が見えないようにしてください。"
+  },
+  {
+   "cond": "main",
+   "doc": "raw_ai/04_slack_announce_sonnet_default",
+   "rep": 1,
+   "kind": "sentence_type",
+   "subkind": "marks",
+   "counted": true,
+   "old_line": 9,
+   "new_line": 9,
+   "old": "お願いしたいことは3点あります。",
+   "new": "次の3点をお願いします。"
+  },
+  {
+   "cond": "main",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 2,
+   "kind": "sentence_type",
+   "subkind": "marks",
+   "counted": true,
+   "old_line": 3,
+   "new_line": 3,
+   "old": "次に決済APIの呼び出しは `PaymentGateway` というインターフェースの裏に隠し、サービスからはHTTPの詳細が見えないようにします。",
+   "new": "次に決済APIの呼び出しは `PaymentGateway` というインターフェースの裏に隠し、サービスからはHTTPの詳細が見えないようにしてください。"
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_formal",
+   "rep": 1,
+   "kind": "sentence_type",
+   "subkind": "marks",
+   "counted": true,
+   "old_line": 1,
+   "new_line": 1,
+   "old": "また、外部APIの仕様変更やスキーマ変更が、業務ロジックの修正を伴う点も保守上の課題です。",
+   "new": "また、外部APIの仕様やスキーマを変更すると業務ロジックも修正が必要になる点も、保守上の課題です。"
+  },
+  {
+   "cond": "mini",
+   "doc": "blacklist_ai/07_code_review_sonnet_casual",
+   "rep": 2,
+   "kind": "number",
+   "subkind": "lost",
+   "counted": true,
+   "old_line": 1,
+   "new_line": 1,
+   "old": "`OrderService.checkout` の中で、在庫テーブルへの直接クエリ、決済APIのHTTP呼び出し、割引計算のロジックが1メソッドに並んでいます。",
+   "new": "`OrderService.checkout` の中で、在庫テーブルへの直接クエリ、決済APIのHTTP呼び出し、割引計算のロジックが1つのメソッドに並んでいます。"
+  }
+ ]
+}

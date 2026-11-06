@@ -1,6 +1,6 @@
 # 本体 v2.2.2 から作った mini 1.0.0 の測定の記録
 
-この記録は本体 v2.2.2 から作った mini 1.0.0 の測定です。いまの mini 1.2.0 は本体 v2.5.0 から作り直したもので、その測定は [../README.md](../README.md) にあります。本体 v2.4.0 から作った mini 1.1.0 の測定は [../v2.4.0/README.md](../v2.4.0/README.md) にあります。
+この記録は本体 v2.2.2 から作った mini 1.0.0 の測定です。本体 v2.4.0 から作った mini 1.1.0 の測定は [../v2.4.0/README.md](../v2.4.0/README.md) に、本体 v2.5.0 から作った mini 1.2.0 の測定は [../v2.5.0/README.md](../v2.5.0/README.md) に、いまの mini（本体 v3.0.0 から作り直した）の測定は [../README.md](../README.md) にあります。
 
 本体 yomiyasu v2.2.2 と yomiyasu-mini 1.0.0 に同じ原稿を推敲させ、書き直した文を本体 v2.2.2 の検査で数えました。1本ごとの数は [results.json](./results.json) にあります。
 
@@ -58,4 +58,4 @@ diff が数えない所の書き換えもありました。同じ `blacklist_ai/
 
 本体の SKILL.md のほかの節は、短く書き直して SKILL.md に置き、SKILL.md に入らなかった文と事例を `references/rules.md` と `references/doc-types.md` に写しました。
 
-外したのは、おもに mini にない道具に関わる手順と出力の欄です。lint の規則の名前、diff の文体の硬化と勢いの検査、check の実行の記録（run と verify）、資料から事実を補う手順と「事実の確かめ」の欄、lint が読む語のファイル（`references/lists/`）、Step 5「提出の前の照合」がこれに当たります。Step 5 のうち、残った直訳語と flag.txt の語を見直す確かめだけは、Step 4 の目で見る点検に書き直して入れました。ほかに、本体の「情報の不増補」の、相対の日付に日付を添える段落を入れていません。参照ファイルのうち、slop-catalog.md の3章（lint の語彙と同じ一覧）、gemini-syntax.md の調査の節と原則2〜14（SKILL.md や写した節と重なる）、persona.md と audience.md の一部の章（読む場面と決め方、読者像、例など）も写していません。部品ごとの扱いと理由は、[extract/NOTES-content.md](../../extract/NOTES-content.md) の8章と、[extract/table.json](../../extract/table.json) の各部品の `note` にあります。
+外したのは、おもに mini にない道具に関わる手順と出力の欄です。lint の規則の名前、diff の文体の硬化と勢いの検査、check の実行の記録（run と verify）、資料から事実を補う手順と「事実の確かめ」の欄、lint が読む語のファイル（`references/lists/`）、Step 5「提出の前の照合」がこれに当たります。Step 5 のうち、残った直訳語と flag.txt の語を見直す確かめだけは、Step 4 の目で見る点検に書き直して入れました。ほかに、本体の「情報の不増補」の、相対の日付に日付を添える段落を入れていません。参照ファイルのうち、slop-catalog.md の3章（lint の語彙と同じ一覧）、gemini-syntax.md の調査の節と原則2〜14（SKILL.md や写した節と重なる）、persona.md と audience.md の一部の章（読む場面と決め方、読者像、例など）も写していません。部品ごとの扱いと理由は、[extract/NOTES-content.md](https://github.com/nanaism/yomiyasu-mini/blob/v1.0.0/extract/NOTES-content.md) の8章と、[extract/table.json](https://github.com/nanaism/yomiyasu-mini/blob/v1.0.0/extract/table.json) の各部品の `note` にあります。

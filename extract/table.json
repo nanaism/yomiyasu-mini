@@ -537,7 +537,7 @@
           "kind": "rewritten",
           "id": "step3",
           "text": "extract/rewritten/step3.md",
-          "text_sha256": "45374eccc198317e5d2e88d5f47fdcf1eefb36f404b84cd621684f8d0720ada1",
+          "text_sha256": "2440bf9dba3cdf26cab65f9a24872a2dff208bc3a3ec97c5a428f705286184e3",
           "from": [
             {
               "source": "skills/yomiyasu/SKILL.md",

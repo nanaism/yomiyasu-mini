@@ -220,6 +220,42 @@ class CorpusParity(unittest.TestCase):
                 self.assertEqual(got["counted"], counted)
 
 
+class StdinSplitParity(unittest.TestCase):
+    """--stdin の分け方が、本体の yomiyasu_check._split_stdin と同じか（資料の区切りのない入力。mini は資料を受け取らない）。"""
+
+    def test_same_parts_as_main(self):
+        main_check = _load(MAIN_SCRIPTS / "yomiyasu_check.py", "yomiyasu_check_main_for_mini_split")
+        mini = _STATE["mini"]
+        o, f, bom = b"<<<yomiyasu:original>>>", b"<<<yomiyasu:final>>>", b"\xef\xbb\xbf"
+        cases = [
+            o + b"\nA\n" + f + b"\nB\n", o + b"\nA\n" + f + b"\nB", bom + o + b"\nA\n" + f + b"\nB\n",
+            bom + bom + o + b"\nA\n" + f + b"\nB\n", o + b"\r\nA\r\n" + f + b"\r\nB\r\n", o + b"\rA\r" + f + b"\rB\r",
+            o + b"\r\nA\n" + f + b"\rB\r\n", b"\n \n\t\n" + o + b"\nA\n" + f + b"\nB\n", b"x\n" + o + b"\nA\n" + f + b"\nB\n",
+            o + b" \nA\n" + f + b"\nB\n", o + b"\nA\n" + f + b"\n", o + b"\n" + f + b"\nB\n", o + b"\nA\n" + f,
+            o + b"\nA\n" + o + b"\nC\n" + f + b"\nB\n", o + b"\nA\n" + f + b"\nB\n" + f + b"\nC\n", o + b"\nA\n",
+            f + b"\nB\n" + o + b"\nA\n", o + b"\n<<<Yomiyasu:final>>>\nB\n", o + b"\nA <<<yomiyasu:final>>>\n" + f + b"\nB\n",
+            o + b"\n  <<<yomiyasu:x>>>\n" + f + b"\nB\n", b"", b"\n\n", o + b"\n\xff\xfe\n" + f + b"\nB\n",
+            o + b"\nA\n\n\n" + f + b"\n\nB\n\n",
+        ]
+        for data in cases:
+            with self.subTest(data=data):
+                parts, problem = main_check._split_stdin(data)
+                try:
+                    got = mini._mini_split(data)
+                except ValueError as error:
+                    got = error
+                if problem is not None:
+                    self.assertIsInstance(got, ValueError, problem)
+                    continue
+                pieces = dict(parts)
+                try:
+                    want = (mini.decode_source(pieces["source"])[0], mini.decode_source(pieces["final"])[0])
+                except UnicodeDecodeError:
+                    self.assertIsInstance(got, ValueError)
+                    continue
+                self.assertEqual(got, want)
+
+
 @unittest.skipIf(os.environ.get("YOMIYASU_PARITY_HARVEST") == "0", "YOMIYASU_PARITY_HARVEST=0")
 class HarvestParity(unittest.TestCase):
     def test_inputs_from_main_tests(self):
@@ -310,10 +346,20 @@ class CliInput(unittest.TestCase):
         (self.work / "o.md").write_bytes(self.ORIG)
         (self.work / "f.md").write_bytes(self.FINAL)
 
-    def run_cli(self, *args, stdin=b""):
+    def run_cli(self, *args, stdin=b"", cwd=None):
         run = subprocess.run([sys.executable, "-I", "-B", str(MINI_SCRIPTS / "mini_check.py")] + list(args), input=stdin,
-                             capture_output=True, timeout=120, cwd=str(self.work))
+                             capture_output=True, timeout=120, cwd=str(cwd or self.work))
         return run.returncode, run.stdout.decode("utf-8")
+
+    def symlink(self, link, target, folder=False, skip=True):
+        """シンボリックリンクを作る。作れない環境（権限のない Windows など）では、skip なら試験を飛ばし、そうでなければ False。"""
+        try:
+            link.symlink_to(target, target_is_directory=folder)
+            return True
+        except (OSError, NotImplementedError):
+            if skip:
+                self.skipTest("シンボリックリンクを作れない環境（権限のない Windows など）")
+            return False
 
     def assertNotRunInput(self, code, out, *needles):
         lines = out.splitlines()
@@ -343,11 +389,15 @@ class CliInput(unittest.TestCase):
         (self.work / ".o.md").write_bytes(self.ORIG)
         cases = [(str(outside), "作業フォルダの外"), ("../outside.md", "作業フォルダの外"),
                  (".hidden/o.md", "点で始まる"), (".o.md", "点で始まる")]
-        try:
-            (self.work / "link.md").symlink_to(outside)
-            cases.append(("link.md", "作業フォルダの外"))
-        except (OSError, NotImplementedError):
-            pass   # シンボリックリンクを作れない環境（権限のない Windows など）
+        # シンボリックリンクは、たどった先の場所で決める（外を指すもの、点で始まるファイルとフォルダを指すもの）。
+        # 作れない環境では、リンクのない場合だけを確かめる
+        (self.work / ".git").mkdir()
+        (self.work / ".git" / "config").write_bytes(self.ORIG)
+        for link, target, folder, needle in ((self.work / "link.md", outside, False, "作業フォルダの外"),
+                                             (self.work / "cfg.md", self.work / ".git" / "config", False, "点で始まる"),
+                                             (self.work / "vis", self.work / ".hidden", True, "点で始まる")):
+            if self.symlink(link, target, folder, skip=False):
+                cases.append((link.name + ("/o.md" if folder else ""), needle))
         for path, needle in cases:
             for side in ("--source", "--final"):
                 with self.subTest(path=path, side=side):
@@ -363,7 +413,8 @@ class CliInput(unittest.TestCase):
                              self.FINAL.replace(b"\n", b"\r\n")),
                     "BOM と前の空行": (b"\xef\xbb\xbf\n \n" + data, self.ORIG, self.FINAL),
                     "最終稿が先": (b"<<<yomiyasu:final>>>\n" + self.FINAL + b"<<<yomiyasu:original>>>\n" + self.ORIG,
-                                   self.ORIG, self.FINAL)}
+                                   self.ORIG, self.FINAL),
+                    "CR": (data.replace(b"\n", b"\r"), self.ORIG.replace(b"\n", b"\r"), self.FINAL.replace(b"\n", b"\r"))}
         for name, (stdin, orig, final) in variants.items():
             with self.subTest(variant=name):
                 (self.work / "a.md").write_bytes(orig)
@@ -398,6 +449,118 @@ class CliInput(unittest.TestCase):
                 self.assertNotRunInput(code, out, "--stdin と --source、--final は一緒に使えません。")
         code, out = self.run_cli("--stdin", "--json", stdin=b"")
         self.assertEqual((code, json.loads(out)["status_line"]), (2, NOT_RUN_INPUT))
+
+    def test_empty_final_and_same_file_are_not_checked(self):
+        # 本体の run と同じく、空の最終稿（空白と改行だけを含む）と、原文と同じファイルは検査しない
+        (self.work / "empty.md").write_bytes(b"")
+        (self.work / "blank.md").write_bytes(" \n\n\u3000\n".encode("utf-8"))
+        for final in ("empty.md", "blank.md"):
+            with self.subTest(final=final):
+                self.assertNotRunInput(*self.run_cli("--source", "o.md", "--final", final), "最終稿が空です")
+        stdin = b"<<<yomiyasu:original>>>\n" + self.ORIG + b"<<<yomiyasu:final>>>\n \n"
+        self.assertNotRunInput(*self.run_cli("--stdin", stdin=stdin), "最終稿が空です")
+        try:
+            os.link(str(self.work / "o.md"), str(self.work / "hard.md"))
+            finals = ["o.md", "hard.md"]
+        except (OSError, NotImplementedError):
+            finals = ["o.md"]
+        for final in finals:
+            with self.subTest(final=final):
+                self.assertNotRunInput(*self.run_cli("--source", "o.md", "--final", final), "原文と最終稿が同じファイルです")
+
+    @unittest.skipUnless(sys.platform == "darwin", "macOS のファイルの名前の扱い（NFD と、大文字と小文字）")
+    def test_inside_paths_spelled_differently(self):
+        # 綴りが違っても作業フォルダの中なら読む（Finder が NFD で付けたフォルダに、NFC の絶対パスで渡すなど）
+        import unicodedata
+        folder = self.root / unicodedata.normalize("NFD", "ガイド原稿")
+        folder.mkdir()
+        (folder / "o.md").write_bytes(self.ORIG)
+        (folder / "f.md").write_bytes(self.FINAL)
+        base = os.path.realpath(str(self.root))
+        spellings = [os.path.join(base, unicodedata.normalize("NFC", "ガイド原稿"), "o.md")]
+        upper = os.path.join(base, unicodedata.normalize("NFD", "ガイド原稿"), "O.MD")
+        if os.path.exists(upper):          # 大文字と小文字を区別しない（既定の APFS）
+            spellings.append(upper)
+        for path in spellings:
+            with self.subTest(path=path):
+                code, out = self.run_cli("--source", path, "--final", "f.md", cwd=folder)
+                self.assertEqual(code, 0, out)
+
+    def test_working_folder_inside_a_dot_folder(self):
+        # 点の決まりは作業フォルダから下の名前だけに当てる（.claude/worktrees/… のような作業フォルダの中のファイルは読む）
+        work = self.root / ".cfg" / "work"
+        (work / ".hidden").mkdir(parents=True)
+        (work / "o.md").write_bytes(self.ORIG)
+        (work / "f.md").write_bytes(self.FINAL)
+        (work / ".hidden" / "o.md").write_bytes(self.ORIG)
+        for source in ("o.md", str(work / "o.md"), "../work/o.md"):
+            with self.subTest(source=source):
+                code, out = self.run_cli("--source", source, "--final", "f.md", cwd=work)
+                self.assertEqual(code, 0, out)
+        self.assertNotRunInput(*self.run_cli("--source", ".hidden/o.md", "--final", "f.md", cwd=work), "点で始まる")
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "os.mkfifo がない環境")
+    def test_fifo_is_not_read(self):
+        # FIFO は開くと書き手を待って止まるので、開かずに入力の誤りにする（試験は run_cli の120秒で切れる）
+        os.mkfifo(str(self.work / "p.md"))
+        for args in (["--source", "p.md", "--final", "f.md"], ["--source", "o.md", "--final", "p.md"]):
+            with self.subTest(args=args):
+                self.assertNotRunInput(*self.run_cli(*args), "通常のファイルではない")
+
+    def test_zero_inode_falls_back_to_spelling(self):
+        # ファイルの番号（st_ino）が 0 の環境では stat で同じフォルダかを決められないので、綴りで比べる（中を外と言わず、
+        # 外と点を通さない）。同じファイルかも分からないので、同じとは言わない
+        from unittest import mock
+        mini = _STATE["mini"]
+        real_stat = os.stat
+
+        def zero_stat(path, *args, **kwargs):
+            st = real_stat(path, *args, **kwargs)
+            return os.stat_result((st.st_mode, 0) + tuple(st)[2:10])
+        outside = self.root / "outside.md"
+        outside.write_bytes(self.ORIG)
+        (self.work / ".hidden").mkdir()
+        (self.work / ".hidden" / "o.md").write_bytes(self.ORIG)
+        before = os.getcwd()
+        os.chdir(str(self.work))
+        try:
+            with mock.patch.object(os, "stat", zero_stat):
+                self.assertIsNone(mini._mini_outside("o.md"))
+                self.assertIsNone(mini._mini_outside(str(self.work / "o.md")))
+                self.assertIn("作業フォルダの外", mini._mini_outside(str(outside)))
+                self.assertIn("作業フォルダの外", mini._mini_outside("../outside.md"))
+                self.assertIn("点で始まる", mini._mini_outside(".hidden/o.md"))
+                self.assertFalse(mini._mini_same("o.md", "o.md"))
+        finally:
+            os.chdir(before)
+        self.assertTrue(mini._mini_same(str(self.work / "o.md"), str(self.work / "o.md")))
+
+    def test_long_symlink_chain_is_an_input_error(self):
+        # たどれないほど長いシンボリックリンクの鎖でも、状態の行を出して終了コード2で終わる
+        previous = "o.md"
+        for i in range(1200):
+            self.symlink(self.work / "l{}".format(i), previous)
+            previous = "l{}".format(i)
+        self.assertNotRunInput(*self.run_cli("--source", previous, "--final", "f.md"))
+
+    def test_counted_note_leaves_quoted_text(self):
+        # 決まった文を替えるのは候補の行だけ。原文と最終稿に同じ字があっても、引いた本文はそのまま出す
+        orig = "手順では「--fail-on には数えません。」と書きます。この設定で通知を止めることができます。\n"
+        final = "手順では「--fail-on には数えません。注意」と書きます。この設定で通知を止めます。\n"
+        (self.work / "q1.md").write_bytes(orig.encode("utf-8"))
+        (self.work / "q2.md").write_bytes(final.encode("utf-8"))
+        code, out = self.run_cli("--source", "q1.md", "--final", "q2.md")
+        self.assertEqual(code, 0, out)
+        # 元と後の行は文ごとに引く（かぎかっこの中の句点で切れる）。どちらも本文の字のまま
+        self.assertIn("  元: 手順では「--fail-on には数えません。」", out)
+        self.assertIn("  後: 手順では「--fail-on には数えません。", out)
+        ability = [line for line in out.splitlines() if line.startswith("- 能力の言い方が消えた")]
+        self.assertEqual(len(ability), 1, out)
+        self.assertIn("状態の行の counted= には数えません。", ability[0])
+        self.assertNotIn("--fail-on", ability[0])
+        quote = [line for line in out.splitlines() if line.startswith("- かぎかっこの中の言葉が変わった")]
+        self.assertEqual(len(quote), 1, out)
+        self.assertIn("「--fail-on には数えません。」", quote[0])
 
     def test_text_output_names_counted_instead_of_fail_on(self):
         # 能力の言い方が消えた候補と、原文にない「〜します」の候補。本体の文は「--fail-on には数えません。」

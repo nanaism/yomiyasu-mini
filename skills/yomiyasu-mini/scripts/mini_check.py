@@ -3,7 +3,7 @@
 """yomiyasu-mini の意味の検査。原文と最終稿を比べ、意味が変わる恐れのある場所を挙げる。
 本体 yomiyasu（版は SOURCE_TAG）の diff() の meaning_risks、markers、new_words、lost_words、type_changes と同じ値を出す。
 検出の定義は本体から元の字のまま取り出し、mini_diff_*.py とこのファイルに分けて入れている。標準ライブラリだけで動き、外へ通信しない。
-ファイルを書かず、作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読まない。"""
+ファイルを書かず、作業フォルダの外のファイルと、作業フォルダから下の点で始まる名前のファイルやフォルダの中は読まない。"""
 import os
 import re
 import difflib
@@ -16,7 +16,7 @@ import json as _mini_json
 _MINI_USAGE = """使い方: python3 scripts/mini_check.py --source 原文.md --final 最終稿.md [--json]
        python3 scripts/mini_check.py --stdin [--json]（標準入力に <<<yomiyasu:original>>> の行、原文、<<<yomiyasu:final>>> の行、最終稿の順に書く）
   --source、--final に - を渡すと、その側を標準入力から読む（両方は不可）。--json で JSON を出す。
-  作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読まない（--stdin で渡す）。
+  作業フォルダの外のファイルと、作業フォルダから下の点で始まる名前のファイルやフォルダの中は読まない（--stdin で渡す）。
 出力の2行目と最後の行が状態の行（ran は検査を最後まで実行した、not_run は実行できなかった）。
 終了コード: 0 実行した（恐れの件数によらない）、2 入力の誤り（reason=input）、3 部品の欠けや壊れ（reason=check_error）。"""
 _MINI_NOT_RUN = {"input": (2, "入力の誤りで、意味の検査を実行できませんでした。検査はしていません。"),
@@ -1268,16 +1268,40 @@ def _mini_args(argv):
 
 
 def _mini_outside(path):
-    """作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読まない。読まないなら理由を返す。"""
+    """作業フォルダの外のファイルと、作業フォルダから下の点で始まる名前のファイルやフォルダの中は読まない。
+    読まないなら理由を返す。中か外かは綴りでなくフォルダそのもので決める（realpath の親を上へたどり、作業フォルダと
+    同じ stat のフォルダを探す）。macOS の NFC と NFD、大文字と小文字の違いで、中のファイルを外と取り違えないため。
+    ファイルの番号（st_ino）が 0 の環境では stat で同じかを決められないので、前と同じく綴りで比べる。"""
+    outside = "{} は作業フォルダの外にあるので読みません。--stdin で渡してください。".format(path)
     try:
-        rel = _mini_os.path.relpath(_mini_os.path.realpath(path), _mini_os.path.realpath(_mini_os.getcwd()))
-    except (OSError, ValueError):
-        rel = _mini_os.pardir
-    parts = rel.split(_mini_os.sep)
-    if parts[0] == _mini_os.pardir or _mini_os.path.isabs(rel):
-        return "{} は作業フォルダの外にあるので読みません。--stdin で渡してください。".format(path)
-    if rel != _mini_os.curdir and any(part.startswith(".") for part in parts):
+        cwd = _mini_os.getcwd()
+        here = _mini_os.stat(cwd)
+        probe, names = _mini_os.path.realpath(path), []
+        if not here.st_ino:
+            rel = _mini_os.path.relpath(probe, _mini_os.path.realpath(cwd))
+            names = [] if rel == _mini_os.curdir else rel.split(_mini_os.sep)
+            if names and (names[0] == _mini_os.pardir or _mini_os.path.isabs(rel)):
+                return outside
+        else:
+            while True:
+                try:
+                    found = _mini_os.stat(probe)
+                    if found.st_ino and _mini_os.path.isdir(probe) and _mini_os.path.samestat(found, here):
+                        break
+                except OSError:
+                    pass
+                parent = _mini_os.path.dirname(probe)
+                if parent == probe:
+                    return outside
+                names.append(_mini_os.path.basename(probe))
+                probe = parent
+    except (OSError, ValueError, RecursionError):
+        return outside
+    if any(name.startswith(".") for name in names):
         return "{} は点で始まる名前のファイルかフォルダの中にあるので読みません。--stdin で渡してください。".format(path)
+    if _mini_os.path.exists(path) and not _mini_os.path.isfile(path) and not _mini_os.path.isdir(path):
+        # FIFO や装置のファイルは、開くと書き手を待って止まるので読まない（stat だけで見る）
+        return "{} は通常のファイルではないので読みません。--stdin で渡してください。".format(path)
     return None
 
 
@@ -1303,6 +1327,35 @@ def _mini_text(path, data):
         return decode_source(data)[0]
     except UnicodeDecodeError:
         raise ValueError("{} を UTF-8 として読めません。".format("標準入力" if path == "-" else path)) from None
+
+
+_MINI_SAME_FILE = ("原文と最終稿が同じファイルです。書き直す前の原文を別のファイルに残し、最終稿を別のファイルに保存してから"
+                   "実行してください。原文を上書きしてしまったときは、git などで元の原稿を取り出して --source に渡してください。"
+                   "元の原稿を取り出せないときは、最終稿を写して --source に渡さず、確認の記録の「実行しなかった検査」に"
+                   "「mini_check（原文を上書きしたため）」と書いてください。")
+_MINI_EMPTY_FINAL = "最終稿が空です。書き終えた最終稿を渡してください。"
+
+
+def _mini_same(first, second):
+    """同じファイルか。ファイルの番号（st_ino）が 0 の環境では分からないので、同じとは言わない。"""
+    try:
+        a, b = _mini_os.stat(first), _mini_os.stat(second)
+    except (OSError, ValueError):
+        return False
+    return bool(a.st_ino) and _mini_os.path.samestat(a, b)
+
+
+def _mini_counted_note(text):
+    """本体の文の「--fail-on には数えません。」（能力が消えた候補と、原文にない「〜します」の候補の行の決まった文）を、
+    状態の行の言い方に替える。--fail-on は本体の CLI の名前で、mini では同じ数を状態の行の counted= に出す。
+    引いた本文の中の同じ字は替えない（候補の行だけを見て、その行の最後の1つを替える。決まった文は引いた語のあとにある）。"""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if line.startswith(("- 能力の言い方が消えた", "- 原文にない「〜します」")):
+            head, found, tail = line.rpartition("--fail-on には数えません。")
+            if found:
+                lines[i] = head + "状態の行の counted= には数えません。" + tail
+    return "\n".join(lines)
 
 
 _MINI_MARKS = {b"<<<yomiyasu:original>>>": "original", b"<<<yomiyasu:final>>>": "final"}
@@ -1358,7 +1411,13 @@ def main(argv=None):
         if source is None:
             orig, rw = _mini_split(_mini_bytes("-"))
         else:
-            orig, rw = _mini_text(source, _mini_bytes(source)), _mini_text(final, _mini_bytes(final))
+            data = _mini_bytes(source), _mini_bytes(final)
+            if "-" not in (source, final) and _mini_same(source, final):
+                raise ValueError(_MINI_SAME_FILE)
+            orig, rw = _mini_text(source, data[0]), _mini_text(final, data[1])
+        if not rw.strip():
+            # 空の最終稿（空白と改行だけの本文も同じ）は検査しない（本体の run と同じ）
+            raise ValueError(_MINI_EMPTY_FINAL)
     except ValueError as error:
         return _mini_not_run("input", str(error), as_json)
     try:
@@ -1377,8 +1436,7 @@ def main(argv=None):
                      "確かめる場所の一覧で、意味が変わったという判定でも、同じだという証明でもありません。"]
             lines.append(_risk_section(result) or "■ 意味が変わる恐れ: なし")
             lines.extend(_rule_lines(dict(result, structure=[]), rewritten_only=False))
-            # 本体の文の「--fail-on」は本体の CLI の名前。mini では同じ数を状態の行の counted= に出す
-            text = "\n".join(lines + [status]).replace("--fail-on には数えません。", "状態の行の counted= には数えません。")
+            text = _mini_counted_note("\n".join(lines + [status]))
     except Exception as error:
         return _mini_not_run("check_error", "検査を最後まで実行できませんでした（{}: {}）。".format(
             type(error).__name__, error), as_json)

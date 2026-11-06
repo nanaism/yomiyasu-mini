@@ -156,7 +156,7 @@
 - 本体 v2.5.0 の SKILL.md の、検査のスクリプトの呼び出し方の決まり（python3、python、py -3 の順に試す）と、front matter の allowed-tools。mini はスクリプトの名前と呼び方が本体と違うため。
 - 本体 SKILL.md「情報の不増補（足さない）」の、相対の日付（昨日、先週）に日付を添える段落。本文に足す規則で、本体では check の「資料にない数値・名前」と組んで働くため。
 - references/fact-recovery.md と fact-recovery-details.md（資料と会話から事実を補う、直す）。check の --fact-gaps と「事実の確かめ」の欄に頼る仕組みなので、mini は資料から事実を補ったり直したりしない。
-- references/lists/ の語のファイル5個。本体の lint と diff が読む一覧で、mini には lint がない。rules.md のカタログの行は例の語を行の中に持っている。
+- references/lists/ の語のファイル8個（diff が読むのはそのうち5個）。本体の lint と diff が読む一覧で、mini には lint がない。rules.md のカタログの行は例の語を行の中に持っている。
 - references/slop-catalog.md の3章（2026年急増語）。lint の語彙と同じ一覧で、大きさの余りを残すため。v2.5.0 で足された10章（2026年に見つかった言い回し）も写していない。lint が `ai_phrase` と `calque` の型3で出す候補の扱いを並べた章で、mini には lint がないため。
 - references/gemini-syntax.md の調査の節と原則2〜14。SKILL.md 1章と、rules.md に写した節と重なる。写したのは頭と原則1（SKILL.md が「例は原則1」と指す先）だけ。
 - references/persona.md の1章（いつ読むか）と3章（決め方）、references/audience.md の1章、3〜5章、11〜14章。読むときと決め方は SKILL.md の Step 1 にあり、audience.md 13章の表は SKILL.md の種類の表と重なる。ほかは読者像の書き方と例。11章に v2.5.0 で足された初心者向けの口調の項目も、参照ファイルの上限（100KB）に入らないので写していない。
@@ -186,11 +186,11 @@
   - output（3章）: 雛形の確認の記録のうち、mini_check が出さない「硬化の検査」「勢いの検査」「見直し候補」の行を外し、「実行した検査」「実行しなかった検査」を mini_check に、最後の行を最後に実行した mini_check の出力の2行目にした（理由の no_python、not_allowed、check_error は本体のまま。新規作成で mini_check を実行しなかったときは書かないと添えた。9.5）。check の「完了報告」の句と、`mode=compose` の行を外した。本文のあとの欄の見出しを雛形の字のまま書く決まりは残した。「yomiyasu で整えた」は「yomiyasu-mini で整えた」にした。
 - B（書き直し。from で本体の節のハッシュを見張る）:
   - step2-lint（Step 2 の見出しと1）: 本体の1は原文に lint をかける手順（CLI、--doc-type、指摘の見方）。mini では、型を拾うスクリプトがないこと、型は2のあとで本文から目で探すこと、型に当たっても直す合図ではないこと、直訳語の2つの問いと slop-catalog.md 10章の問いを書いた。2〜4は本体の行のまま（step2）。step2 に join "tight" を付け、本体と同じく1〜4を空行なしで続けた（9.5）。
-  - step3（Step 3: 検査）: mini_check の CLI（--source と --final、ファイルを書けないときと、ファイルが作業フォルダの外にあるときだけ使う --stdin の形と例）、資料・立場・種類・読み手を受け取らずファイルを書かないこと、作業フォルダの外のファイルと点で始まる名前のファイルやフォルダの中を読まないこと、新規作成では実行せず状態の行も書かないこと、状態の行（ran、meaning_risk=、counted=、not_run の input と check_error）、候補の見方の場所（review-points.md 2章）。最終稿を別のファイルに保存すること、Bash から CLI を直接呼ぶこと、返答の本文を渡した最終稿と同じにすることは本体のまま。
+  - step3（Step 3: 検査）: mini_check の CLI（--source と --final、ファイルを書けないときと、ファイルが mini_check の読まない場所（作業フォルダの外か、作業フォルダから下の点で始まる名前のファイルやフォルダの中）にあるときだけ使う --stdin の形と例。9.6）、資料・立場・種類・読み手を受け取らずファイルを書かないこと、新規作成では実行せず状態の行も書かないこと、状態の行（ran、meaning_risk=、counted=、not_run の input と check_error）、候補の見方の場所（review-points.md 2章）。最終稿を別のファイルに保存すること、Bash から CLI を直接呼ぶこと、返答の本文を渡した最終稿と同じにすることは本体のまま。
   - step5（Step 5: 提出の前の照合）: 本体は lint の info の指摘と、run と verify の「残した指摘の語」、verify のハッシュの照合、--no-record。mini では、最終稿に残った1章の型に残す理由があるかの確かめ（本体の最初の文から lint を外した形）、残った直訳語と flag.txt、flag-patterns.txt の語を目で探して Step 2 の問いで読み直す確かめ（mini_check は数えない）、地の文の読点の数の比べ（本体の pause_comma の句は外した）、原文のファイルを更新する依頼なら最終稿を写すこと、mini_check のあとに本文を変えたらやり直すことを書いた。
 - 本体の文で、1.x では外していたが 2.0.0 で写したもの: 「情報の不増補（足さない）」の相対の日付に日付を添える文、Step 2 の3の事実の確かめ（`references/fact-recovery.md` を読む文）、3章の雛形の「事実の確かめ」の欄、「実行するコマンド」の python3、python、py -3 の順。どれも本体の道具を指していないので、そのまま写した。
 - front matter: 本体と同じ位置（license のあと）と形で allowed-tools を足した。mini_check.py を python3、python、py -3 で呼ぶ3つだけ。tools/generate.py の front_matter に allowed_tools を足し、`Bash(<python3|python|py -3> ${CLAUDE_SKILL_DIR}/scripts/<名前>.py *)` の形（引数の語を並べた形と、最後の「 *」のない狭めた形も書ける。9.5）と、指すスクリプトが配る一式にあることを確かめるようにした（front matter の上限は、このために作り直しの前に 500字から 800字に上げてある）。description は 1.2.0 のまま（本体の description は v2.5.0 から変わっていない）。
-- 字数（9.5 の直しのあと）: ファイル全体 15,204字（上限 18,000字）、front matter を除いた本文 14,546字（Microsoft の上限は2万字未満）、front matter 658字（上限 800字）、description 265字（上限 280字）。UTF-8 で 40,188バイト。
+- 字数（9.6 の直しのあと）: ファイル全体 15,215字（上限 18,000字）、front matter を除いた本文 14,557字（Microsoft の上限は2万字未満）、front matter 658字（上限 800字）、description 265字（上限 280字）。UTF-8 で 40,197バイト。測った一式（9.5 のあと）は 15,204字。
 
 ### 9.2 参照ファイル
 
@@ -235,19 +235,19 @@
 - 測定で外す単位（measure_keep と drop_with）は使わない。2.0.0 では群を外す測定をしないので、抽出表から外した。tools/generate.py の --drop と --measure-variant は、試験用の見本が使うのでそのまま残る。
 - 3章の雛形の「事実の確かめ」の欄は写した（1.x では外していた）。確認の記録の「硬化の検査」「勢いの検査」「見直し候補」の行は、1.x と同じく写していない。
 
-### 9.4 大きさ（本体 v3.0.0 から生成し、9.5 の直しを入れたあと。Python 3.9.6 と 3.14.5 で同じバイト）
+### 9.4 大きさ（本体 v3.0.0 から生成し、9.5 と 9.6 の直しを入れたあと。Python 3.9.6 と 3.14.5 で同じバイト）
 
 | ファイル | バイト | 字 |
 |---|---|---|
-| SKILL.md | 40,188 | 15,204 |
+| SKILL.md | 40,197 | 15,215 |
 | references/（11個） | 280,246 | 105,169 |
-| scripts/mini_check.py | 82,553 | 69,986 |
+| scripts/mini_check.py | 86,307 | 72,492 |
 | scripts/mini_diff_1.py | 82,711 | 80,471 |
 | scripts/mini_diff_2.py | 86,751 | 79,619 |
 | scripts/mini_diff_3.py | 86,283 | 70,603 |
 | LICENSE.txt | 1,064 | 1,064 |
 
-合わせて17個、659,796バイト（SKILL.md のほかは16個、619,608バイト）。参照ファイルの1本ずつのバイトは 9.2 の表にある。スクリプトの詰め方を変えた理由は NOTES-scripts.md 8章。
+合わせて17個、663,559バイト（SKILL.md のほかは16個、623,362バイト）。参照ファイルの1本ずつのバイトは 9.2 の表にある。スクリプトの詰め方を変えた理由は NOTES-scripts.md 8章。
 
 ### 9.5 見直しのあとに直したところ
 
@@ -262,3 +262,14 @@
 - Step 2 の1（mini の文の部品）と2〜4（本体のままの部品）の間に、部品の継ぎ目の空行が入っていた。tools/generate.py に part の `join: "tight"`（前の part との間に空行を入れない）を足し、step2 に付けた。
 - review-points.md の「見直し候補にとどめる」、fact-recovery.md と fact-recovery-details.md の mini 自身の出力、gemini-syntax.md 原則14 の主語の落ちた文（9.2）。
 - tools/limits.py: スクリプトの検査が import の名前しか見ていなかったので、ファイルを書くモードの open、os の書き込みと別のプロセスの関数（system、popen、exec と spawn で始まるもの、remove、rename、replace、mkdir など）、名前を文字列で渡す読み込み（__import__、import_module）を AST で探すようにし、使わないモジュールに shutil、tempfile、pathlib などを足した。取り出す定義は本体の版が上がるたびに名前の閉包で選び直すので、書き込みが入れば生成が止まる。tools/generate.py の allowed-tools の形は、引数の語（英数字と . _ = -）を並べた形と、最後の「 *」のない狭めた形も書けるようにした（今の SKILL.md は「 *」の形のまま）。
+
+### 9.6 測ったあとの見直しで直したところ
+
+51本×3回の測り（measurement/README.md）は 9.5 の直しのあとの一式で行った。測ったあと、公開する文書の確かめ（記録との突き合わせ、本体 v3.0.0 の yomiyasu での推敲と check の run と verify、文書どうしの食い違い）と、9.5 のコードの見直しで出た指摘を直した。
+
+- SKILL.md の Step 3: --stdin を使う場面が「ファイルを書けないときと、ファイルが作業フォルダの外にあるとき」だけで、点で始まる名前のファイルやフォルダの中（.github/ の PR のひな形など）が抜けていた（mini_check はそこも読まず、案内で --stdin に回す）。「mini_check の読まない場所（作業フォルダの外か、作業フォルダから下の点で始まる名前のファイルやフォルダの中）」にし、あとの段落の同じ断りを外した。「作業フォルダから下の」は、作業フォルダそのものが点で始まる名前のフォルダの下にあるとき（.claude/worktrees/… など）に、自分のファイルまで読まれないと取らないため。
+- mini_check: 空の最終稿（空白と改行だけを含む）と、原文と最終稿が同じファイル（ハードリンクを含む）を、本体の run と同じく検査しない（reason=input）。中か外かを綴りでなくフォルダそのもの（stat）で決める（macOS の NFC と NFD、大文字と小文字の違いで中のファイルを外と取り違えていた）。たどれないほど長いシンボリックリンクの鎖を入力の誤りにする（Python 3.9 で RecursionError のまま終わっていた）。通常のファイルでないもの（FIFO や装置のファイル）は、開くと止まるので開かずに入力の誤りにする。ファイルの番号（st_ino）が 0 の環境では、stat で同じフォルダかを決められないので綴りで比べ、同じファイルかも同じとは言わない。人向けの出力の「--fail-on には数えません。」の替えを、候補の行の決まった文だけにした（引いた本文の同じ字まで替えていた）。NOTES-scripts.md 8.2。
+- 測った153回のそれぞれの最後の mini_check の呼び出しを、その回の作業フォルダの原文と最終稿の写しで同じ引数のまま動かし、出力を記録と比べた。測った一式は153回とも記録と同じ出力に、直したあとの一式は、状態の行の base= の値のほかは153回とも記録と同じ出力になった（公開のときに抽出の元のコミットを付け直すまでは base= も同じ）。直した入力の確かめに当たる場面は、測った153回にはなかった。
+- tools/generate.py: allowed-tools の形を fullmatch で確かめる（末尾の改行を通していた）。狭めた allowed-tools の引数の語を mini_check の引数の形で確かめる（--json=1、値でない語、英小文字で始まらないオプション、空の値、最後の「 *」もない --source と --final を止める）。join "tight" の part の前の part だけを外す測定用の写しを止め（別の節の続きになる）、最初の part の join と、外す part の join の値も確かめる。
+- tools/limits.py: 書き込みと別のプロセスの呼び出しの検査に、getattr(os, …)（名前が定数で、使ってよい関数のときは除く）、vars(os)、os.__dict__、os.path.os、* や ** で渡した open、builtins.open と io.FileIO と別の名前で読み込んだ open、import os.path、sys.modules の決まった名前、文字列を渡した exec と eval を足し、使わない os の関数に utime、fdopen、fchmod、fchown、pwrite、writev、sendfile、chflags、setxattr などを足した。os.sep のような値の属性はたどらない（os.sep.replace を os.replace と取り違えない）。docstring の日付を外した。
+- 文書: README の「なぜ作ったか」の最後の段落（本体を削らなかった理由は、v3.0.0 で SKILL.md が作り直されたので当たらない）、allowed-tools の断り（引数のパスを確かめるだけで、標準入力は読む）、語の一覧の allow.txt の扱い、SKILL.md で替えた所に前書きと description を足した。.zip の「根」を「ルート」に、ソフトウェアの「版」を「バージョン」にした（本体 v3.0.0 の calques.md の型4。.zip の「ルート」は、ツールの説明と試験の文もそろえた）。前の測定の記録の extract/ への参照を、その版のタグの中のファイルに向けた（今の table.json には 1.x の部品の note がない）。

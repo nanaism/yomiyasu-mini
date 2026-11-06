@@ -4,14 +4,14 @@
 generate.py、build_zip.py、tests/test_limits.py が同じ値を使う。標準ライブラリだけで動き、外へ通信しない。
 どの関数も、問題を日本語の1行ずつのリストで返す（問題がなければ空のリスト）。
 パスは、配る一式のフォルダ（skills/yomiyasu-mini/）の中のパスを / で区切って書く。.zip では、このパスがそのまま
-項目の名前になる（SKILL.md を .zip の根に置き、先頭のフォルダを付けない）。
+項目の名前になる（SKILL.md を .zip のルートに置き、先頭のフォルダを付けない）。
 
 値の出どころ:
 - Microsoft の文書（宣言型エージェントのカスタムスキル）の上限:
   https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-skills
   SKILL.md の指示は2万字未満、.zip は50MBまで、1ファイルは25MBまで、ファイルはすべてのスキルを合わせて350個まで、
-  フォルダの深さは3まで。深さは .zip の根から、ファイル名を含めて数える（SKILL.md は1段、references/doc-types.md は2段）。
-- Copilot Cowork の文書の上限（2026-11-06 に読んだ）:
+  フォルダの深さは3まで。深さは .zip のルートから、ファイル名を含めて数える（SKILL.md は1段、references/doc-types.md は2段）。
+- Copilot Cowork の文書の上限（2.0.0 を作るときに読んだ）:
   https://learn.microsoft.com/en-us/copilot/cowork/use-cowork
   https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development
   SKILL.md は1MBまで。SKILL.md のほかのファイル（文書では companion files）は、1つのスキルで20個まで、1つ5MBまで、
@@ -45,7 +45,7 @@ REFERENCE_MAX_BYTES = 100000        # references/ の参照ファイル1本
 FILE_MAX_BYTES = 25000000           # どのファイルも
 ZIP_MAX_BYTES = 50000000            # Agent Builder に上げる .zip
 MAX_FILES_TOTAL = 350               # すべてのスキルを合わせた数の上限
-MAX_DEPTH = 3                       # パスの段数（.zip の根から、ファイル名を含める。references/doc-types.md は2段）
+MAX_DEPTH = 3                       # パスの段数（.zip のルートから、ファイル名を含める。references/doc-types.md は2段）
 # Copilot Cowork の上限（1つのスキルごと）。「ほかのファイル」は SKILL.md のほかのファイル（companion files）。
 COWORK_SKILL_MD_MAX_BYTES = 1000000             # SKILL.md
 COWORK_MAX_COMPANION_FILES = 20                 # ほかのファイルの数
@@ -64,10 +64,12 @@ FORBIDDEN_IMPORTS = ("asyncio", "ctypes", "ftplib", "http", "multiprocessing", "
                      "socket", "ssl", "subprocess", "tempfile", "urllib", "xmlrpc")
 # スクリプトで使わない os の関数（ファイルを書く・消す・名前を変える、別のプロセスを動かす、作業フォルダを変える）。
 # exec と spawn で始まる名前も使わない。open() は読むだけのモード（"r"、"rb" など）にする。
-FORBIDDEN_OS_NAMES = ("chdir", "chmod", "chown", "fork", "forkpty", "ftruncate", "kill", "killpg", "lchown", "link",
-                      "makedirs", "mkdir", "mkfifo", "mknod", "open", "popen", "posix_spawn", "posix_spawnp", "putenv",
-                      "remove", "removedirs", "rename", "renames", "replace", "rmdir", "startfile", "symlink", "system",
-                      "truncate", "unlink", "unsetenv", "write")
+FORBIDDEN_OS_NAMES = ("chdir", "chflags", "chmod", "chown", "chroot", "copy_file_range", "fchdir", "fchmod", "fchown",
+                      "fdopen", "fork", "forkpty", "ftruncate", "kill", "killpg", "lchflags", "lchmod", "lchown", "link",
+                      "makedirs", "mkdir", "mkfifo", "mknod", "open", "popen", "posix_fallocate", "posix_spawn",
+                      "posix_spawnp", "putenv", "pwrite", "pwritev", "remove", "removedirs", "removexattr", "rename",
+                      "renames", "replace", "rmdir", "sendfile", "setxattr", "splice", "startfile", "symlink", "system",
+                      "truncate", "unlink", "unsetenv", "utime", "write", "writev")
 FORBIDDEN_OS_PREFIXES = ("exec", "spawn")
 # README に書かないこと（README には設計の狙いと測った数字だけを書く）。正規表現と、その理由。
 README_FORBIDDEN = (
@@ -193,7 +195,9 @@ def _forbidden_os_name(attr):
 
 
 def _open_mode(call):
-    """open(...) のモードの文字列。書いていなければ "r"、文字列の定数でなければ None。"""
+    """open(...) のモードの文字列。書いていなければ "r"、文字列の定数でないか、* や ** で渡していれば None。"""
+    if any(isinstance(a, ast.Starred) for a in call.args) or any(k.arg is None for k in call.keywords):
+        return None
     node = call.args[1] if len(call.args) > 1 else next((k.value for k in call.keywords if k.arg == "mode"), None)
     if node is None:
         return "r"
@@ -202,30 +206,64 @@ def _open_mode(call):
     return None
 
 
+def _is_os(node, os_names):
+    """os のモジュールそのものを指す式か（os、別名、os.path.os のように最後が .os の属性）。os.sep のような値はたどらない。"""
+    return (isinstance(node, ast.Name) and node.id in os_names) or (isinstance(node, ast.Attribute) and node.attr == "os")
+
+
+def _const_str(node):
+    return isinstance(node, ast.Constant) and isinstance(node.value, str)
+
+
 def forbidden_calls(tree):
     """ファイルを書く・消す、別のプロセスを動かす呼び出しと、名前で指した os の関数の [(行, 説明)]。
-    open は、書くモード（w、a、x、+ を含む）か、モードが定数でないものを挙げる。名前を文字列で渡す読み込み
-    （__import__、import_module）も、読み込むモジュールを確かめられないので挙げる。"""
-    os_names, found = set(), []
+    open（io.open、codecs.open、builtins.open、io.FileIO、それらを別の名前で読み込んだものを含む）は、書くモード（w、a、x、+）か、
+    モードが定数でないもの（* や ** で渡したものを含む）を挙げる。名前を文字列で渡す読み込み（__import__、import_module）、
+    os の使わない関数を文字列で取り出す書き方（getattr(os, "remove")。名前が定数でなければ挙げる）、vars(os)、os.__dict__、
+    sys.modules の決まった名前、文字列の定数を渡した exec と eval も、何を呼ぶかを確かめられないので挙げる。"""
+    os_names, open_names, found = set(), {"open"}, []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            os_names.update(alias.asname or "os" for alias in node.names if alias.name == "os")
-        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "os":
-            found.extend((node.lineno, "from os import " + alias.name) for alias in node.names
-                         if alias.name == "*" or _forbidden_os_name(alias.name))
+            for alias in node.names:
+                if alias.name == "os" or (alias.name.startswith("os.") and alias.asname is None):
+                    os_names.add(alias.asname or "os")
+        elif isinstance(node, ast.ImportFrom) and node.level == 0:
+            if node.module == "os":
+                found.extend((node.lineno, "from os import " + alias.name) for alias in node.names
+                             if alias.name == "*" or _forbidden_os_name(alias.name))
+            elif node.module in ("io", "codecs", "builtins"):
+                open_names.update(alias.asname or alias.name for alias in node.names if alias.name in ("open", "FileIO"))
+    modules = {"io", "codecs", "builtins"}
     for node in ast.walk(tree):
-        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in os_names \
-                and _forbidden_os_name(node.attr):
+        if isinstance(node, ast.Import):
+            modules.update(alias.asname for alias in node.names if alias.asname and alias.name in ("io", "codecs", "builtins"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and _is_os(node.value, os_names) \
+                and (_forbidden_os_name(node.attr) or node.attr == "__dict__"):
             found.append((node.lineno, "os." + node.attr))
+        elif isinstance(node, ast.Subscript) and isinstance(node.value, ast.Attribute) and node.value.attr == "modules" \
+                and isinstance(node.value.value, ast.Name) and node.value.value.id == "sys":
+            key = node.slice  # Python 3.9 からは添字の式そのもの（ast.Index で包まない）
+            if _const_str(key) and key.value.split(".")[0] in ("os", "subprocess", "shutil", "socket"):
+                found.append((node.lineno, "sys.modules[{!r}]".format(key.value)))
         elif isinstance(node, ast.Call):
             func = node.func
             if isinstance(func, ast.Name) and func.id == "__import__":
                 found.append((node.lineno, "__import__"))
             elif isinstance(func, ast.Attribute) and func.attr == "import_module":
                 found.append((node.lineno, "import_module"))
-            elif (isinstance(func, ast.Name) and func.id == "open") or (
-                    isinstance(func, ast.Attribute) and func.attr == "open" and isinstance(func.value, ast.Name)
-                    and func.value.id in ("io", "codecs")):
+            elif isinstance(func, ast.Name) and func.id in ("exec", "eval") and node.args and _const_str(node.args[0]):
+                found.append((node.lineno, "{}（文字列）".format(func.id)))
+            elif isinstance(func, ast.Name) and func.id == "vars" and node.args and _is_os(node.args[0], os_names):
+                found.append((node.lineno, "vars(os)"))
+            elif isinstance(func, ast.Name) and func.id == "getattr" and len(node.args) >= 2 \
+                    and _is_os(node.args[0], os_names):
+                name = node.args[1]
+                if not _const_str(name) or _forbidden_os_name(name.value):
+                    found.append((node.lineno, "getattr(os, {})".format(repr(name.value) if _const_str(name) else "…")))
+            elif (isinstance(func, ast.Name) and func.id in open_names) or (
+                    isinstance(func, ast.Attribute) and func.attr in ("open", "FileIO") and isinstance(func.value, ast.Name)
+                    and func.value.id in modules):
                 mode = _open_mode(node)
                 if mode is None or any(c in mode for c in "wax+"):
                     found.append((node.lineno, "open（モードが定数でない）" if mode is None else "open（モード {}）".format(mode)))
@@ -260,7 +298,7 @@ def files_problems(files, skill_name, file_budget=None, exact_budget=False):
         elif count > file_budget:
             problems.append("ファイルが {}個あり、決めた数（file_budget）の {}個を超えています。".format(count, file_budget))
     if "SKILL.md" not in files:
-        problems.append("SKILL.md がフォルダの直下（.zip では根）にありません。")
+        problems.append("SKILL.md がフォルダの直下（.zip ではルート）にありません。")
     companions = [path for path in files if path != "SKILL.md"]
     if len(companions) > COWORK_MAX_COMPANION_FILES:
         problems.append("SKILL.md のほかのファイルが {}個あり、Copilot Cowork の上限の {}個を超えています。".format(
@@ -273,7 +311,7 @@ def files_problems(files, skill_name, file_budget=None, exact_budget=False):
         data = files[path]
         parts = path.split("/")
         if len(parts) > MAX_DEPTH:
-            problems.append("{} の深さが {}段あり、上限の {}段を超えています（一式の根から、ファイル名を含めて数えます）。".format(
+            problems.append("{} の深さが {}段あり、上限の {}段を超えています（一式のルートから、ファイル名を含めて数えます）。".format(
                 path, len(parts), MAX_DEPTH))
         for part in parts:
             if not FILE_NAME_RE.match(part) or part.startswith("."):
@@ -352,7 +390,7 @@ def zip_size_problems(size):
 
 
 def zip_problems(path, skill_name):
-    """作った .zip を確かめる。項目の名前は配る一式の中のパスそのもので、SKILL.md は .zip の根にあるものとする。
+    """作った .zip を確かめる。項目の名前は配る一式の中のパスそのもので、SKILL.md は .zip のルートにあるものとする。
 
     skill_name はスキルの名前（配る一式のフォルダの名前）。.zip にはフォルダの名前がないので、SKILL.md の name と
     比べる値をここで渡す。None なら比べない。"""
@@ -366,7 +404,7 @@ def zip_problems(path, skill_name):
         if len(set(names)) != len(names):
             problems.append(".zip に同じ名前の項目があります。")
         if skill_name and any(name.startswith(skill_name + "/") for name in names):
-            problems.append(".zip に先頭のフォルダ {}/ があります。フォルダを付けずに、SKILL.md を .zip の根に置きます。".format(
+            problems.append(".zip に先頭のフォルダ {}/ があります。フォルダを付けずに、SKILL.md を .zip のルートに置きます。".format(
                 skill_name))
         files = {}
         for info in infos:

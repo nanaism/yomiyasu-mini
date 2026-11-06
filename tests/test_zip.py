@@ -1,6 +1,6 @@
 """Agent Builder に上げる .zip の試験（tools/build_zip.py）。
 
-2回作ると同じバイトになること、項目の並び、時刻、圧縮しないこと、先頭のフォルダを付けず SKILL.md を .zip の根に
+2回作ると同じバイトになること、項目の並び、時刻、圧縮しないこと、先頭のフォルダを付けず SKILL.md を .zip のルートに
 置くこと、中身が配る一式と同じこと、コメント、README のロゴ（assets/）、拡張子のない LICENSE、MANIFEST.json が
 入らないこと、Copilot Cowork の上限を超える一式と、SKILL.md の name がフォルダの名前と違う一式からは作らないことを
 確かめる。
@@ -68,7 +68,7 @@ class ZipCheck:
             self.assertNotEqual(name.split("/")[-1], "MANIFEST.json")
             self.assertNotEqual(name.split("/")[-1], "LICENSE")
             self.assertLessEqual(len(name.split("/")), limits.MAX_DEPTH)
-        # SKILL.md は .zip の根に置く。
+        # SKILL.md は .zip のルートに置く。
         self.assertIn("SKILL.md", names)
 
 

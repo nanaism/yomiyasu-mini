@@ -1,6 +1,6 @@
 # 本体 v2.4.0 と mini 1.1.0 の測定の記録
 
-この記録は本体 v2.4.0 から作った mini 1.1.0 の測定です。いまの mini は本体 v2.5.0 から作り直し、[../README.md](../README.md) で測りました。
+この記録は本体 v2.4.0 から作った mini 1.1.0 の測定です。そのあと本体 v2.5.0 から作り直した mini 1.2.0 の測定は [../v2.5.0/README.md](../v2.5.0/README.md) に、いまの mini（本体 v3.0.0 から作り直した）の測定は [../README.md](../README.md) にあります。
 
 本体 yomiyasu v2.4.0 と yomiyasu-mini 1.1.0 に同じ原稿を推敲させ、書き直した文を本体 v2.4.0 の検査で数えました。1本ごとの数は [results.json](./results.json) にあります。本体 v2.2.2 から作った mini 1.0.0 の測定は [v2.2.2/README.md](../v2.2.2/README.md) にあります。
 
@@ -57,4 +57,4 @@ mini の153回の返事にはどれも、検査のスクリプトが出した mi
 - 他動詞を1語だけ名詞にして「の」で受ける形（「結果の確かめ」）の段落は、`references/rules.md` に写し、SKILL.md には直し方を述べる1文と、rules.md の節への案内だけを置きました。SKILL.md の字数の上限に収めるためです。
 - スライドの見出しと1行の箇条で間を作るだけの読点を外す決まりと、スライドの前後に付いた依頼者あての前置きや注記を残す決まりは、`references/doc-types.md` のスライドの節に写しました。
 
-外したのは、おもに mini にない道具に関わる手順と出力の欄です。lint の規則の名前、diff の文体の硬化と勢いの検査、check の実行の記録（run と verify）、資料から事実を補う手順と「事実の確かめ」の欄、lint が読む語のファイル（`references/lists/`）、Step 5「提出の前の照合」がこれに当たります。Step 5 のうち、残った直訳語と flag.txt の語を見直す確かめだけは、Step 4 の目で見る点検に書き直して入れました。本体 v2.4.0 の diff の「原文にない人や担当を足した文」の候補も入れていません。入れなかったのは、本体のこの部分のコードが約24.5KBあり、入れると検査のスクリプトがもう1本要って、配るファイルが8つを超えるためです。ほかに、本体の「情報の不増補」の、相対の日付に日付を添える段落を入れていません。参照ファイルのうち、slop-catalog.md の3章（lint の語彙と同じ一覧）、gemini-syntax.md の調査の節と原則2〜14（SKILL.md や写した節と重なる）、persona.md と audience.md の一部の章（読む場面と決め方、読者像、例など）も写していません。部品ごとの扱いと理由は、[extract/NOTES-content.md](../../extract/NOTES-content.md) の8章と、[extract/table.json](../../extract/table.json) の各部品の `note` にあります。
+外したのは、おもに mini にない道具に関わる手順と出力の欄です。lint の規則の名前、diff の文体の硬化と勢いの検査、check の実行の記録（run と verify）、資料から事実を補う手順と「事実の確かめ」の欄、lint が読む語のファイル（`references/lists/`）、Step 5「提出の前の照合」がこれに当たります。Step 5 のうち、残った直訳語と flag.txt の語を見直す確かめだけは、Step 4 の目で見る点検に書き直して入れました。本体 v2.4.0 の diff の「原文にない人や担当を足した文」の候補も入れていません。入れなかったのは、本体のこの部分のコードが約24.5KBあり、入れると検査のスクリプトがもう1本要って、配るファイルが8つを超えるためです。ほかに、本体の「情報の不増補」の、相対の日付に日付を添える段落を入れていません。参照ファイルのうち、slop-catalog.md の3章（lint の語彙と同じ一覧）、gemini-syntax.md の調査の節と原則2〜14（SKILL.md や写した節と重なる）、persona.md と audience.md の一部の章（読む場面と決め方、読者像、例など）も写していません。部品ごとの扱いと理由は、[extract/NOTES-content.md](https://github.com/nanaism/yomiyasu-mini/blob/v1.1.0/extract/NOTES-content.md) の8章と、[extract/table.json](https://github.com/nanaism/yomiyasu-mini/blob/v1.1.0/extract/table.json) の各部品の `note` にあります。

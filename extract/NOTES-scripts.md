@@ -62,18 +62,18 @@ mini のスクリプトは、本体（初めは v2.1.1（fbe02c9）、今は v3.
   - sys.modules の鍵は `yomiyasu_mini_<版>_<部品の名前>_<フォルダの場所と中身の sha256 の頭16桁>`。版の違う写し、中身の違う写し、別のフォルダの写しを、同じプロセスで混ぜない。同じフォルダの同じ中身は1回だけ読む（部品どうしが同じ _LAST_TYPE_RANGES を使うため）。
   - `__file__` がない実行（exec など）では「部品の場所が分かりません」の ImportError にする。
 - `check_head.py`: mini_check.py の docstring、import、使い方の文、状態の行の作り方。部品を読めないときは、スクリプトとして実行していれば状態の行 `not_run reason=check_error` を出して終了コード3、モジュールとして読んでいれば ImportError。
-- `check_cli.py`: `check(orig, rw, doc_type=None)` と CLI（2.0.0 で --stdin と、読むファイルの場所の決まりを足した。8.1）。
+- `check_cli.py`: `check(orig, rw, doc_type=None)` と CLI（2.0.0 で --stdin と読むファイルの場所の決まり（8.1）、空の最終稿と同じファイルと通常でないファイルを断る決まり（8.2）を足した）。
 
 ## 5. mini_check.py の使い方と状態の行
 
 - `python3 scripts/mini_check.py --source 原文.md --final 最終稿.md [--json]`。`--source=…` の形も読む。
 - `--source -` か `--final -` で、片方を標準入力から読む。両方を `-` にすると入力の誤り。
 - `--stdin`（2.0.0）: 本体の run --stdin と同じ区切りの行で、原文と最終稿を1つの標準入力にまとめて読む。--source、--final とは一緒に使えない。
-- 作業フォルダの外のファイルと、点で始まる名前のファイルやフォルダの中は読まない（2.0.0。reason=input）。
+- 作業フォルダの外のファイルと、作業フォルダから下の点で始まる名前のファイルやフォルダの中と、通常のファイルでないもの（FIFO など）は読まない（2.0.0。reason=input）。
 - `--help`（`-h`）は使い方だけを出し、状態の行を出さずに終了コード0。
 - 状態の行は、出力の2行目と最後の行に同じものを出す。
-  - 実行できた: `yomiyasu-mini-check: ran version=1.0.0 base=v2.1.1@fbe02c9 meaning_risk=<件数> counted=<本体の --fail-on meaning-risk に当たる件数>`。終了コード0（恐れの件数によらない）。
-  - 入力の誤り（ファイルがない、UTF-8 でない、引数が足りない、使えない引数、両方が標準入力）: `yomiyasu-mini-check: not_run reason=input`、終了コード2。
+  - 実行できた（1.0.0 の例）: `yomiyasu-mini-check: ran version=1.0.0 base=v2.1.1@fbe02c9 meaning_risk=<件数> counted=<本体の --fail-on meaning-risk に当たる件数>`。終了コード0（恐れの件数によらない）。
+  - 入力の誤り（ファイルがない、UTF-8 でない、引数が足りない、使えない引数、両方が標準入力。2.0.0 から、--stdin の区切りの誤り、読まない場所のファイル、通常でないファイル、空の最終稿、原文と最終稿が同じファイルも）: `yomiyasu-mini-check: not_run reason=input`、終了コード2。
   - 部品の欠けや壊れ、検査の途中の誤り: `yomiyasu-mini-check: not_run reason=check_error`、終了コード3。
 - `--json` では JSON だけを出す。`status`（ran か not_run）、`status_line`（上と同じ状態の行）、`version`、`source`（tag と commit）、`meaning_risk_count`、`counted`、`meaning_risks`、`markers`、`new_words`、`lost_words`、`type_changes`。
 - 入力は本体と同じ decode_source で読む（BOM を外し、改行を LF にそろえる）。標準入力がバイト列を読めないときは文字列で読む（本体の _read_input と同じ）。
@@ -118,27 +118,27 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 
 ## 8. 本体 v3.0.0 から作り直したとき（2.0.0）
 
-抽出の元を本体 v3.0.0（e017740）にし、mini の版を 2.0.0 にした。scripts.json は source と version を書き換えた（modules、roots、outputs、names、watch は 1.2.0 のまま。own の check-head と check-cli と、limits の part_body_bytes は 8.1 で変えた）。
+抽出の元を本体 v3.0.0（e017740）にし、mini の版を 2.0.0 にした。scripts.json は source と version を書き換えた（modules、roots、outputs、names、watch は 1.2.0 のまま。limits の part_body_bytes は 8.1 で、own の check-head と check-cli は 8.1 と 8.2 で変えた）。
 
 - 本体 v2.5.0 から v3.0.0 で、yomiyasu_diff.py の最上位の定義で変わったのは `__version__` と、CLI の `_EXIT_CODES`（終了コードの2の説明）と `_build_parser`（--words の help）だけ。どちらも flag-patterns.txt を説明に足した。markdown_visibility.py は、語の一覧に flag-patterns.txt（名前と正規表現の一覧）を読む部分（`PATTERNS_FILE` などの定数7個、`_words_text_rows`、`_PatternError`、`_PATTERN_META` などの4個、`_pattern_escape`、`_pattern_class`、`_pattern_sequence`、`check_pattern`、`_patterns_lines`）が足され、`__version__`、`_words_lines`、`load_words`、`words_context`、`words_label` が変わった。`__version__` のほかは、どれも閉包の外にある（`__version__` は生成の道具が書く名前で、取り出さない）。
 - 閉包の名前の組623個（vis 35、diff 588）は、名前も文の数も sha256 も v2.5.0 と同じだった。見張りの2つ（`diff` と `_rule_candidates`）も変わっていない。check-cli が写している markers、new_words、lost_words の作り方（`_rule_candidates` の1と2）と、type_changes と meaning_risks の作り方（`diff`）は v2.5.0 と同じ。生成は見直しの一覧を出さずに通った。
-- 生成した4本は、頭の版と出どころの行（`# yomiyasu-mini 2.0.0。…`、`__version__`、`SOURCE_TAG`、`SOURCE_COMMIT`）のほかは 1.2.0 と同じバイト。mini_check の CLI と状態の行も 1.2.0 と同じ（5章。version と base の値だけが変わる）。
+- 最初に生成した4本は、頭の版と出どころの行（`# yomiyasu-mini 2.0.0。…`、`__version__`、`SOURCE_TAG`、`SOURCE_COMMIT`）のほかは 1.2.0 と同じバイトだった。8.1 と 8.2 で mini_check の CLI（--stdin、読むファイルの場所、入力の確かめ）と人向けの出力の文を変え、part_body_bytes を上げたので、今の4本は 1.2.0 とバイトも部品の分け方も違う（取り出した定義は 1.2.0 と同じ623個）。状態の行の形は 1.2.0 と同じで、version と base の値だけが変わる。
 - mini_check は語の一覧（`.yomiyasu-words/`。v3.0.0 で足された flag-patterns.txt を含む）を読まない。本体の diff でも、語の一覧は context に残すだけで差分と候補を変えない。SKILL.md では、モデルが Step 1 で flag.txt と flag-patterns.txt を読み、Step 5 で残っていないかを目で探す。
 - 取り出した diff の定義（`_load_list`）は、`scripts/` の1つ上の `references/lists/` に一覧のファイルがなければ、定義の中の `BUILTIN_LISTS` を使う。mini は lists/ を配らない。v3.0.0 の lists/ は v2.5.0 と同じで、diff が読む5つの一覧（fact-gaps、feelings、hedges、intensifiers、nominalization）のファイルの中身が `BUILTIN_LISTS` と同じであることを、本体の `_load_list` と `BUILTIN_LISTS` を比べて確かめた。本体の diff はファイルを、mini は `BUILTIN_LISTS` を読むが、値は同じになる。
-- mini_check の CLI は check() に文書の種類を渡さない（1.x と同じ）。状態の行の counted= は、本体の diff を --doc-type なしで実行したときの --fail-on=meaning-risk の数と同じ。文書の種類で数え方が変わる確度の候補は、mini_check では見直し候補のままになる（NOTES-content.md 9.2）。
+- mini_check の CLI は check() に文書の種類を渡さない（1.x と同じ）。状態の行の counted= は、本体の diff を --doc-type なしで実行したときの --fail-on=meaning-risk の数と同じ。文書の種類で数え方が変わる確度の候補は、mini_check では候補に出るが、状態の行の counted= には数えない（NOTES-content.md 9.2）。
 - SKILL.md の front matter の allowed-tools に、mini_check.py を python3、python、py -3 で呼ぶ3つを書いた（NOTES-content.md 9.1）。部品の mini_diff_N.py は mini_check.py が読み込むので、allowed-tools には書かない。
-- 大きさ（Python 3.9.6 と 3.14.5 で同じバイト。上限は1本 90,000 バイト、取り出した文は1本 84,000 バイト。8.1 の直しを入れたあと）:
+- 大きさ（Python 3.9.6 と 3.14.5 で同じバイト。上限は1本 90,000 バイト、取り出した文は1本 84,000 バイト。8.1 と 8.2 の直しを入れたあと）:
 
 | ファイル | バイト | 字 |
 |---|---|---|
 | mini_diff_1.py | 82,711 | 80,471 |
 | mini_diff_2.py | 86,751 | 79,619 |
 | mini_diff_3.py | 86,283 | 70,603 |
-| mini_check.py | 82,553 | 69,986 |
+| mini_check.py | 86,307 | 72,492 |
 
   取り出した名前は 1.2.0 と同じ623個。詰め方の上限を上げたので、どの名前がどの部品に入るかは 1.2.0 から変わった（MANIFEST.json）。
 
-- parity（tests/test_parity.py と同じ比べ方。Python 3.9.6 と 3.14.5 のどちらでも同じ結果）: 本体の tests/corpus の48組は、文書の種類なしと pr のどちらも恐れ20件、数える恐れ13件、食い違い0（markers が出た組は41、new_words は46、lost_words は47、type_changes は5）。本体の試験108本のうち本文に「diff(」がある45本（1,472件の試験）から集めた4,166件の入力で、食い違い0、恐れ2,702件、20種類すべてが出た。test_parity.py の6件は、3.9.6 では約210秒、3.14.5 では約150秒で通った。
+- parity（tests/test_parity.py と同じ比べ方。Python 3.9.6 と 3.14.5 のどちらでも同じ結果）: 本体の tests/corpus の48組は、文書の種類なしと pr のどちらも恐れ20件、数える恐れ13件、食い違い0（markers が出た組は41、new_words は46、lost_words は47、type_changes は5）。本体の試験108本のうち本文に「diff(」がある45本（1,472件の試験）から集めた4,166件の入力で、食い違い0、恐れ2,702件、20種類すべてが出た。test_parity.py は、8.1 の前の6件が 3.9.6 では約210秒、3.14.5 では約150秒で通った（8.1 と 8.2 で足して20件）。
 - 種類ごとの件数（4,166件の入力）: number 678、sentence_type 469、contrast_reversal 263、number_qualifier 248、promise_review 201、protected 143、certainty_review 101、negation 76、claim 72、quote 64、state 60、feeling 58、promise 49、choice 49、certainty 41、modality 39、causality 33、modality_review 31、swap 18、citation 9。
 
 ### 8.1 見直しのあとに直したところ（2.0.0）
@@ -148,5 +148,18 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 - `--stdin`: 原文も最終稿もファイルにできないとき（ファイルに保存しないよう頼まれたときなど）に、片方だけを `-` にする形では検査できなかった。本体の run --stdin の区切りの行（`<<<yomiyasu:original>>>`、`<<<yomiyasu:final>>>`）で分ける。区切りは行全体が一字一句同じときだけ認め、行末の改行は LF、CRLF、CR のどれでもよく、先頭の BOM を1つ外す。各部分は区切りの行の次のバイトから次の区切りの行の前まで（行末の改行を含む）で、本体の _split_stdin と同じ。`<<<yomiyasu:` で始まるがどれとも同じでない行（資料の区切り `<<<yomiyasu:material>>>` を含む）、区切りより前の空白でない行、区切りの欠けと重なりは入力の誤り（reason=input）にし、正しい形を案内に出す。本体の corpus の48組で、--stdin で渡した値が本体の diff と同じになることを試験で確かめる（test_parity.CorpusParity.test_corpus_pairs_stdin）。
 - 読むファイルの場所: SKILL.md の allowed-tools が mini_check.py を引数を問わず事前に許すので、どのパスでも確認なしに読めた。realpath で作業フォルダの外になるパス（シンボリックリンクの先を含む）と、作業フォルダからの相対で点で始まる部分を含むパスは開く前に断る（reason=input、終了コード2。案内に「--stdin で渡してください」）。標準入力は今までどおり読む。試験は test_parity.CliInput。
 - 人向けの出力: 本体の `_risk_section` が出す「--fail-on には数えません。」（能力の言い方が消えた候補と、原文にない「〜します」の候補）は本体の CLI の名前なので、CLI で「状態の行の counted= には数えません。」に替えて出す。JSON の値は変えない。
-- 大きさ: 上の3つで mini_check.py が 92,848 バイトになり、1本の上限 90,000 を超えた。取り出した文の上限（part_body_bytes）を 80,000 から 84,000 に上げ、前の3本に多く詰めるようにした（どの部品もファイルで 86,751 バイト以下）。
+- 大きさ: 上の3つで mini_check.py が 92,847 バイトになり、1本の上限 90,000 を超えた。取り出した文の上限（part_body_bytes）を 80,000 から 84,000 に上げ、前の3本に多く詰めるようにした（どの部品もファイルで 86,751 バイト以下）。
 - tools/limits.py のスクリプトの検査に、書き込みと別のプロセスの呼び出しを AST で探す検査を足した（NOTES-content.md 9.5）。今の4本には当たらない。
+
+### 8.2 測ったあとの見直しで直したところ（2.0.0）
+
+8.1 のあとの一式で51本×3回を測り、そのあとのコードの見直しの指摘で、自前の文（check_cli.py）を直した。取り出した定義は変えていない。
+
+- 空の最終稿と同じファイル: 最終稿が空（空白と改行だけを含む）のときと、原文と最終稿が同じファイル（os.path.samefile。ハードリンクを含む）のときは、本体の run と同じく検査せず reason=input にする。--stdin で最終稿の区切りの行のあとを書き忘れたときに、恐れ0件の ran と読める結果を出していた。文は本体の _EMPTY_FINAL_ERROR と _SAME_FILE_ERROR（「完了報告」を「確認の記録」に、diff を mini_check にした）。
+- 中か外か: realpath の親を上へたどり、作業フォルダと同じ stat（os.path.samestat）の所があれば中とし、そこから下の名前で点を見る。前は relpath の綴りで比べていたので、macOS で NFC と NFD、大文字と小文字だけが違う絶対パスを外と取り違えた。stat だけを使い、書き込みはしない。
+- RecursionError: Python 3.9 の realpath は、1,000段ほどのシンボリックリンクの鎖で RecursionError を出す。前は捕まえずに終了コード1と traceback で終わっていた。入力の誤り（reason=input、終了コード2）にした。
+- 人向けの出力: 「--fail-on には数えません。」の替えを、出力全体の str.replace から、「能力の言い方が消えた」と「原文にない「〜します」」の候補の行の最後の1つだけにした（決まった文は引いた語のあとにある）。原文や最終稿に同じ字があると、引いた本文まで替えていた。
+- 通常でないファイル: FIFO や装置のファイルは、開くと書き手を待って止まる（/dev/zero なら読み続ける）。stat だけで見て（os.path.exists、isfile、isdir）、通常のファイルとフォルダのほかは開かずに入力の誤りにする。
+- ファイルの番号が 0: Python の st_ino は 0 でなければ一つに決まる値で、0 を返す環境では samestat がどれも同じと答える。作業フォルダの st_ino が 0 なら綴りで比べ（前の relpath の形）、たどる途中では st_ino が 0 でないフォルダだけを作業フォルダと比べる。_mini_same も st_ino が 0 なら同じファイルとは言わない。
+- 測った153回のそれぞれの最後の mini_check の呼び出しを、その回の作業フォルダの原文と最終稿の写しで同じ引数のまま動かし、出力を記録と比べると、状態の行の base= の値のほかは153回とも記録と同じ出力になった（公開のときに抽出の元のコミットを付け直すまでは base= も同じ）。
+- 試験: --stdin の分け方を本体の _split_stdin と表の入力で比べる試験（StdinSplitParity）、CR だけの改行、点で始まるファイルとフォルダを指すシンボリックリンク、空の最終稿と同じファイル、綴りの違う中のパス（macOS）、長いシンボリックリンクの鎖、引いた本文を替えないこと、点で始まる名前のフォルダの下の作業フォルダ、FIFO、ファイルの番号が 0 の環境を足した。測った一式（8.1 のあと）のスクリプトでは、このうち6つ（空の最終稿と同じファイル、綴りの違うパス、長い鎖、引いた本文、FIFO、番号が 0）が落ちる。--stdin の分け方と、点で始まる名前のフォルダの下の作業フォルダの試験は、測った一式でも通る（8.2 で変えていない振る舞いを留める試験）。
