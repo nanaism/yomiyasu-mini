@@ -1,21 +1,21 @@
 {
   "format": "yomiyasu-mini-manifest",
   "format_version": 1,
-  "version": "1.2.0",
+  "version": "2.0.0",
   "source": {
     "repository": "nanaism/yomiyasu",
-    "tag": "v2.5.0",
-    "commit": "29d67ccb05e370b5958d72920a9cd1aa829dee80"
+    "tag": "v3.0.0",
+    "commit": "e0177404840178cb6dfb648b19b9928380abd04a"
   },
   "output_dir": "skills/yomiyasu-mini",
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "e777528b44fb603ed442b949690a1d5ea9f858b32b0b371649b37fc847bedc57"
+      "sha256": "69841b8672f050eb0496ebac6c458d903a55bcf5143e414cdce97202bdd8dcb8"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "f2e12235c18b0ab49d907123515c76ebeae6988fd99155684c1416a9a0f3f0a7"
+      "sha256": "5b47d8f3bfdf6079b39d758698d20da97c9a1e90f22f6320f7946b81c8ce9753"
     }
   ],
   "files": [
@@ -27,45 +27,99 @@
     },
     {
       "path": "skills/yomiyasu-mini/SKILL.md",
-      "bytes": 49669,
-      "chars": 17959,
-      "sha256": "1ddbe5a0e41e85c9598f284f6a7ad21a94c5a61e038dcd09003bd97481809caa"
+      "bytes": 39772,
+      "chars": 15036,
+      "sha256": "374f2dff653d8719f8cbfcdf7a81cdafbf846db77be1fcbad2211bcbdbf27751"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/audience.md",
+      "bytes": 16986,
+      "chars": 6966,
+      "sha256": "ee7f81f3818b6b03d6013bd21a3b95142adf566ddc1ea7c7a88d32474952a937"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/calques.md",
+      "bytes": 13500,
+      "chars": 5023,
+      "sha256": "36b94c15ea60a04ea114b20b3273c9ac632d8dc0d864ab7a7dd4ede193c77d85"
     },
     {
       "path": "skills/yomiyasu-mini/references/doc-types.md",
-      "bytes": 99589,
-      "chars": 37089,
-      "sha256": "8258c8dfda030b6a3ddc6cffd590916d8bb06bc1cd3930e3b6a2a45792307975"
+      "bytes": 40967,
+      "chars": 15961,
+      "sha256": "7c11e04979f02b93536c510506f7d6343bf713aaf5a9ffada24917968afeabf3"
     },
     {
-      "path": "skills/yomiyasu-mini/references/rules.md",
-      "bytes": 99634,
-      "chars": 36147,
-      "sha256": "d05266bf536cd126e7d9386e171cd784cf229afaab3a50d13338a5f2854f347d"
+      "path": "skills/yomiyasu-mini/references/domains.md",
+      "bytes": 21646,
+      "chars": 7766,
+      "sha256": "436020495ba21b8a487c8b9afa7f90303913da829b0c3374556a25915ed93ff4"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/fact-recovery-details.md",
+      "bytes": 15135,
+      "chars": 5947,
+      "sha256": "9fb8d428f7531beb6ce1d83884fa72e3652b862b3bf73cf61edf28a8817dfcd7"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/fact-recovery.md",
+      "bytes": 16674,
+      "chars": 6130,
+      "sha256": "ef91e8a826ae56bd7939a226a8682eee2cd12c4c049d7521a1554e88d542fb87"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/gemini-syntax.md",
+      "bytes": 58018,
+      "chars": 21348,
+      "sha256": "fc9c7a9d1e52199ec9d932841433d10cef04131be5895fa8cee51d0bebd0b6c0"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/persona.md",
+      "bytes": 23979,
+      "chars": 8835,
+      "sha256": "88f9490473acd3c51116556fbc9c06d95bbf003236fc9ef54cf94446cef7e191"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/rephrase-test.md",
+      "bytes": 9475,
+      "chars": 3597,
+      "sha256": "8a6449586b47feccee4651ef54500824cb08d2039dc3a9c3f798d231eabaccdb"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/review-points.md",
+      "bytes": 14460,
+      "chars": 5228,
+      "sha256": "b0c43906fc13cb37dec199eb379c9625a0a9d65047e7aeb800bf99bc71277407"
+    },
+    {
+      "path": "skills/yomiyasu-mini/references/slop-catalog.md",
+      "bytes": 49076,
+      "chars": 18194,
+      "sha256": "ac3dd9e96dda8ca6d4321bff55ea9c8d0b719ef662e3944a6b40338dc9494b07"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
       "bytes": 88177,
       "chars": 75590,
-      "sha256": "62b7a2456798eb8040fad315acd2d8e0344992ebf0f2fe2dfabab183277ad01e"
+      "sha256": "92003ba1c132cb956f7c429fd9c12d81e20803388fa3199ea5ff89a05a7e0867"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
       "bytes": 82556,
       "chars": 80342,
-      "sha256": "0fe422aae8630b1c39bb4f872c91f4f0b1026f353d586f73aa70ef219a804af1"
+      "sha256": "4eff3544580958a68fc1743a22859c29292e28393fcc2959fd28d6419b84bc50"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
       "bytes": 80090,
       "chars": 73246,
-      "sha256": "7079b22672303091debb855a48b8066cb0baea71722fcbad470ca8e7aefc58ca"
+      "sha256": "a9a1a3614497f6caba592a4ad4324f9f393295bdbbe75084e3b7ef9fb25f4635"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_3.py",
       "bytes": 82778,
       "chars": 68004,
-      "sha256": "1a31051183ff10d51c624c8360144123f6e411acf0e8bc9a4025bd6ca911b996"
+      "sha256": "2818de11244f42ebd41cd7ee6b4179fbc5aa9a44f1034d865b86ef29191d2564"
     }
   ],
   "provenance": [
@@ -79,10 +133,15 @@
           {
             "source": "skills/yomiyasu/SKILL.md",
             "region": "front_matter",
-            "sha256": "a740a73a51d95c11f68dd66e867c668809f12e5c42a42d47190449d79a109b59"
+            "sha256": "27828fb3837c97a357c9067c6dd64a5ecbb37565a7fb8d626a979117fc78947e"
           }
         ]
-      }
+      },
+      "allowed_tools": [
+        "Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)",
+        "Bash(python ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)",
+        "Bash(py -3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)"
+      ]
     },
     {
       "output": "SKILL.md",
@@ -91,13 +150,23 @@
       "id": "h1",
       "text": "extract/own/h1.md",
       "text_sha256": "41e1e70781b1e5233d9ef1c1ef8d4453824a44aecff70c39d0681bdfa0a242d2",
-      "reason": "h1 の見出し。本体の「# yomiyasu」を「# yomiyasu-mini」にした",
+      "reason": "mini の名前の h1。本体の h1 は「yomiyasu」",
       "class": "own"
     },
     {
       "output": "SKILL.md",
       "part": 1,
-      "kind": "verbatim",
+      "kind": "own",
+      "id": "intro",
+      "text": "extract/own/intro.md",
+      "text_sha256": "8cfe8edd59c2e5b75e50f2ce8dfa3ac879235bace59e9515e9edbfb9f9557d1a",
+      "reason": "mini が何か、細部の場所、意味を守る規則を SKILL.md に置いていること（参照ファイルを読めないときもこのファイルで推敲できる）",
+      "class": "own"
+    },
+    {
+      "output": "SKILL.md",
+      "part": 2,
+      "kind": "verbatim_edited",
       "id": "h1-body",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
@@ -107,29 +176,32 @@
       },
       "selector": {
         "paragraphs": [
-          1,
-          2
+          0,
+          0
         ]
       },
-      "sha256": "919580d95effe418eae389ae2b0e85ad7a54f6e3ac6e980b284b56f3029ba967",
-      "class": "A",
-      "note": "本体の h1 の下の段落1と2（L13、L15）。段落0（L11。名前だけで呼ばれたときの対象の決め方で、CLAUDE.md、AGENTS.md、作業フォルダの一覧、material.txt を指す）は intro に書き直した"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 2,
-      "kind": "own",
-      "id": "intro",
-      "text": "extract/own/intro.md",
-      "text_sha256": "6aedb5657f24c4d2f1ce37e817e02b83f212a2706aff65ced2d720a19d88c273",
-      "reason": "mini の範囲、参照ファイルの場所、名前だけで呼ばれたときの対象の決め方（本体 L11 を Copilot などに合わせて書き直したもの）、検査を実行できなかったときの扱い",
-      "class": "own",
-      "note": "1.2.0 で SKILL.md の上限に収めるため、検査を実行できなかったときの1文（Step 3 と出力フォーマットと同じ中身）を外した"
+      "sha256": "0dd755211211c4e32321a828bbc5260826a1a79390c65677e1d4d4d2b4a21d2d",
+      "substitutions": [
+        {
+          "old": "「/yomiyasu」や「$yomiyasu」",
+          "new": "「/yomiyasu-mini」や「$yomiyasu-mini」",
+          "count": 1,
+          "note": "スキルの名前"
+        },
+        {
+          "old": "と、yomiyasu が作った抜き書き（最終稿の名前.material.txt）",
+          "new": "",
+          "count": 1,
+          "note": "mini は抜き書きのファイルを作らない（mini_check は資料を受け取らない）"
+        }
+      ],
+      "class": "A*",
+      "note": "本体の h1 の下の段落（名前だけで呼ばれたとき）。呼び名と、本体の check に渡す抜き書きのファイルの句だけを替えた"
     },
     {
       "output": "SKILL.md",
       "part": 3,
-      "kind": "verbatim_edited",
+      "kind": "verbatim",
       "id": "usage",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
@@ -142,20 +214,8 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "daac821011fbaf855656744466b31c9dddc259349a2e0469d0109166fbd8e99d",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "原文と資料の両方があれば推敲として進め、資料も検査に渡します。",
-          "new": "原文と資料の両方があれば推敲として進めます。",
-          "count": 1
-        }
-      ],
-      "class": "A*",
-      "note": "A*。資料を渡す先の本体の検査（check の --material）が mini にないので、その句だけを外す"
+      "sha256": "f300f4005fe998239d337fff41e17e0d4b604921b54586b01038f33f5be8c87d",
+      "class": "A"
     },
     {
       "output": "SKILL.md",
@@ -173,7 +233,7 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "33ed485218d8cd5fa965c429680e78ca754e6b68aa2dcc543f7fc9f40e559f85",
+      "sha256": "0808993becdd96bd8691e5b850360b92d39af28219f940605ea82e60143698cc",
       "class": "A"
     },
     {
@@ -193,421 +253,14 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "36a3949d3fab1d0d42e6d60be28da345e97d1766a173e0da8f4b77f458a7b15d",
+      "sha256": "ce730d099cb86d0a0e3ddf0e9621344d52cfe04c729d3f1aff8c875e9d259c4e",
       "class": "A"
     },
     {
       "output": "SKILL.md",
       "part": 6,
-      "kind": "rewritten",
-      "id": "stance-keep",
-      "text": "extract/rewritten/stance-keep.md",
-      "text_sha256": "fb17655d6793847f34767f6651316070a213cda6087de0deee91ae8f0fdac068",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "文書の立場と文末",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "f9da46198497d333de4976ec71815de761b3c1e47f10a685f765bc94201968c7"
-        }
-      ],
-      "class": "B",
-      "note": "言い切りの強さ（L65）、主語を足さない（L66）、依頼か説明か決まらない場合（L75）。測定で外さない"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 7,
-      "kind": "rewritten",
-      "id": "stance",
-      "text": "extract/rewritten/stance.md",
-      "text_sha256": "f36b277fc3679b6a5305e795d616f7f9b62894efbc3e3ba79fe925751f5412a6",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "文書の立場と文末",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "f9da46198497d333de4976ec71815de761b3c1e47f10a685f765bc94201968c7"
-        }
-      ],
-      "class": "B",
-      "note": "L40、L43、L45-71 を短くした。L41-42、L44、L65、L72-74 の全文は doc-types.md の r-stance",
-      "drop_with": [
-        "r-stance",
-        "dt-intro-stance",
-        "per-6-stance"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 8,
-      "kind": "rewritten",
-      "id": "logic-keep",
-      "text": "extract/rewritten/logic-keep.md",
-      "text_sha256": "977e4f8fec72eaa7d0a3f76e15cf052cd3b797e7b93d9957fe32a30cb5109a3e",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "段落と文の論理構造（つながり）",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "92b03d87dfb9b2f6597edf81932c98761882e71eb573a6ddbe6cc35c6a42a5de"
-        }
-      ],
-      "class": "B",
-      "note": "L91 の範囲と日時の規則と、確定できない関係を確かめたい点に出すこと。測定で外さない"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 9,
-      "kind": "rewritten",
-      "id": "logic",
-      "text": "extract/rewritten/logic.md",
-      "text_sha256": "a3ccdf55dee107bd84e78654340e41c1b08f62fb3c3750e2c0c3dbd29092c68b",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "段落と文の論理構造（つながり）",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "92b03d87dfb9b2f6597edf81932c98761882e71eb573a6ddbe6cc35c6a42a5de"
-        }
-      ],
-      "class": "B",
-      "note": "L78-88 を短くした。L87、L89、L93-95 の全文は rules.md の r-logic",
-      "drop_with": [
-        "r-logic",
-        "r-logic-memo"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 10,
-      "kind": "verbatim_edited",
-      "id": "subject-keep",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "主語と目的語の明確化",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "f93bd1b924d4e09a769fd30ba420d46ada6788c95d03de7b768703be55cc51ac",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^目的語を書かない他動詞の",
-            "count": 1
-          },
-          {
-            "pattern": "^主題の「〜は」「〜では」",
-            "count": 1
-          },
-          {
-            "pattern": "^主述や使役の対応だけを直",
-            "count": 1
-          },
-          {
-            "pattern": "^動作を名詞にして「〜を行",
-            "count": 1
-          },
-          {
-            "pattern": "^処理や選別の対象を「もの",
-            "count": 1
-          },
-          {
-            "pattern": "^動詞を言い換えた後も語順",
-            "count": 1
-          },
-          {
-            "pattern": "^他動詞の連用形を1語だけ名詞にした語",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "（`references/persona.md` 5章）",
-          "new": "（`references/doc-types.md` の「書き手と読み手（ペルソナ）」の5章）",
-          "count": 1
-        }
-      ],
-      "class": "A*",
-      "note": "A*。L98 と L100 をそのまま使う。L100 の参照先だけを mini の場所に替える。v2.3.0 で足された連用形名詞の段落は SKILL.md では外し（字数の上限のため）、rules.md の r-subject に置く。SKILL.md には rewritten/subject.md で短い案内を置く"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 11,
-      "kind": "rewritten",
-      "id": "subject",
-      "text": "extract/rewritten/subject.md",
-      "text_sha256": "6a90f2ef1b26fccd9a2673b750de42c0190f378fecaa63528b622277d684f0c0",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "主語と目的語の明確化",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "f93bd1b924d4e09a769fd30ba420d46ada6788c95d03de7b768703be55cc51ac"
-        }
-      ],
-      "class": "B",
-      "note": "L99、L101、L102 を短くした。L99、L101-105 の全文は rules.md の r-subject。v2.2.0 で L99 に足された、他動詞を読点で並べて止める文の1文も r-subject にだけ置いた（本体の推敲の前後の比べで、直せた件数が 4/6 のまま変わらなかったため）。1.2.0 で SKILL.md の上限に収めるため、rules.md を指す最後の1文を外した（冒頭の説明が、細部は rules.md にあると書いている）",
-      "drop_with": [
-        "r-subject",
-        "r-gemini-head",
-        "r-gemini-1"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 12,
-      "kind": "verbatim_edited",
-      "id": "personify",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "擬人化の解消",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "aef69adec930885b30f3dc77364668dda0bd96881a8ebb42791cab1538346d92",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^コード、関数、クラス、サービスの働き",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "（gemini-syntax.md 原則3）",
-          "new": "",
-          "count": 1
-        }
-      ],
-      "class": "A*",
-      "note": "A*。mini に写さない本体の参照ファイルへの括弧だけを外す。v2.5.0 のコードやシステムを説明する文書の段落は外し、短くした文を personify-code に、全文を rules.md の r-personify に置いた"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 13,
-      "kind": "rewritten",
-      "id": "personify-code",
-      "text": "extract/rewritten/personify-code.md",
-      "text_sha256": "dcfc65e362f9d87ca04dcbec9fadc5bea70bfa295fdc5c571f0484554663522f",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "擬人化の解消",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "aef69adec930885b30f3dc77364668dda0bd96881a8ebb42791cab1538346d92"
-        }
-      ],
-      "class": "B",
-      "note": "v2.5.0 で足されたコードやシステムを説明する文書の段落を短くした。全文は rules.md の r-personify",
-      "drop_with": [
-        "r-personify"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 14,
-      "kind": "verbatim_edited",
-      "id": "hiyu-keep",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "比喩動詞の具体化",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "2c5d0e31f1601da149b026b44714298e8ac05a76e20e843d37524efe40dd7925",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^「倒す」「効く」「溶かす",
-            "count": 1
-          },
-          {
-            "pattern": "^データやシステムに対して",
-            "count": 1
-          },
-          {
-            "pattern": "^また、「骨が折れる」「手",
-            "count": 1
-          },
-          {
-            "pattern": "^エッセイと小説では、何を",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [],
-      "class": "A",
-      "note": "A。含みの規則（L112-117）をそのまま使う"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 15,
-      "kind": "rewritten",
-      "id": "hiyu",
-      "text": "extract/rewritten/hiyu.md",
-      "text_sha256": "0cf62fc5a22aaad1286e9e0bb54f3b38f6679f693f431675f97cf593dbeb7a79",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "比喩動詞の具体化",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "2c5d0e31f1601da149b026b44714298e8ac05a76e20e843d37524efe40dd7925"
-        }
-      ],
-      "class": "B",
-      "note": "L111 と L118-120 を短くした。L118-120 の全文は rules.md の r-hiyu",
-      "drop_with": [
-        "r-hiyu",
-        "r-slop-1",
-        "r-slop-7",
-        "r-slop-8"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 16,
-      "kind": "verbatim_edited",
-      "id": "selflabel-keep",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "セルフラベリングと否定対比の整理",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "70499a9f943138c2e55d8d03fff49abf057d060b10c769d3e25c116b607e2870",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^前置きが理由・対比・結論",
-            "count": 1
-          },
-          {
-            "pattern": "^直前で問いなどとして挙げ",
-            "count": 1
-          },
-          {
-            "pattern": "^用語や状態を説明する文が",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [],
-      "class": "A",
-      "note": "A。L123 と L125（否定対比）をそのまま使う。L124 は rules.md、L126 は rules.md のカタログ2章の表と重なるので外す。v2.5.0 で足された否定で終わる定義文の段落（L130）は rules.md の r-selflabel にだけ置き、SKILL.md には selflabel に短い文を足した"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 17,
-      "kind": "rewritten",
-      "id": "selflabel",
-      "text": "extract/rewritten/selflabel.md",
-      "text_sha256": "42a7fc073194dac039bbda5af08a004f6dcbe1d47ca134e5c89f9785e97c16a9",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "セルフラベリングと否定対比の整理",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "70499a9f943138c2e55d8d03fff49abf057d060b10c769d3e25c116b607e2870"
-        }
-      ],
-      "class": "B",
-      "note": "L124（もちろん）を短くした。全文は rules.md の r-selflabel",
-      "drop_with": [
-        "r-selflabel",
-        "r-slop-2"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 18,
-      "kind": "verbatim_edited",
-      "id": "noadd-keep",
+      "kind": "verbatim",
+      "id": "noadd",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
@@ -620,64 +273,14 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "260702e07f01e8aec522fce9d5735b743e419094e7f2963141b9f6cb5d25a8f7",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^「昨日」「先週」のような",
-            "count": 1
-          },
-          {
-            "pattern": "^書き手がAIに出した指示",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "「書き手に確かめたい点」「事実の確かめ」のすべての出力欄",
-          "new": "「書き手に確かめたい点」のすべての出力欄",
-          "count": 1
-        }
-      ],
-      "class": "A*",
-      "note": "A*。L129-130 をそのまま使い、mini にない出力欄「事実の確かめ」だけを外す。L131（相対の日付に日付を添える）は D"
+      "sha256": "7814796aaec69e6dfb251a6f23ae085e77d0386c6cc5a3f91888e8902941400a",
+      "class": "A"
     },
     {
       "output": "SKILL.md",
-      "part": 19,
-      "kind": "rewritten",
-      "id": "noadd-residue",
-      "text": "extract/rewritten/noadd-residue.md",
-      "text_sha256": "1c270b2496003632465873b0a7371faacc94a855df70e7ac9dd60a75ca6e3489",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "情報の不増補（足さない）",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "260702e07f01e8aec522fce9d5735b743e419094e7f2963141b9f6cb5d25a8f7"
-        }
-      ],
-      "class": "B",
-      "note": "L132（指示の残り）を短くした。全文は rules.md の r-noadd",
-      "drop_with": [
-        "r-noadd",
-        "r-slop-6"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 20,
+      "part": 7,
       "kind": "verbatim",
-      "id": "tentative-keep",
+      "id": "tentative",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
@@ -690,48 +293,18 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "68753d9f7dcdbea0e042004672624bf78445de3082e15fa6cf2494b20a7caa96",
+      "sha256": "9a88d95cafb15dd893a7831ac5edcf8613b55447bc91e04dc0ec9f7bddd94676",
       "class": "A"
     },
     {
       "output": "SKILL.md",
-      "part": 21,
-      "kind": "rewritten",
-      "id": "noun",
-      "text": "extract/rewritten/noun.md",
-      "text_sha256": "e734ce2dec69ed9f6f93afe16aaa4dfe68e7caf85fe54a3c5e09453007d8e52f",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "内容に合わない大げさな名詞の整理",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "8cf87d5065c456c25263536e37b8bf334ca0124a8cda58d4bfb94b17f458f7b1"
-        }
-      ],
-      "class": "B",
-      "note": "全文は rules.md の r-noun",
-      "drop_with": [
-        "r-noun",
-        "r-slop-4",
-        "r-slop-5"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 22,
+      "part": 8,
       "kind": "verbatim",
-      "id": "terms-keep",
+      "id": "stance",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
-        "text": "専門用語と名称の扱い",
+        "text": "文書の立場と文末",
         "parents": [
           "yomiyasu",
           "1. 基本原則"
@@ -740,675 +313,14 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "7f3aa7078c5f4673d2de3896711923f0daa3a31bc5ee51ed2e30bae01609183b",
+      "sha256": "06ad3c98fa1258fee8880cd33b8fa3d4ede34e1498f64856e7c7f57027751743",
       "class": "A"
     },
     {
       "output": "SKILL.md",
-      "part": 23,
-      "kind": "rewritten",
-      "id": "length",
-      "text": "extract/rewritten/length.md",
-      "text_sha256": "7cf0f6cd34914988dba6b43468c2699d70cee6487c386fc7039c80c5b4590eeb",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "文長と読点の調整",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "84c1dea67e03f612eb9a2005450a9f3aede7825bcfeffeea2e7fa5c833496cb8"
-        }
-      ],
-      "class": "B",
-      "note": "L152-158 の全文は rules.md の r-length",
-      "drop_with": [
-        "r-length",
-        "r-slop-9"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 24,
-      "kind": "rewritten",
-      "id": "heading",
-      "text": "extract/rewritten/heading.md",
-      "text_sha256": "9802659b8dc327e80534d7dc40c9bf41e146c4d7b360aa7ed08308061c3283dd",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "案内用の見出し",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "37e9cc1a18284e1d46f261b7b333d09dd3a2651c39fe4445e98c0fa1d17cb09f"
-        }
-      ],
-      "class": "B",
-      "note": "全文は rules.md の r-heading。v2.2.0 で足された見出しと1行目の比喩ラベルの行も r-heading にだけ置いた（本体の推敲の前後の比べで、直せた件数が 2.1.3 と同じ 8/10 だったため。SKILL.md の字数の目安を守る）",
-      "drop_with": [
-        "r-heading"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 25,
-      "kind": "rewritten",
-      "id": "copy",
-      "text": "extract/rewritten/copy.md",
-      "text_sha256": "f2d761f0e3610238f56775e61f4db3e1dd8f6a2e95ddd2bac0722bf13c9bc41d",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "コピー調の抑制",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "3fb018556f2f27a2b1b4b7d2c51c792121dcc5be9786cfb585570f5579033e51"
-        }
-      ],
-      "class": "B",
-      "note": "全文は rules.md の r-copy",
-      "drop_with": [
-        "r-copy"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 26,
-      "kind": "rewritten",
-      "id": "deco",
-      "text": "extract/rewritten/deco.md",
-      "text_sha256": "c7c3eb1a666d07fb1449e7817e84b62154461b885d69694b52af2c0d482feeb0",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "装飾記号の排除と太字の表示",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "77f601e5739c5e03d2e57e720abd1ef116ca95feb81984e55369e7e07a935cf6"
-        }
-      ],
-      "class": "B",
-      "note": "L178-179 を短くした。L180-187 の全文は rules.md の r-deco",
-      "drop_with": [
-        "r-deco"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 27,
-      "kind": "rewritten",
-      "id": "promo",
-      "text": "extract/rewritten/promo.md",
-      "text_sha256": "7cb10eda99d6fe32e7e4b7e40572caa47630a0c8eb93a128700895b8c29a1405",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "紹介記事・宣伝文の勢い",
-            "parents": [
-              "yomiyasu",
-              "1. 基本原則"
-            ]
-          },
-          "scope": "own",
-          "sha256": "6ad0033a0fdabf2609cfdd2652a89b8acf36b85ac3dfbef7dfa61d62c8d78d43"
-        }
-      ],
-      "class": "B",
-      "note": "5項目を1文に並べた。区切りの線は steps-head に移した"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 28,
-      "kind": "own",
-      "id": "steps-head",
-      "text": "extract/own/steps-head.md",
-      "text_sha256": "b91c8f2cfe81ecdefc2ab08cad0522ee57e9c9c8c6e2614ffa730a5eaf0fe0b7",
-      "reason": "区切りの線と「2. 実行手順」の見出し。紹介記事・宣伝文の勢いの節を測定で外しても線が残るように、独立させた",
-      "class": "own"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 29,
-      "kind": "rewritten",
-      "id": "step1-keep",
-      "text": "extract/rewritten/step1-keep.md",
-      "text_sha256": "3368597c912eb8ad17f06bbc60cbac31b6c783b14128cc072e3e97b7dc13a55b",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 1: 文脈と段落の把握",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "85d04cdc1204fb9975e16635823b92240c5052da59e7b391292fe831031b0b49"
-        }
-      ],
-      "class": "B",
-      "note": "意味の4点の記録（L237）と文の構造の点検（L239）と、見出しと節の数と順を変えないこと（L210）。測定で外さない"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 30,
-      "kind": "rewritten",
-      "id": "step1",
-      "text": "extract/rewritten/step1.md",
-      "text_sha256": "6bc85ca9964fa1e1b276603eb7d0c850b5e78ed74e8c462c5114d20362b867a7",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 1: 文脈と段落の把握",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "85d04cdc1204fb9975e16635823b92240c5052da59e7b391292fe831031b0b49"
-        }
-      ],
-      "class": "B",
-      "note": "種類、読者、書き手と読み手、段落の把握（L206-211、L228-236、L238）と、語の一覧（.yomiyasu-words/ の allow.txt と flag.txt。v2.2.0）を短くした。種類の表と L211 の全文は doc-types.md",
-      "drop_with": [
-        "dt-intro-types",
-        "dt-table-head",
-        "dt-table",
-        "dt-pr",
-        "dt-article",
-        "dt-incident",
-        "dt-proposal",
-        "dt-minutes",
-        "dt-manual",
-        "dt-slides",
-        "dt-essay",
-        "dt-formal",
-        "dt-promo",
-        "dt-mail",
-        "dt-paper",
-        "dt-script",
-        "dom-tech",
-        "dom-business",
-        "dom-essay",
-        "aud-head",
-        "aud-2",
-        "aud-6",
-        "aud-7",
-        "aud-8",
-        "aud-9",
-        "aud-10",
-        "per-head",
-        "per-skill",
-        "per-2",
-        "per-4",
-        "per-5",
-        "per-6",
-        "per-7",
-        "per-8",
-        "per-9",
-        "per-6-stance"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 31,
-      "kind": "rewritten",
-      "id": "step2-head",
-      "text": "extract/rewritten/step2-head.md",
-      "text_sha256": "83ae4b728c430717c95ab71f9d03161937671a59714d1318b080bc24f628e5cb",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 2: 文章の書き直し",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "3f1605828764d3779d7ea0f56db253a9a14245222a958331fec6680bf7364f93"
-        }
-      ],
-      "class": "B",
-      "note": "L243（lint を先にかける）を、原文を読んで1章の型を探す文にした。L247（fact-recovery）を、資料や会話の値で補わず尋ねる文にした（D）"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 32,
-      "kind": "rewritten",
-      "id": "calque",
-      "text": "extract/rewritten/calque.md",
-      "text_sha256": "6077530ca19bfa7c0e3101ee532f637db2bbc79bdec8527806c708203f83f194",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 2: 文章の書き直し",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "3f1605828764d3779d7ea0f56db253a9a14245222a958331fec6680bf7364f93"
-        }
-      ],
-      "class": "B",
-      "note": "v2.2.0 で足された直訳語の段落（lint の印の扱いと直訳語の2つの問い）を、lint を使わない文にした。型の3つ、2つの問い、文として書き直すこと、名前と動作がなければ尋ねること、残す言い方。全文と例は rules.md の r-calque",
-      "drop_with": [
-        "r-calque",
-        "step4-calque"
-      ]
-    },
-    {
-      "output": "SKILL.md",
-      "part": 33,
-      "kind": "verbatim_edited",
-      "id": "rephrase-keep",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "Step 2: 文章の書き直し",
-        "parents": [
-          "yomiyasu",
-          "2. 実行手順"
-        ]
-      },
-      "selector": {
-        "paragraphs": [
-          2,
-          2
-        ]
-      },
-      "sha256": "7867918d31f7963e1481b3f3aef408643019579b9d141ea510959f635c31cceb",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "。ほかの例は rephrase-test.md",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "例は `references/rephrase-test.md` にあります。",
-          "new": "例は `references/rules.md` の「言い直しテスト」にあります。",
-          "count": 1
-        }
-      ],
-      "class": "A*",
-      "note": "A*。言い直しテスト（L245）。参照先だけを mini の場所に替える。1.2.0 で SKILL.md の上限（18,000字）に収めるため、言い直しテストのほかの例を指す括弧を外した（同じ節の最後の文が rules.md の「言い直しテスト」を指す）"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 34,
-      "kind": "rewritten",
-      "id": "step2-steps",
-      "text": "extract/rewritten/step2-steps.md",
-      "text_sha256": "9f54694733d1e4bb0532fe029b2e69471e8767364958be9ca3910a2dba59cc85",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 2: 文章の書き直し",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "3f1605828764d3779d7ea0f56db253a9a14245222a958331fec6680bf7364f93"
-        }
-      ],
-      "class": "B",
-      "note": "手順1-15（L249-265）を、1章の見出しを指す短い手順にした。5（括弧の手順）は doc-types.md から「SKILL.md「Step 2: 文章の書き直し」の5」で指される"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 35,
-      "kind": "own",
-      "id": "step3",
-      "text": "extract/own/step3.md",
-      "text_sha256": "0d2cc5c3085bf9f977fbd698a8a9f806802137af6df6e0a60d920e7e2cbec4a3",
-      "reason": "mini の検査 scripts/mini_check.py の使い方、状態の行、実行できないときの扱い。本体の Step 3（check の run）と Step 5（verify）は mini にないので元にしない",
-      "class": "own"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 36,
-      "kind": "rewritten",
-      "id": "step4",
-      "text": "extract/rewritten/step4.md",
-      "text_sha256": "33854e588dc893adc3d3518687ad059d1dc466f7a48bff2a12717bd638104098",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 4: 足したもの・削ったものの点検（Diff検査）",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "d754931bf5a63b60dc42c9457d206ec2479b3145a70db5d1edd9ceb7830b2160"
-        }
-      ],
-      "class": "B",
-      "note": "mini_check が出す意味が変わる恐れを確かめる文（L296-302）。測定で外さない"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 37,
-      "kind": "own",
-      "id": "step4-words",
-      "text": "extract/own/step4-words.md",
-      "text_sha256": "b2f5b58b26d6d6f1ce42070943e82477aee2debb07f47e12cdfeba28c432c518",
-      "reason": "mini_check が本体の diff の new_words、lost_words、markers を出すので、その語を確かめる段落",
-      "class": "own"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 38,
-      "kind": "rewritten",
-      "id": "step4-visual",
-      "text": "extract/rewritten/step4-visual.md",
-      "text_sha256": "85d6939c9a1b6ad0389b7c28c6cdb99aa19bc04d5a76c05c3812493631e378cf",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 4: 足したもの・削ったものの点検（Diff検査）",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "d754931bf5a63b60dc42c9457d206ec2479b3145a70db5d1edd9ceb7830b2160"
-        },
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 5: 提出の前の照合",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "9fdd8c2f87a6e12bbcc1d7b895eca599009614ddaa416a25d260a184d0194898"
-        }
-      ],
-      "class": "B",
-      "note": "候補に出なかった所を目で見る観点と、直すのは1回だけにすること（L299-311）。本体 Step 5 の、最終稿に残った直訳語と語の一覧の印を Step 2 の問いで読み直すこと（v2.2.0）を、lint を使わない観点の1つにした。測定で外さない。直訳語の段落は step4-calque（calque と一緒に外す）、最後の段落は step4-close に分けた"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 39,
-      "kind": "rewritten",
-      "id": "step4-calque",
-      "text": "extract/rewritten/step4-calque.md",
-      "text_sha256": "acebaf88eaab5dde13df9d0a8063911256896d0caeb1fca8997556dc708498e0",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 4: 足したもの・削ったものの点検（Diff検査）",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "d754931bf5a63b60dc42c9457d206ec2479b3145a70db5d1edd9ceb7830b2160"
-        },
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 5: 提出の前の照合",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "9fdd8c2f87a6e12bbcc1d7b895eca599009614ddaa416a25d260a184d0194898"
-        }
-      ],
-      "class": "B",
-      "note": "v2.2.1 の Step 5 の「残した印の語」の確かめを、lint と check の記録なしで目で探す文にした。G11 で calque と一緒に外す"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 40,
-      "kind": "rewritten",
-      "id": "step4-close",
-      "text": "extract/rewritten/step4-close.md",
-      "text_sha256": "55ac1c68f87874ab65c9fea7e308da28ef6a85c71d44b23d0ca4dfb17972bf02",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 4: 足したもの・削ったものの点検（Diff検査）",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "d754931bf5a63b60dc42c9457d206ec2479b3145a70db5d1edd9ceb7830b2160"
-        },
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 3,
-            "text": "Step 5: 提出の前の照合",
-            "parents": [
-              "yomiyasu",
-              "2. 実行手順"
-            ]
-          },
-          "scope": "own",
-          "sha256": "9fdd8c2f87a6e12bbcc1d7b895eca599009614ddaa416a25d260a184d0194898"
-        }
-      ],
-      "class": "B",
-      "note": "step4-visual の最後の段落（直すのは1回だけ）"
-    },
-    {
-      "output": "SKILL.md",
-      "part": 41,
-      "kind": "rewritten",
-      "id": "output",
-      "text": "extract/rewritten/output.md",
-      "text_sha256": "1cbdb4862b22e3ffd479dfd8a39fe2c3b82fe0c467570cc7de366bfcd4f3bd68",
-      "from": [
-        {
-          "source": "skills/yomiyasu/SKILL.md",
-          "heading": {
-            "level": 2,
-            "text": "3. 出力フォーマット",
-            "parents": [
-              "yomiyasu"
-            ]
-          },
-          "scope": "subtree",
-          "sha256": "484a1de67ea8aa2d6970d2f7c093792dfdfe5b481e2f0f61fe9ae746bb92f5a9"
-        }
-      ],
-      "class": "B",
-      "note": "mini にない欄（事実の確かめ、硬化の検査、勢いの検査、見直し候補、verify の行、mode=）を外し、状態の行を mini の形にした。1.2.0 で SKILL.md の上限に収めるため、確認の記録の状態の行の説明と、本文の欄の括弧の一部（Step 3 と基本原則と同じ中身）を縮めた"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 0,
-      "kind": "own",
-      "id": "rules-head",
-      "text": "extract/own/rules-head.md",
-      "text_sha256": "ec82f0a86eeca31ba5e8298db2858e65d410e10274059a8d6fb4d6fb991ca07d",
-      "reason": "rules.md の題と、写した節の読み方",
-      "class": "own"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 1,
-      "kind": "own",
-      "id": "rules-skill-head",
-      "text": "extract/own/rules-skill-head.md",
-      "text_sha256": "688643c29f7795c76e122bb07bd7189901c3c53bf73fe23dc5f5b0e4496f2ba0",
-      "reason": "SKILL.md から移した細部をまとめる見出し",
-      "class": "own"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 2,
-      "kind": "verbatim_edited",
-      "id": "r-logic",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "段落と文の論理構造（つながり）",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "92b03d87dfb9b2f6597edf81932c98761882e71eb573a6ddbe6cc35c6a42a5de",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^AIが生成した文章は、文",
-            "count": 1
-          },
-          {
-            "pattern": "^1\\.\\ \\*\\*文と文の接続関",
-            "count": 1
-          },
-          {
-            "pattern": "^2\\.\\ \\*\\*予告だけの文の",
-            "count": 1
-          },
-          {
-            "pattern": "^3\\.\\ \\*\\*1段落1話題の",
-            "count": 1
-          },
-          {
-            "pattern": "^4\\.\\ \\*\\*主述のかみ合わ",
-            "count": 1
-          },
-          {
-            "pattern": "^5\\.\\ \\*\\*修飾・条件・並",
-            "count": 1
-          },
-          {
-            "pattern": "^6\\.\\ \\*\\*名詞の連続と長",
-            "count": 1
-          },
-          {
-            "pattern": "^7\\.\\ \\*\\*操作と結果の対",
-            "count": 1
-          },
-          {
-            "pattern": "^本文で言い終えた内容を「",
-            "count": 1
-          },
-          {
-            "pattern": "^読み違い、または関係を追",
-            "count": 1
-          },
-          {
-            "pattern": "^接続を削る・変えるときは",
-            "count": 1
-          },
-          {
-            "pattern": "^構造を直す箇所では、原文",
-            "count": 1
-          },
-          {
-            "pattern": "^助詞や修飾の位置を変えた",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。反復（L87）と改行（L89）。L93-95 は空行が続かないように r-logic-memo に分けた"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 3,
+      "part": 9,
       "kind": "verbatim",
-      "id": "r-logic-memo",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "段落と文の論理構造（つながり）",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "paragraphs": [
-          3,
-          3
-        ]
-      },
-      "sha256": "35d1cefcaa13088a11be99ef18fb469566b1632717e3f8e45eda1814e31dd1c3",
-      "class": "C",
-      "note": "C。内部メモと係り先の点検（L93-95）"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 4,
-      "kind": "verbatim_edited",
-      "id": "r-subject",
+      "id": "subject",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
@@ -1421,59 +333,18 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "f93bd1b924d4e09a769fd30ba420d46ada6788c95d03de7b768703be55cc51ac",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^単語の言い換えにとどまら",
-            "count": 1
-          },
-          {
-            "pattern": "^複数の述語で動作主が変わ",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "例は `references/gemini-syntax.md` 原則1にあります。",
-          "new": "例は、この文書の「原則 1: 動作主・対象・動作の明確化」にあります。",
-          "count": 1
-        },
-        {
-          "old": "（例は `references/gemini-syntax.md` 原則1）",
-          "new": "（例は、この文書の「原則 1: 動作主・対象・動作の明確化」）",
-          "count": 1
-        },
-        {
-          "old": "上の「直前から同じ対象の話が続いて読み違えない文」",
-          "new": "SKILL.md「主語と目的語の明確化」の「直前から同じ対象の話が続いて読み違えない文」",
-          "count": 1
-        },
-        {
-          "old": "lint の renyo_noun はこの形の候補です（語の一覧は `references/lists/renyo-nouns.txt`）。",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "diff の文体の硬化の候補に出ても、この形に戻しません。",
-          "new": "",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。L99、L101-105。v2.3.0 の連用形名詞の段落から、mini にない lint の規則と語の一覧、diff の文体の硬化を指す文を外す"
+      "sha256": "fa2c5483f3d861c2cba5f70019f82ecf77223d3b1f1480c2ca592b2835197766",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
-      "part": 5,
-      "kind": "verbatim_edited",
-      "id": "r-personify",
+      "output": "SKILL.md",
+      "part": 10,
+      "kind": "verbatim",
+      "id": "logic",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
-        "text": "擬人化の解消",
+        "text": "段落と文の論理構造（つながり）",
         "parents": [
           "yomiyasu",
           "1. 基本原則"
@@ -1482,97 +353,14 @@
       "selector": {
         "scope": "own"
       },
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^非生物主語を直すのは",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "（gemini-syntax.md 原則3）",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "（`references/slop-catalog.md` 8章、`references/audience.md`）",
-          "new": "（この文書のカタログの8章と、`references/doc-types.md` の「文書の種類と読者」）",
-          "count": 1
-        }
-      ],
-      "sha256": "aef69adec930885b30f3dc77364668dda0bd96881a8ebb42791cab1538346d92",
-      "class": "C",
-      "note": "C。v2.5.0 で足されたコードやシステムを説明する文書の段落。前の段落は SKILL.md の personify にある"
+      "sha256": "86439b4488393bb6c3d6ed9073343067e1751f631180d42ba72108a2509bc3be",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
-      "part": 6,
-      "kind": "verbatim_edited",
-      "id": "r-hiyu",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "比喩動詞の具体化",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "2c5d0e31f1601da149b026b44714298e8ac05a76e20e843d37524efe40dd7925",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^「倒す」「効く」「溶かす",
-            "count": 1
-          },
-          {
-            "pattern": "^\\*\\*比喩や言い回しが持っ",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 含みの例:\\ 「うっか",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 比喩の語は言い換えて",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 言い換えるときは、「",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 含みを補うときも、誇",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 比喩動詞だけでなく、",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "目印と例は `references/slop-catalog.md` 8章と `references/doc-types/essay.md` にあります。",
-          "new": "目印と例は、この文書の「AI生成文の不自然な語彙・構文カタログ」の8章と、`references/doc-types.md` の「エッセイ・小説（essay）」にあります。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。L118-120"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 7,
-      "kind": "verbatim_edited",
-      "id": "r-selflabel",
+      "output": "SKILL.md",
+      "part": 11,
+      "kind": "verbatim",
+      "id": "selflabel",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
@@ -1585,43 +373,18 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "70499a9f943138c2e55d8d03fff49abf057d060b10c769d3e25c116b607e2870",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^「重要なのは」「大事なの",
-            "count": 1
-          },
-          {
-            "pattern": "^否定対比（AではなくB）",
-            "count": 1
-          },
-          {
-            "pattern": "^直前で問いなどとして挙げ",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "言い直しテスト（`references/rephrase-test.md`）の6点は変えません。",
-          "new": "言い直しテストの6点は変えません。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。L124（もちろん）。v2.5.0 で足された否定で終わる定義文の段落の、mini にない rephrase-test.md への括弧を外した"
+      "sha256": "b11aa0ca8c204059c205e54512cc18e1bbef3a05b909a7e9fd1d8d38fb945203",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
-      "part": 8,
-      "kind": "verbatim_edited",
-      "id": "r-noadd",
+      "output": "SKILL.md",
+      "part": 12,
+      "kind": "verbatim",
+      "id": "noun-terms",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
-        "text": "情報の不増補（足さない）",
+        "text": "内容に合わない大げさな名詞の整理、専門用語と名称の扱い",
         "parents": [
           "yomiyasu",
           "1. 基本原則"
@@ -1630,43 +393,18 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "260702e07f01e8aec522fce9d5735b743e419094e7f2963141b9f6cb5d25a8f7",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^「勝手に足さない」は、原",
-            "count": 1
-          },
-          {
-            "pattern": "^一方で、読み手に不要な説",
-            "count": 1
-          },
-          {
-            "pattern": "^「昨日」「先週」のような",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "`references/slop-catalog.md` 6章",
-          "new": "この文書の「AI生成文の不自然な語彙・構文カタログ」の6章",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。L132（指示の残り）"
+      "sha256": "689b4c00045b4f26e34c5918fe65bda08cb6202dbf8e812ac924b3cbb4161459",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
-      "part": 9,
+      "output": "SKILL.md",
+      "part": 13,
       "kind": "verbatim_edited",
-      "id": "r-noun",
+      "id": "hiyu-personify",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
-        "text": "内容に合わない大げさな名詞の整理",
+        "text": "比喩動詞の具体化と擬人化の解消",
         "parents": [
           "yomiyasu",
           "1. 基本原則"
@@ -1675,26 +413,23 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "8cf87d5065c456c25263536e37b8bf334ca0124a8cda58d4bfb94b17f458f7b1",
+      "sha256": "a5517c12e7500b23e4f33e222460c442120353d9b1ae0ffe971d47030c97fef2",
       "transforms": {
-        "heading_shift": 0,
-        "drop_lines": []
+        "drop_lines": [
+          {
+            "pattern": "^次の直しは、lint\\ に",
+            "count": 1
+          }
+        ]
       },
-      "substitutions": [
-        {
-          "old": "`references/slop-catalog.md`",
-          "new": "この文書の「AI生成文の不自然な語彙・構文カタログ」",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。節の全文"
+      "class": "A*",
+      "note": "節の最後の「次の直しは、lint に出なくても当てます。」を外した。mini には lint がなく、続く節はどれも目で探して当てるので、この断りが要らない"
     },
     {
-      "output": "references/rules.md",
-      "part": 10,
-      "kind": "verbatim_edited",
-      "id": "r-length",
+      "output": "SKILL.md",
+      "part": 14,
+      "kind": "verbatim",
+      "id": "length",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
@@ -1707,46 +442,54 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "84c1dea67e03f612eb9a2005450a9f3aede7825bcfeffeea2e7fa5c833496cb8",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^文の平均の長さは30〜4",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "lint の pause_comma の候補は手がかりで（6字以内の短い目的語の「を、」も候補に出ます。並べと長い目的語には出ません）、候補でも上の残す読点に当たるもの（長い主語や節の主語のあとなど）は外しません。",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "文書の種類を決めずに lint の候補が出ないときも、提出の前に",
-          "new": "提出の前に",
-          "count": 1
-        },
-        {
-          "old": "、`references/slop-catalog.md` 9章のとおり残します",
-          "new": "、この文書のカタログの9章のとおり残します",
-          "count": 1
-        },
-        {
-          "old": "（スライドの見出しと箇条は `references/doc-types/slides.md` のとおりです）",
-          "new": "（スライドの見出しと箇条は `references/doc-types.md` の「スライド（slides）」のとおりです）",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。L152-158 と、v2.5.0 で足された推敲で読点を足さない段落。lint の候補を指す句を外す。1.2.0 では、lint の pause_comma の候補を指す文をまるごと外した（残す読点の一覧は上にある）"
+      "sha256": "1e51f75de962c4cd0760dd8a5c89e37abd0a45bbefefcb2118a52ce5d8e1776e",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
-      "part": 11,
-      "kind": "verbatim_edited",
-      "id": "r-heading",
+      "output": "SKILL.md",
+      "part": 15,
+      "kind": "verbatim",
+      "id": "bold-label",
+      "source": "skills/yomiyasu/SKILL.md",
+      "heading": {
+        "level": 3,
+        "text": "太字とラベル",
+        "parents": [
+          "yomiyasu",
+          "1. 基本原則"
+        ]
+      },
+      "selector": {
+        "scope": "own"
+      },
+      "sha256": "a1ccbc22d9b004cbe30f8ad78999106c4e1347d00784e1ddc0b2381cf52eca20",
+      "class": "A"
+    },
+    {
+      "output": "SKILL.md",
+      "part": 16,
+      "kind": "verbatim",
+      "id": "negpair",
+      "source": "skills/yomiyasu/SKILL.md",
+      "heading": {
+        "level": 3,
+        "text": "2文の否定対比と「もちろん、」",
+        "parents": [
+          "yomiyasu",
+          "1. 基本原則"
+        ]
+      },
+      "selector": {
+        "scope": "own"
+      },
+      "sha256": "5efd714f891034a27fa953ac1261bdeb6fbd603ae5208dcaf6f1dab5ffb822d8",
+      "class": "A"
+    },
+    {
+      "output": "SKILL.md",
+      "part": 17,
+      "kind": "verbatim",
+      "id": "heading",
       "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 3,
@@ -1759,540 +502,678 @@
       "selector": {
         "scope": "own"
       },
-      "sha256": "37e9cc1a18284e1d46f261b7b333d09dd3a2651c39fe4445e98c0fa1d17cb09f",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^議事録を推敲するときは、見出しを短",
-            "count": 1
-          },
-          {
-            "pattern": "^紹介記事・宣伝文の見出しのキャッチコ",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。節の全文。1.2.0 で上限に収めるため、議事録の見出しの行と紹介記事・宣伝文の見出しの行（SKILL.md の heading と同じ中身）を外した"
+      "sha256": "7cfbc757b3e860d30abac9cf0a165e22d2a06da30153ab6d33c633f12b903a77",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
-      "part": 12,
-      "kind": "verbatim_edited",
-      "id": "r-copy",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "コピー調の抑制",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "3fb018556f2f27a2b1b4b7d2c51c792121dcc5be9786cfb585570f5579033e51",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^意味を取り違えるおそれがなく、主語",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "。lint の cleft_list_ending はこの形の候補です。",
-          "new": "。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。節の全文。lint の規則の名前の文を外す。1.2.0 で上限に収めるため、助詞のあとで区切らない段落（r-length と SKILL.md の length と同じ中身）を外した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 13,
-      "kind": "verbatim_edited",
-      "id": "r-deco",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "装飾記号の排除と太字の表示",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
-        ]
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "77f601e5739c5e03d2e57e720abd1ef116ca95feb81984e55369e7e07a935cf6",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^絵文字、文末コロン、ダッ",
-            "count": 1
-          },
-          {
-            "pattern": "^ただし、「日時：10時」",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "（`references/doc-types/pr.md`）",
-          "new": "（`references/doc-types.md` の「PR説明（pr）」）",
-          "count": 1
-        },
-        {
-          "old": "lint の bold_label_list の候補は手がかりで、ラベルとコロンと太字はこの段落で決めます。",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "（`references/doc-types/`）",
-          "new": "（`references/doc-types.md`）",
-          "count": 1
-        },
-        {
-          "old": "（gemini-syntax.md 原則14）",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "（domains/tech.md の1,000文字あたり1〜2箇所など）",
-          "new": "（`references/doc-types.md` の「技術記事・エンジニア発信向け仕様」の1,000文字あたり1〜2箇所など）",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。L180-187。1.2.0 では、lint の bold_label_list の候補を指す文をまるごと外した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 14,
-      "kind": "verbatim_edited",
-      "id": "r-rephrase",
-      "source": "skills/yomiyasu/references/rephrase-test.md",
-      "heading": {
-        "level": 1,
-        "text": "言い直しテスト",
-        "parents": []
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "a3531b41aaefe987726e928b09d59dbb312a35594b8dc6ce6a85dae10c2cc1b7",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "SKILL.md 2章 Step 2 の言い直しテストの細部。1章の型",
-          "new": "SKILL.md「Step 2: 文章の書き直し」の言い直しテストの細部。SKILL.md「1. 基本原則」の型",
-          "count": 1
-        },
-        {
-          "old": "（整え方は gemini-syntax.md 原則5）",
-          "new": "（整え方は SKILL.md「セルフラベリングと否定対比の整理」）",
-          "count": 1
-        },
-        {
-          "old": "（gemini-syntax.md 原則5）",
-          "new": "（SKILL.md「セルフラベリングと否定対比の整理」）",
-          "count": 1
-        },
-        {
-          "old": "直し方の誤り。diff は、",
-          "new": "直し方の誤り。scripts/mini_check.py は、",
-          "count": 1
-        },
-        {
-          "old": "意味が変わる恐れとして出す（check の diff の出力）。",
-          "new": "意味が変わる恐れとして出す。",
-          "count": 1
-        },
-        {
-          "old": "原文を残す。diff はこの形を「否定対比の主張が逆になった恐れ」として出す",
-          "new": "原文を残す。scripts/mini_check.py はこの形を意味が変わる恐れとして出す",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 6章",
-          "new": "この文書の「AI生成文の不自然な語彙・構文カタログ」の6章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 7章",
-          "new": "この文書の「AI生成文の不自然な語彙・構文カタログ」の7章",
-          "count": 1
-        },
-        {
-          "old": "（「Aを B に置き換える」「Aは B に置き換える」の形は出さない。読点を挟んだ「Aを、B に置き換える」と「Aを B に変える」は出ることがある。見出しと「Aは使わず」「Aはせず」の文で、「まず」「第一に」などの語だけの句のあとに、原文で肯定していた側の語を A より後ろに肯定で出した形（## 手作業ではなく自動化で回す → ## まず、手作業の手順を自動化する）も出さない）",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "同じ文（見出しと「Aは使わず」「Aはせず」では、A を肯定した節）に出たときと、「AとB」「Aに加えてB」「AだけでなくB」のように B と並べて肯定されたときに",
-          "new": "同じ文に出たときと、B と並べて肯定されたときに",
-          "count": 1
-        },
-        {
-          "old": "「まず、Aを減らす」「まず、Aを自動化する」のように A を減らす・変える推敲でも",
-          "new": "A を減らす・変える推敲（「まず、Aを減らす」）でも",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の rephrase-test.md の全文。本体の diff を指す所を mini_check に替える（mini_check は本体 diff の meaning_risks を同じ値で出す）。1.2.0 で上限に収めるため、否定対比の節（3章）の4の、mini_check が出す形と出さない形の細部（括弧の中の並び、同じ場合の2つ目の例）を外した。推敲の決まり（A を目的や優先の側へ移すのは誤り、候補がなくても読み比べる）は残した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 15,
-      "kind": "verbatim_edited",
-      "id": "r-slop-head",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
-      "heading": {
-        "level": 1,
-        "text": "AI生成文の不自然な語彙・構文カタログ",
-        "parents": []
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "ccd5b07cadfc318f5ac4445364ed02e3d6266610a89b0f112b94e9cebdc02722",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "原文が読者に伝えている未定や調査中の状態は本文に残し、推敲側が意味を読み取れないことについての説明や質問は本文に入れず、「変えたところ」や「書き手に確かめたい点」に置く。",
-          "new": "",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。カタログの題と前書き。1.2.0 で上限に収めるため、未定と調査中の状態を本文に残す文（SKILL.md の tentative-keep と同じ中身）を外した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 16,
-      "kind": "verbatim_edited",
-      "id": "r-slop-1",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
-      "heading": {
-        "level": 2,
-        "text": "1. 比喩的に使われる動詞",
-        "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "23d3314affe5284a6909777542ffdc969c720921126f531a42368a66ba2aca63",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "なお、「骨が折れる」「手を焼く」",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。カタログの1章。1.2.0 で上限に収めるため、慣用句を残す段落（SKILL.md の hiyu と rules.md の r-hiyu と同じ中身）を外した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 17,
-      "kind": "verbatim_edited",
-      "id": "r-slop-2",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
-      "heading": {
-        "level": 2,
-        "text": "2. 英語を直訳したような構文",
-        "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "a82306fa86882cc42681d16ae96fd824d65986fc0e053e3eaffff55b249ac7b1",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "\\| \\*delve into\\*",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。カタログの2章。1.2.0 で上限に収めるため、delve into の行を外した（同じ型の行が表に残る）"
-    },
-    {
-      "output": "references/rules.md",
+      "output": "SKILL.md",
       "part": 18,
-      "kind": "verbatim_edited",
-      "id": "r-slop-4",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
+      "kind": "verbatim",
+      "id": "deco-copy",
+      "source": "skills/yomiyasu/SKILL.md",
       "heading": {
-        "level": 2,
-        "text": "4. 体験を大げさに見せる熟語",
+        "level": 3,
+        "text": "装飾記号の排除と太字の表示、コピー調の抑制",
         "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
+          "yomiyasu",
+          "1. 基本原則"
         ]
       },
       "selector": {
-        "scope": "subtree"
+        "scope": "own"
       },
-      "sha256": "5534a4e8821a23c7c1965a955f1faef390b6d811701e83c51554bb1783f79c1e",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。カタログの4章"
+      "sha256": "24aef5236c498363b46ddba9ebcd301d7b12ea481a9dc560f19a506feb60bac4",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
+      "output": "SKILL.md",
       "part": 19,
-      "kind": "verbatim_edited",
-      "id": "r-slop-5",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
+      "kind": "verbatim",
+      "id": "calque",
+      "source": "skills/yomiyasu/SKILL.md",
       "heading": {
-        "level": 2,
-        "text": "5. 具体的に見えて意味が曖昧な言葉",
+        "level": 3,
+        "text": "直訳語、漢語の詰まり、連用形名詞",
         "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
+          "yomiyasu",
+          "1. 基本原則"
         ]
       },
       "selector": {
-        "scope": "subtree"
+        "scope": "own"
       },
-      "sha256": "4cd842b76379561e111a6582096d480d6a5396214b0ed2c78b9a532645cabea0",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "。lint は `thin_evaluation`（info）の候補として出す（語の組は `references/lists/thin-evaluation.txt`）。",
-          "new": "。",
-          "count": 1
-        },
-        {
-          "old": "（`references/lists/katakana-terms.txt`。`シナジー` は7章）",
-          "new": "（`シナジー` は7章）",
-          "count": 1
-        },
-        {
-          "old": "。lint は `katakana_term`（info）の候補として出す。",
-          "new": "。",
-          "count": 1
-        },
-        {
-          "old": "。lint は essay、promo、script 以外で `metaphor_label`（info）の候補として出す。",
-          "new": "。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。カタログの5章。v2.2.0 で足された3行の lint の規則の名前と一覧のファイルの文を外す"
+      "sha256": "9b2d8f98cffc910e76984529221d5e873df8721b3c1f265c03a36d1b91b30a9a",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
+      "output": "SKILL.md",
       "part": 20,
-      "kind": "verbatim_edited",
-      "id": "r-slop-6",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
+      "kind": "verbatim",
+      "id": "steps-head",
+      "source": "skills/yomiyasu/SKILL.md",
       "heading": {
         "level": 2,
-        "text": "6. 不要な前置きと定型の結び",
+        "text": "2. 実行手順",
         "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
+          "yomiyasu"
         ]
       },
       "selector": {
-        "scope": "subtree"
+        "scope": "own"
       },
-      "sha256": "34b51663b51b9169192166f3ffb120851c2559775d8197fbd1d0427fb89951fb",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "（domains/business.md と同じ扱い）",
-          "new": "（`references/doc-types.md` の「業務・仕様・実務ドキュメント向け仕様」と同じ扱い）",
-          "count": 1
-        },
-        {
-          "old": "SKILL.md「予告だけの文の解消」",
-          "new": "SKILL.md「段落と文の論理構造（つながり）」の「予告だけの文の解消」",
-          "count": 2
-        },
-        {
-          "old": "doc-types/promo.md",
-          "new": "`references/doc-types.md` の「紹介記事・宣伝文（promo）」",
-          "count": 1
-        },
-        {
-          "old": "。lint はこの文に指摘を出さないので、指摘の出ない「と言えるでしょう」は直さない。lint は `say_hedge`（info）の候補として出す。",
-          "new": "。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。カタログの6章"
+      "sha256": "f696625ec9b2485f5f3dd0bac99eab7840aa5916d7266d80b39850e872aa1d2f",
+      "class": "A"
     },
     {
-      "output": "references/rules.md",
+      "output": "SKILL.md",
       "part": 21,
       "kind": "verbatim_edited",
-      "id": "r-slop-7",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
+      "id": "step1",
+      "source": "skills/yomiyasu/SKILL.md",
       "heading": {
-        "level": 2,
-        "text": "7. 硬い漢語と決まり文句",
+        "level": 3,
+        "text": "Step 1: 種類と読み手",
         "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
+          "yomiyasu",
+          "2. 実行手順"
         ]
       },
       "selector": {
-        "scope": "subtree"
+        "scope": "own"
       },
-      "sha256": "e684f3668757a93bba472314f464377af3ae5bff5014ebc77190a64c021137ef",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
+      "sha256": "8d0e3396fa7b688de03df99040078e2cb0c50741e76b1fa46b2fe1dc0ab93edb",
       "substitutions": [
         {
-          "old": "。diff は references/lists/nominalization.txt の一覧で推敲の前後の数を比べ、増えたら文体の硬化の候補に出す（一覧の語は足したり外したりしてよい）。",
-          "new": "。",
-          "count": 1
+          "old": "`references/doc-types/<種類>.md` を読み",
+          "new": "`references/doc-types.md` のその種類の節を読み",
+          "count": 1,
+          "note": "mini は種類ごとのファイルを doc-types.md の節にまとめた"
         },
         {
-          "old": "SKILL.md「主語と目的語の明確化」の「〜を行う」の扱い",
-          "new": "SKILL.md「主語と目的語の明確化」と、この文書の同じ名前の節の「〜を行う」の扱い",
-          "count": 1
-        },
-        {
-          "old": "doc-types/promo.md",
-          "new": "`references/doc-types.md` の「紹介記事・宣伝文（promo）」",
-          "count": 1
+          "old": "`references/domains/` の該当するファイルを読みます",
+          "new": "`references/domains.md` の該当する節を読みます",
+          "count": 1,
+          "note": "mini は分野ごとのファイルを domains.md の節にまとめた"
         }
       ],
-      "class": "C",
-      "note": "C。カタログの7章"
+      "class": "A*",
+      "note": "種類と分野の参照ファイルの場所だけを替えた"
     },
     {
-      "output": "references/rules.md",
+      "output": "SKILL.md",
       "part": 22,
-      "kind": "verbatim_edited",
-      "id": "r-slop-8",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
-      "heading": {
-        "level": 2,
-        "text": "8. 成り立たない比喩と、残してよい比喩",
-        "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "575954a86253f89539c0dee472a6cf2d002af5e794a7eea9db2b3e6647923a6b",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "^\\|\\ 技術文のコードに人の知識や役目を持たせる",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
+      "kind": "rewritten",
+      "id": "step2-lint",
+      "text": "extract/rewritten/step2-lint.md",
+      "text_sha256": "f8620a4359f97d1674ef07480996f3d055a7d85d8d921297e563524649c272cd",
+      "from": [
         {
-          "old": "1章と gemini-syntax.md 原則4、domains の各ファイルのとおり",
-          "new": "1章と SKILL.md「比喩動詞の具体化」、`references/doc-types.md` の分野の節のとおり",
-          "count": 1
-        },
-        {
-          "old": "doc-types/essay.md",
-          "new": "`references/doc-types.md` の「エッセイ・小説（essay）」",
-          "count": 1
+          "source": "skills/yomiyasu/SKILL.md",
+          "heading": {
+            "level": 3,
+            "text": "Step 2: 上から読み、1か所ずつ直す",
+            "parents": [
+              "yomiyasu",
+              "2. 実行手順"
+            ]
+          },
+          "selector": {
+            "lines": [
+              0,
+              0
+            ]
+          },
+          "sha256": "b9c7bef09144ea610f5c644071f8146d5a3338ecc944e1659ce920fdd9aa5b7e"
         }
       ],
-      "class": "C",
-      "note": "C。カタログの8章。v2.5.0 で足されたコードの擬人化の行は外した（r-personify の段落と同じ中身）"
+      "class": "B",
+      "note": "Step 2 の見出しと1。本体の1は原文に lint をかける手順（CLI、--doc-type、指摘の見方）。mini には lint がないので、型は2のあとで目で探すこと、型に当たっても直す合図ではないこと、直訳語の2つの問いと slop-catalog.md 10章の問いを残した"
     },
     {
-      "output": "references/rules.md",
+      "output": "SKILL.md",
       "part": 23,
-      "kind": "verbatim_edited",
-      "id": "r-slop-9",
-      "source": "skills/yomiyasu/references/slop-catalog.md",
+      "kind": "verbatim",
+      "id": "step2",
+      "source": "skills/yomiyasu/SKILL.md",
       "heading": {
-        "level": 2,
-        "text": "9. 間を作るだけの読点",
+        "level": 3,
+        "text": "Step 2: 上から読み、1か所ずつ直す",
         "parents": [
-          "AI生成文の不自然な語彙・構文カタログ"
+          "yomiyasu",
+          "2. 実行手順"
         ]
       },
       "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "46b827f739c775960bbf8f6df5eee49d963d79cde17d9157cfcc7c7a03630121",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "^\\|\\ 短い主題、目的語、副詞のあとに読点が続き",
-            "count": 1
-          }
+        "lines": [
+          1,
+          3
         ]
       },
-      "substitutions": [
-        {
-          "old": "。lint は種類を指定したときに `pause_comma`（info）の候補として出す（6字以内の短い目的語の「を、」も候補に出す。並べと長い目的語には出さず、読み物の essay では出さない）。",
-          "new": "。",
-          "count": 1
-        },
-        {
-          "old": "。lint は `copy_comma_noun`（info）の候補として出す（promo では2回目から）。",
-          "new": "。",
-          "count": 1
-        },
-        {
-          "old": "。lint は essay、promo、script、slides 以外で `bare_verb_chain`（info）の候補として出す。",
-          "new": "。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。カタログの9章。v2.5.0 で足された、短い区切りが続く文の行は外した（r-length の推敲で読点を足さない段落と同じ中身）"
+      "sha256": "8197812d49217a5c93ae261cd0963b5b809c798a0558f05e89f2b2a1b043df45",
+      "class": "A",
+      "note": "Step 2 の2から4。本体のまま"
     },
     {
-      "output": "references/rules.md",
+      "output": "SKILL.md",
       "part": 24,
       "kind": "verbatim_edited",
-      "id": "r-calque",
+      "id": "commands",
+      "source": "skills/yomiyasu/SKILL.md",
+      "heading": {
+        "level": 3,
+        "text": "実行するコマンド",
+        "parents": [
+          "yomiyasu",
+          "2. 実行手順"
+        ]
+      },
+      "selector": {
+        "scope": "own"
+      },
+      "sha256": "71e2c5aa06822d7d9b27aecce23c37ce91252cbd4a30b48f570be762e8f2d414",
+      "substitutions": [
+        {
+          "old": "目視で点検し（検査の実行にはなりません）",
+          "new": "目視で点検し（検査の実行にはなりません。観点は `references/review-points.md` 4章）",
+          "count": 1,
+          "note": "目視の点検の観点の場所"
+        },
+        {
+          "old": "`yomiyasu-check: not_run reason=no_python`",
+          "new": "`yomiyasu-mini-check: not_run reason=no_python`",
+          "count": 1,
+          "note": "mini_check の状態の行"
+        }
+      ],
+      "class": "A*",
+      "note": "python3、python、py -3 の順に試す決まりは本体のまま。状態の行の名前と、目視の点検の観点の場所だけを替えた"
+    },
+    {
+      "output": "SKILL.md",
+      "part": 25,
+      "kind": "rewritten",
+      "id": "step3",
+      "text": "extract/rewritten/step3.md",
+      "text_sha256": "bc252d04f3b32a298f72ea3afc22e3c4e5c67d25e93f86b91ceafedae661690b",
+      "from": [
+        {
+          "source": "skills/yomiyasu/SKILL.md",
+          "heading": {
+            "level": 3,
+            "text": "Step 3: 検査",
+            "parents": [
+              "yomiyasu",
+              "2. 実行手順"
+            ]
+          },
+          "selector": {
+            "scope": "own"
+          },
+          "sha256": "cd6158908745e501285d47cc074a22e16f0660a74e33f56961156f8990927054"
+        }
+      ],
+      "class": "B",
+      "note": "本体の Step 3 は check の run（lint と diff、--stance、--fact-gaps、--material、--doc-type、--reader、--stdin、--no-record、記録）。mini_check の使い方（--source と --final、片方だけの -、状態の行、ran と not_run の input と check_error、新規作成では実行しない）に書き替えた。最終稿を別のファイルに保存すること、Bash から CLI を直接呼ぶこと、返答の本文を渡した最終稿と同じにすることは本体のまま"
+    },
+    {
+      "output": "SKILL.md",
+      "part": 26,
+      "kind": "verbatim_edited",
+      "id": "step4",
+      "source": "skills/yomiyasu/SKILL.md",
+      "heading": {
+        "level": 3,
+        "text": "Step 4: 読み手として読み、候補を確かめる",
+        "parents": [
+          "yomiyasu",
+          "2. 実行手順"
+        ]
+      },
+      "selector": {
+        "scope": "own"
+      },
+      "sha256": "d868dac2a8fec4ec64a7739d2967f2c44c018f3b237b52e34ec5f24409ea2f55",
+      "substitutions": [
+        {
+          "old": "diff の候補を一つずつ見ます。",
+          "new": "mini_check の候補を一つずつ見ます。",
+          "count": 1,
+          "note": "mini の検査"
+        },
+        {
+          "old": "Step 3 の run をもう一度実行します",
+          "new": "Step 3 の mini_check をもう一度実行します",
+          "count": 1,
+          "note": "mini の検査"
+        }
+      ],
+      "class": "A*",
+      "note": "検査の名前（diff、run）だけを mini_check に替えた"
+    },
+    {
+      "output": "SKILL.md",
+      "part": 27,
+      "kind": "rewritten",
+      "id": "step5",
+      "text": "extract/rewritten/step5.md",
+      "text_sha256": "47a8f332ebe251a09ab4a9fbef51dba272b1b4c6046f2d6c330d01d0bfa5e440",
+      "from": [
+        {
+          "source": "skills/yomiyasu/SKILL.md",
+          "heading": {
+            "level": 3,
+            "text": "Step 5: 提出の前の照合",
+            "parents": [
+              "yomiyasu",
+              "2. 実行手順"
+            ]
+          },
+          "selector": {
+            "scope": "own"
+          },
+          "sha256": "de86efa9ce235d0492e101fd5e91d84fb2642d50279ed5f0fcbe1350a38fe57f"
+        }
+      ],
+      "class": "B",
+      "note": "本体の Step 5 は lint の info の指摘と、run と verify の「残した指摘の語」、verify のハッシュの照合、--no-record。mini には lint も verify もないので、残った直訳語と flag.txt、flag-patterns.txt の語を目で探して読み直す確かめ、地の文の読点の数の比べ（pause_comma の句は外した）、原文のファイルを更新する依頼なら最終稿を写すこと、検査のあとに本文を変えたらやり直すことを残した"
+    },
+    {
+      "output": "SKILL.md",
+      "part": 28,
+      "kind": "verbatim_edited",
+      "id": "output",
+      "source": "skills/yomiyasu/SKILL.md",
+      "heading": {
+        "level": 2,
+        "text": "3. 出力フォーマット",
+        "parents": [
+          "yomiyasu"
+        ]
+      },
+      "selector": {
+        "scope": "own"
+      },
+      "sha256": "e72ef0630db1debbc3677b341ec2e54fbad9f7eb7482d2103ba5815b05d19b15",
+      "transforms": {
+        "drop_lines": [
+          {
+            "pattern": "^\\-\\ 硬化の検査:\\ ",
+            "count": 1
+          },
+          {
+            "pattern": "^\\-\\ 勢いの検査:\\ ",
+            "count": 1
+          },
+          {
+            "pattern": "^\\-\\ 見直し候補:\\ ",
+            "count": 1
+          },
+          {
+            "pattern": "^\\-\\ 原文を渡したのに状態",
+            "count": 1
+          }
+        ]
+      },
+      "substitutions": [
+        {
+          "old": "（lint、diff、資料との照合、最終稿の照合 のうち、実行したものだけ。なければ「なし」）",
+          "new": "（mini_check か「なし」）",
+          "count": 1,
+          "note": "mini の検査は mini_check だけ"
+        },
+        {
+          "old": "（なければ「なし」。あれば「検査名（理由）」。資料を渡されなかったときは、資料との照合をどちらの行にも書かない）",
+          "new": "（なければ「なし」。あれば「mini_check（理由）」）",
+          "count": 1,
+          "note": "mini_check は資料を受け取らない"
+        },
+        {
+          "old": "（verify の出力の2行目をそのまま写す。実行できなかったときは `yomiyasu-check: not_run reason=no_python` のように書き",
+          "new": "（最後に実行した mini_check の出力の2行目をそのまま写す。実行できなかったときは `yomiyasu-mini-check: not_run reason=no_python` のように書き",
+          "count": 1,
+          "note": "mini_check の状態の行。理由の3つ（no_python、not_allowed、check_error）は本体のまま"
+        },
+        {
+          "old": "check の言う「完了報告」は本文のあとの欄のことで、その見出しは",
+          "new": "本文のあとの欄の見出しは",
+          "count": 1,
+          "note": "本体の check が欄を読む決まりの句を外し、見出しを雛形の字のまま書く決まりは残した"
+        },
+        {
+          "old": "「yomiyasu で整えた」",
+          "new": "「yomiyasu-mini で整えた」",
+          "count": 1,
+          "note": "スキルの名前"
+        }
+      ],
+      "class": "A*",
+      "note": "雛形の確認の記録の行のうち、mini_check が出さない硬化の検査、勢いの検査、見直し候補の行と、本体の check の mode=compose の行を外し、実行した検査、実行しなかった検査、状態の行を mini_check に合わせた"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 0,
+      "kind": "verbatim",
+      "id": "aud-head",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 1,
+        "text": "文書の種類と読者",
+        "parents": []
+      },
+      "selector": {
+        "scope": "own"
+      },
+      "sha256": "b9ee23578fd009bf6cd0061348f7a9a8bce160d0496e23d3eee68c1c01175565",
+      "class": "C",
+      "note": "本体の audience.md の題と前書き。本体のまま"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 1,
+      "kind": "verbatim",
+      "id": "aud-1",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "1. 種類の手がかり",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "df581629412a4f2ccfea921223606dc6a50ee22f1de4a98290d11f165dbcaac5",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 2,
+      "kind": "verbatim",
+      "id": "aud-2",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "2. 読者の手がかり",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "cc590d34b860af41b0689583fe67adfcdd89607a2ba446080cea22865facf40a",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 3,
+      "kind": "verbatim",
+      "id": "aud-3",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "3. 推定で進めてよいとき",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "1ef11f0b6ad59136bd1a240fe188309d4e819e0e9dbcb1a02f9422e59e6edf83",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 4,
+      "kind": "verbatim",
+      "id": "aud-4",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "4. 確かめるか、決めずに進むか",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "128aec22894d60216e2837c4656e5b552c3c19bf42c827cad99ae2091a2e2f48",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 5,
+      "kind": "verbatim_edited",
+      "id": "aud-5",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "5. 決めないとき",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "8333f73cc2be47c2ce73e3d0c2eee70a2dfcddcf84b6549499f06ca804a46683",
+      "substitutions": [
+        {
+          "old": "doc-types のファイル（SKILL.md 2章 Step 1）を使わない。分野が分かれば domains のファイルを読む。check に `--doc-type` を付けない（lint はすべての規則を当てる）。",
+          "new": "`references/doc-types.md`（SKILL.md 2章 Step 1）を使わない。分野が分かれば `references/domains.md` を読む。",
+          "count": 1,
+          "note": "種類と分野は doc-types.md と domains.md の節にまとめた。mini_check は種類を受け取らず、mini には lint がない"
+        },
+        {
+          "old": "説明が要る所は返さない。check に `--reader` を付けない。",
+          "new": "説明が要る所は返さない。",
+          "count": 1,
+          "note": "mini_check は読み手を受け取らない"
+        }
+      ],
+      "class": "C",
+      "note": "種類と分野のファイルの場所を mini の場所にし、check に --doc-type と --reader を付けない句（lint の規則の扱いを含む）を外した"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 6,
+      "kind": "verbatim",
+      "id": "aud-6",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "6. 推定のときに使う調整の範囲",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "70c6a2764d163fd9a7cd6e41adbc69ff7098f95c4d1d6a568c58f3dd8dba07ce",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 7,
+      "kind": "verbatim",
+      "id": "aud-7",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "7. 読者の3段階",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "39a9942fcf7421459b1cc08c5a8179b876627da06adae316cda1d7c048496529",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 8,
+      "kind": "verbatim",
+      "id": "aud-8",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "8. 用語の扱い",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "91ac6c95288257c9d6bfefda97d357f95023ffee15de8aa24e4ce509027663a9",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 9,
+      "kind": "verbatim_edited",
+      "id": "aud-9",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "9. 文の長さと省略",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "c285205127abdef90e15c49191a8045423dd1a2be6a0cc1aa38dfa9bef9da84f",
+      "substitutions": [
+        {
+          "old": "種類ごとの長さと省略は、doc-types の各ファイルの3章に従う。",
+          "new": "種類ごとの長さと省略は、`references/doc-types.md` の各種類の節の3章に従う。",
+          "count": 1,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
+        }
+      ],
+      "class": "C",
+      "note": "種類のファイルの場所だけを替えた"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 10,
+      "kind": "verbatim",
+      "id": "aud-10",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "10. 「ここに説明が必要です」の書き方",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "5731799c178a4a79031775834a210b9d606c1d9179aa31c3c8b1e7d9adfab3d3",
+      "class": "C"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 11,
+      "kind": "verbatim_edited",
+      "id": "aud-11",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "11. 読者像",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "785ef3c8c22941dd1b10f9345be28e7cc931c4a2ea540dbd211e1f22cbcfcef3",
+      "transforms": {
+        "drop_lines": [
+          {
+            "pattern": "^\\-\\ 読者像は\\ check",
+            "count": 1
+          }
+        ]
+      },
+      "class": "C",
+      "note": "「読者像は check に渡さない。」の行を外した（mini_check は読み手を受け取らない）"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 12,
+      "kind": "verbatim_edited",
+      "id": "aud-12",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "12. 示し方",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "f058523ab436cac127f62c51fcda558ac71a49616b723956d671daf2f4e1c270",
+      "transforms": {
+        "drop_lines": [
+          {
+            "pattern": "^\\-\\ `\\-\\-doc\\-typ",
+            "count": 1
+          },
+          {
+            "pattern": "^\\-\\ 決めた種類と読者だけ",
+            "count": 1
+          }
+        ]
+      },
+      "substitutions": [
+        {
+          "old": "check の run を `--new-run` を付けてやり直す（同じ実行のままだと、出力の1行目が「前回と同じ最終稿」や「修正後の検査」として、新しく見直し候補になった箇所を直さないよう案内する）",
+          "new": "mini_check もやり直す",
+          "count": 1,
+          "note": "mini_check には実行のつながりがない"
+        }
+      ],
+      "class": "C",
+      "note": "check に --doc-type と --reader を付けたときの状態の行の項目と、候補を減らすために種類を付けない項目を外し、種類か読者を直されたときの check の --new-run を mini_check のやり直しにした"
+    },
+    {
+      "output": "references/audience.md",
+      "part": 13,
+      "kind": "verbatim",
+      "id": "aud-14",
+      "source": "skills/yomiyasu/references/audience.md",
+      "heading": {
+        "level": 2,
+        "text": "14. 例（合成）",
+        "parents": [
+          "文書の種類と読者"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "c153b4284fbe8b5d45fa9a0773f81fa7f127b6e0833ee9be7a4e61b83fd13cd3",
+      "class": "C",
+      "note": "13章（種類と外す規則の全体の表）は写していない。lint が種類ごとに外す規則と、diff の硬化と勢いの検査の扱いを並べた章で、mini には lint もこの2つの検査もない。種類ごとの普通な書き方は doc-types.md の各節の1章にある"
+    },
+    {
+      "output": "references/calques.md",
+      "part": 0,
+      "kind": "verbatim_edited",
+      "id": "calques",
       "source": "skills/yomiyasu/references/calques.md",
       "heading": {
         "level": 1,
@@ -2302,253 +1183,53 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "0f4cd78823f40685fd56517bcda3cb671e7962c698f40285b218ed3108c7f454",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "^型4の3行は、lint が",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 重なる決まり:\\ ",
-            "count": 1
-          },
-          {
-            "pattern": "\\|\\ 社外からの接続は、この入口を通ります。\\ \\|\\ 入口が何を指し",
-            "count": 1
-          },
-          {
-            "pattern": "\\|\\ 集計を毎時回すと、全店舗に響きます。\\ \\|\\ 何がどうなるかを書いた文がない",
-            "count": 1
-          }
-        ]
-      },
+      "sha256": "7d560826710079d7f0dcaa723aee1c91fb3cc7abea4c0809372c23ee7d01e776",
       "substitutions": [
         {
           "old": "SKILL.md Step 2 の直訳語の問いの細目。lint は、この型に当たった文に `calque`（info）の指摘を出す。指摘は直す合図ではなく、文脈を読み直すための候補で、指摘が出ただけでは直さない。",
-          "new": "SKILL.md「Step 2: 文章の書き直し」の直訳語の問いの細目。型に当たっただけでは直さず、文脈を読み直す。",
-          "count": 1
-        },
-        {
-          "old": "「理解の入口」のような抽象的な話の入り口は slop-catalog.md 3章の「役割・位置の比喩」で見る。",
-          "new": "「理解の入口」のような抽象的な話の入り口は、この型では見ない。",
-          "count": 1
-        },
-        {
-          "old": "英語の構文ごと写した文は slop-catalog.md 2章で見る。",
-          "new": "英語の構文ごと写した文は「AI生成文の不自然な語彙・構文カタログ」の2章で見る。",
-          "count": 1
+          "new": "SKILL.md Step 2 の直訳語の問いの細目。型に当たったことは直す合図ではなく、文脈を読み直すための手がかりで、型に当たっただけでは直さない。",
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "。lint はこれらに指摘を出さない。",
           "new": "。",
-          "count": 2
+          "count": 3,
+          "note": "mini には lint がない"
         },
         {
-          "old": "（SKILL.md Step 1）。指摘は `project_term` で、4章のとおり書き直すか尋ねる。",
-          "new": "（SKILL.md「Step 1: 文脈と段落の把握」）。4章のとおり書き直すか尋ねる。",
-          "count": 1
+          "old": "指摘は `project_term` で、4章のとおり書き直すか尋ねる。",
+          "new": "4章のとおり書き直すか尋ねる。",
+          "count": 1,
+          "note": "lint の規則の名前"
         },
         {
-          "old": "として残す。lint も指摘を外す。",
-          "new": "として残す。",
-          "count": 1
+          "old": "。lint も指摘を外す。",
+          "new": "。",
+          "count": 1,
+          "note": "mini には lint がない"
+        },
+        {
+          "old": "ただし、lint の型4・型5に当たった語と",
+          "new": "ただし、型4・型5に当たった語と",
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "指摘の出た語",
           "new": "型に当たった語",
-          "count": 4
+          "count": 4,
+          "note": "mini には lint の指摘がないので、型に当たった語と読む"
         },
         {
-          "old": "SKILL.md「案内用の見出し」のとおり本文の語で項目名を作り",
-          "new": "SKILL.md「案内用の見出し」と、この文書の「本文の節の細部」の同じ名前の節のとおり、本文の語で項目名を作り",
-          "count": 1
+          "old": "型4の3行は、lint がこのファイルの例の文に指摘を出さないよう、「元」の文をカギ括弧で囲んでいる。",
+          "new": "型4の3行は、「元」の文をカギ括弧で囲んでいる。",
+          "count": 1,
+          "note": "囲んだ理由は本体の lint のこと。囲みの読み方は残す"
         }
       ],
       "class": "C",
-      "note": "C。本体の references/calques.md（v2.2.2）。lint の印を指す文を外し、印のついた語を型に当たった語と読み替える（v2.2.1 で4か所）。mini にない slop-catalog.md 3章を指す句は、この型で見ないことだけを残す。v2.2.1 の見出しの行が指す本文の語で項目名を作る規則は、mini の SKILL.md の短い節になく r-heading にあるので、その節も指す。v2.4.0 の型4（版、頭、印）はそのまま写す。5章の例の前の、lint の指摘を避けるためのカギ括弧の説明の行は外す（mini に lint はない）。参照ファイルの上限（100,000バイト）に収めるため、ほかの節への案内だけの「重なる決まり」の行と、前後の文に中身がないときに本文を残して尋ねる例の3組のうち2組の行（入口、響きます）を外す（拾いますの組は残す）"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 25,
-      "kind": "verbatim_edited",
-      "id": "r-gemini-head",
-      "source": "skills/yomiyasu/references/gemini-syntax.md",
-      "heading": {
-        "level": 1,
-        "text": "自然な日本語への構文変換原則",
-        "parents": []
-      },
-      "selector": {
-        "scope": "own"
-      },
-      "sha256": "39ac30982a6b01ee998a4dee2758f74f25ca28274865e4e53ca4a253333ffcab",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "この文書はAI生成文で",
-          "new": "この節はAI生成文で",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。構文変換の原則の題と前書き。研究と調査の節は写さない"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 26,
-      "kind": "verbatim_edited",
-      "id": "r-gemini-1",
-      "source": "skills/yomiyasu/references/gemini-syntax.md",
-      "heading": {
-        "level": 3,
-        "text": "原則 1: 動作主・対象・動作の明確化",
-        "parents": [
-          "自然な日本語への構文変換原則",
-          "文章を整える原則"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "6a6f18c7e94ffa08e1ac5fc7d225639b4f6cc81601af452c8535e4f42db62a11",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^動作主（S）は、元の文や",
-            "count": 1
-          },
-          {
-            "pattern": "^元から「もの」「それら」",
-            "count": 1
-          },
-          {
-            "pattern": "^語が既出でも、語どうしの",
-            "count": 1
-          },
-          {
-            "pattern": "^原文と改稿の両方で、述語",
-            "count": 1
-          },
-          {
-            "pattern": "^主述や使役の対応を直すと",
-            "count": 1
-          },
-          {
-            "pattern": "^動詞を平易に言い換えた後",
-            "count": 1
-          },
-          {
-            "pattern": "^目的語を書かない他動詞の前に比較や条件の句が挟まると",
-            "count": 1
-          },
-          {
-            "pattern": "^\\|\\ 使い倒すことで、",
-            "count": 1
-          },
-          {
-            "pattern": "^\\|\\ 前後を取り違えると、",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "主題の「〜は」「〜では」は文末まで掛かって読まれる。主題のあとに「〜ため、」「〜て、」などで節が続く文は、後半も主題の話として読めるかを確かめる。主題が部品や処理の名前で、後半に別の名前（設定、マクロ、ファイル、ライブラリなど）を扱う動作が出てくる文は、後半もその主題の中の話かを原文と前後で確かめ、確かめられなければ主体や場所を足さずに原文を残し、どの主題の話かを書き手に確認する。後半が別のものの話だと原文から言えれば、後半の冒頭にその主体を書く。後半に主体が書いてある文と、主題の性質の続きの文は残す。次の表の文はすべて合成の例。",
-          "new": "次の表は、この文書の「主語と目的語の明確化」の目的語と主題の段落の例（すべて合成）。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。原則 1。L41-45 と L47 は、この文書の「主語と目的語の明確化」と「段落と文の論理構造（つながり）」に同じ中身があるので外す。1.2.0 で上限（100KB）に収めるため、目的語の段落と主題の段落（どちらも r-subject の1つ目と2つ目の段落と同じ中身）を表への短い案内に替え、表の例4行のうち2行（使い倒す、前後を取り違える）を外した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 27,
-      "kind": "rewritten",
-      "id": "r-review-head",
-      "text": "extract/rewritten/r-review-head.md",
-      "text_sha256": "17f25e5a9dfe03bcb42eb8a3e5a21f20f0733c56a117d2c76f1b2a276b698d5d",
-      "from": [
-        {
-          "source": "skills/yomiyasu/references/review-points.md",
-          "heading": {
-            "level": 1,
-            "text": "検査の出力の見方と目視の点検",
-            "parents": []
-          },
-          "scope": "own",
-          "sha256": "0ec361ac77c38ff3a06d87fd9697c6891d86c949216352c1ab876cb02351a093"
-        }
-      ],
-      "class": "B",
-      "note": "本体の前書きは check の run の出力を指すので、mini の Step 4 の候補を指す文に書き直した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 28,
-      "kind": "verbatim_edited",
-      "id": "r-review-3",
-      "source": "skills/yomiyasu/references/review-points.md",
-      "heading": {
-        "level": 2,
-        "text": "3. 候補に出なくても確かめること",
-        "parents": [
-          "検査の出力の見方と目視の点検"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "f4d528d916f8dd5ead52559f07b4e5bc3e16c97a08783a09135a44110ef29610",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "^\\-\\ 本文内の反復:",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。候補に出なくても確かめること。1.2.0 で上限に収めるため、本文内の反復の行（r-logic と SKILL.md の logic と同じ中身）を外した"
-    },
-    {
-      "output": "references/rules.md",
-      "part": 29,
-      "kind": "verbatim_edited",
-      "id": "r-review-4",
-      "source": "skills/yomiyasu/references/review-points.md",
-      "heading": {
-        "level": 2,
-        "text": "4. 目視の点検（Python を実行できないとき）",
-        "parents": [
-          "検査の出力の見方と目視の点検"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "a28e8ab5ba84add4ea0d60cbfb5be19bb6b15d2bd417ec924dd2de093d361d72",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "「実行しなかった検査: lint、diff、最終稿の照合（Python を実行できないため。観点を目で点検した）」と書き、状態の行は `yomiyasu-check: not_run reason=no_python` にする。新規作成では diff の代わりに資料との照合を挙げる。",
-          "new": "「実行しなかった検査: mini_check（Python を実行できないため。観点を目で点検した）」と書き、状態の行は `yomiyasu-mini-check: not_run reason=no_python`（実行を断られたときは `reason=not_allowed`）にする。",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。目視の点検。確認の記録と状態の行を mini の形に替える"
+      "note": "本体の calques.md。lint の calque と project_term の指摘を指す句を外し、指摘の出た語は型に当たった語と読む"
     },
     {
       "output": "references/doc-types.md",
@@ -2556,77 +1237,13 @@
       "kind": "own",
       "id": "dt-head",
       "text": "extract/own/dt-head.md",
-      "text_sha256": "b69d07a37e257ce606ff9ee8706d2bfb674b97afcdcbf2d4057b79a74b7437fe",
-      "reason": "doc-types.md の題",
+      "text_sha256": "440c9199fe9a26a911ef60737bbba6696315affb5f6d2d469abc1414859d5cbb",
+      "reason": "13の種類のファイルを1つにまとめた文書の題と前書き（どこから読むか、節の中の章の番号の読み方）",
       "class": "own"
     },
     {
       "output": "references/doc-types.md",
       "part": 1,
-      "kind": "own",
-      "id": "dt-intro-types",
-      "text": "extract/own/dt-intro-types.md",
-      "text_sha256": "95556bbb9bb656398877b0c0876fee6c296bc2e87092b2f71860a3dfca6eeedb",
-      "reason": "doc-types.md の種類・分野・読者・書き手と読み手の節の出どころ。G8（step1）でその節と一緒に外す",
-      "class": "own"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 2,
-      "kind": "own",
-      "id": "dt-intro-stance",
-      "text": "extract/own/dt-intro-stance.md",
-      "text_sha256": "cf7815674d3f12ce75f3ba1da52f5b84f9f6355fd413f3f0579036710709d481",
-      "reason": "doc-types.md の最後の「文書の立場と文末」の出どころ。G1（stance）でその節と一緒に外す",
-      "class": "own"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 3,
-      "kind": "own",
-      "id": "dt-notation",
-      "text": "extract/own/dt-notation.md",
-      "text_sha256": "2600c1db291dd9152cd5634eff28c531134c0c684a6b7cb928e17b67859378b3",
-      "reason": "doc-types.md で本文の節と参照ファイルの節を指す書き方",
-      "class": "own"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 4,
-      "kind": "own",
-      "id": "dt-table-head",
-      "text": "extract/own/dt-table-head.md",
-      "text_sha256": "62a59f9e859195f3a6ba2aa16f4fdd9bbf5fc8bef12ac6c06da33f4ccb071469",
-      "reason": "SKILL.md の Step 1 から移した種類の表の見出し",
-      "class": "own"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 5,
-      "kind": "verbatim",
-      "id": "dt-table",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "Step 1: 文脈と段落の把握",
-        "parents": [
-          "yomiyasu",
-          "2. 実行手順"
-        ]
-      },
-      "selector": {
-        "paragraphs": [
-          1,
-          1
-        ]
-      },
-      "sha256": "f25d7d82fd6e34ec48d10428b0391ddb2439dd72b0e243a22adb42da66188cc4",
-      "class": "C",
-      "note": "C。SKILL.md Step 1 の種類の表（L213-226）"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 6,
       "kind": "verbatim_edited",
       "id": "dt-pr",
       "source": "skills/yomiyasu/references/doc-types/pr.md",
@@ -2650,27 +1267,24 @@
       },
       "substitutions": [
         {
+          "old": "あわせて読む: domains/business.md",
+          "new": "あわせて読む: domains.md「業務・仕様・実務ドキュメント向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
           "old": "（太字でなくても同じ。lint の bold_label_list はこの種類でも外さない）",
           "new": "（太字でなくても同じ）",
-          "count": 1
-        },
-        {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "audience.md 7章",
-          "new": "「文書の種類と読者」の7章",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/pr.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/pr.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 7,
+      "part": 2,
       "kind": "verbatim_edited",
       "id": "dt-article",
       "source": "skills/yomiyasu/references/doc-types/article.md",
@@ -2694,32 +1308,18 @@
       },
       "substitutions": [
         {
-          "old": "SKILL.md 1章",
-          "new": "SKILL.md「1. 基本原則」",
-          "count": 1
-        },
-        {
-          "old": "domains/tech.md",
-          "new": "「技術記事・エンジニア発信向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "audience.md 9章",
-          "new": "「文書の種類と読者」の9章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 6章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の6章",
-          "count": 1
+          "old": "あわせて読む: domains/tech.md",
+          "new": "あわせて読む: domains.md「技術記事・エンジニア発信向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/article.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/article.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 8,
+      "part": 3,
       "kind": "verbatim_edited",
       "id": "dt-incident",
       "source": "skills/yomiyasu/references/doc-types/incident.md",
@@ -2743,32 +1343,24 @@
       },
       "substitutions": [
         {
-          "old": "。diff の文体の硬化の候補は、この種類では参考として出るだけで、直す指示ではない。",
-          "new": "。",
-          "count": 1
+          "old": "あわせて読む: domains/business.md",
+          "new": "あわせて読む: domains.md「業務・仕様・実務ドキュメント向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "persona.md 8章",
-          "new": "「書き手と読み手（ペルソナ）」の8章",
-          "count": 1
-        },
-        {
-          "old": "persona.md",
-          "new": "「書き手と読み手（ペルソナ）」",
-          "count": 1
+          "old": "ふだんの言葉に開きすぎない。diff の文体の硬化の候補は、この種類では参考として出るだけで、直す指示ではない。",
+          "new": "ふだんの言葉に開きすぎない。",
+          "count": 1,
+          "note": "mini_check は文体の硬化を見ない"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/incident.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/incident.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 9,
+      "part": 4,
       "kind": "verbatim_edited",
       "id": "dt-proposal",
       "source": "skills/yomiyasu/references/doc-types/proposal.md",
@@ -2792,27 +1384,24 @@
       },
       "substitutions": [
         {
-          "old": "domains/business.md 2章",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」の2章",
-          "count": 1
+          "old": "あわせて読む: domains/business.md",
+          "new": "あわせて読む: domains.md「業務・仕様・実務ドキュメント向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "persona.md 5章",
-          "new": "「書き手と読み手（ペルソナ）」の5章",
-          "count": 1
+          "old": "（domains/business.md 2章）",
+          "new": "（domains.md「業務・仕様・実務ドキュメント向け仕様」の2章）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/proposal.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/proposal.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 10,
+      "part": 5,
       "kind": "verbatim_edited",
       "id": "dt-minutes",
       "source": "skills/yomiyasu/references/doc-types/minutes.md",
@@ -2836,27 +1425,30 @@
       },
       "substitutions": [
         {
-          "old": "domains/business.md 2章",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」の2章",
-          "count": 1
+          "old": "あわせて読む: domains/business.md",
+          "new": "あわせて読む: domains.md「業務・仕様・実務ドキュメント向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
-          "old": "domains/business.md 3章",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」の3章",
-          "count": 1
+          "old": "（domains/business.md 2章）",
+          "new": "（domains.md「業務・仕様・実務ドキュメント向け仕様」の2章）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
+          "old": "は domains/business.md 3章。",
+          "new": "は domains.md「業務・仕様・実務ドキュメント向け仕様」の3章。",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/minutes.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/minutes.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 11,
+      "part": 6,
       "kind": "verbatim_edited",
       "id": "dt-manual",
       "source": "skills/yomiyasu/references/doc-types/manual.md",
@@ -2868,7 +1460,7 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "37971c4b7cf8159656a2435b30444a05692fbdffdd7dc3dd8e8f4ada90e8ef8f",
+      "sha256": "29806ff027229f1c82dbd9472a485b70ab0c537cfe15138f436f977783b63b08",
       "transforms": {
         "heading_shift": 1,
         "drop_lines": [
@@ -2880,37 +1472,18 @@
       },
       "substitutions": [
         {
-          "old": "SKILL.md 2章 Step 2 の5",
-          "new": "SKILL.md「Step 2: 文章の書き直し」の5",
-          "count": 1
-        },
-        {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "domains/tech.md",
-          "new": "「技術記事・エンジニア発信向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "persona.md 7章",
-          "new": "「書き手と読み手（ペルソナ）」の7章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 6章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の6章",
-          "count": 1
+          "old": "あわせて読む: domains/tech.md か domains/business.md（中身で選ぶ）",
+          "new": "あわせて読む: domains.md「技術記事・エンジニア発信向け仕様」か domains.md「業務・仕様・実務ドキュメント向け仕様」（中身で選ぶ）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/manual.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/manual.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 12,
+      "part": 7,
       "kind": "verbatim_edited",
       "id": "dt-slides",
       "source": "skills/yomiyasu/references/doc-types/slides.md",
@@ -2929,51 +1502,41 @@
           {
             "pattern": "^lint\\ で外す規則:\\ ",
             "count": 1
-          },
-          {
-            "pattern": "^\\| - その夜、直す前と後を比べた \\|",
-            "count": 1
           }
         ]
       },
       "substitutions": [
         {
+          "old": "あわせて読む: domains/tech.md か domains/business.md（中身で選ぶ）",
+          "new": "あわせて読む: domains.md「技術記事・エンジニア発信向け仕様」か domains.md「業務・仕様・実務ドキュメント向け仕様」（中身で選ぶ）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
           "old": "（lint の cleft_list_ending はこの種類では外す）",
           "new": "",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "（lint の fragment_run はこの種類でも外さない）",
           "new": "",
-          "count": 1
-        },
-        {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "domains/tech.md",
-          "new": "「技術記事・エンジニア発信向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "（slop-catalog.md 6章の「チャット応答の名残」として削らない）",
-          "new": "（`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の6章の「チャット応答の名残」として削らない）",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "。lint の slide_comma が、この種類のときだけ候補を出す。",
           "new": "。",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/slides.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す。v2.4.0 の見出しと箇条の読点と、スライドの前後の注記を残す決まりは写す。lint の slide_comma の文は外し、slop-catalog.md の参照は mini の場所に替える。1.2.0 で上限に収めるため、短い時の句の読点の例の行を外した"
+      "note": "本体の doc-types/slides.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 13,
+      "part": 8,
       "kind": "verbatim_edited",
       "id": "dt-essay",
       "source": "skills/yomiyasu/references/doc-types/essay.md",
@@ -2985,7 +1548,7 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "9b164c2916544e417fb42454e199f5c790cbfcd233879c59f563a1942329d9bb",
+      "sha256": "fd8b888d3599747040c416df696ab39b9d9b962ce19a9229544b691ef43742af",
       "transforms": {
         "heading_shift": 1,
         "drop_lines": [
@@ -2997,62 +1560,42 @@
       },
       "substitutions": [
         {
+          "old": "あわせて読む: domains/essay.md",
+          "new": "あわせて読む: domains.md「エッセイ・オピニオン・個人発信向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
+          "old": "domains/essay.md の教訓や情緒語を見直す項目",
+          "new": "domains.md「エッセイ・オピニオン・個人発信向け仕様」の教訓や情緒語を見直す項目",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
           "old": "。lint はエッセイと小説を区別しないので、小説の本文の候補は確かめるだけにする。",
           "new": "。",
-          "count": 1
-        },
-        {
-          "old": "（`references/fact-recovery-details.md` 6章）",
-          "new": "",
-          "count": 1
-        },
-        {
-          "old": "domains/essay.md",
-          "new": "「エッセイ・オピニオン・個人発信向け仕様」",
-          "count": 2
-        },
-        {
-          "old": "persona.md 8章",
-          "new": "「書き手と読み手（ペルソナ）」の8章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 1章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の1章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 8章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の8章",
-          "count": 2
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "完了報告の最後（確認の記録の下）",
           "new": "確認の記録の下",
-          "count": 1
+          "count": 1,
+          "note": "「完了報告」は本体の check の呼び名。mini の SKILL.md の3章では本文のあとの欄"
         },
         {
           "old": "（lint の narrative_density。`--doc-type essay` のときだけ文書に1件出る）",
           "new": "",
-          "count": 1
-        },
-        {
-          "old": "（persona.md 5章）",
-          "new": "（「書き手と読み手（ペルソナ）」の5章）",
-          "count": 1
-        },
-        {
-          "old": "SKILL.md Step 2 の手順9のとおり",
-          "new": "SKILL.md「Step 2: 文章の書き直し」の7のとおり",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/essay.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/essay.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 14,
+      "part": 9,
       "kind": "verbatim_edited",
       "id": "dt-formal",
       "source": "skills/yomiyasu/references/doc-types/formal.md",
@@ -3076,42 +1619,24 @@
       },
       "substitutions": [
         {
-          "old": "。diff の文体の硬化の候補は、この種類では参考として出るだけで、直す指示ではない。",
-          "new": "。",
-          "count": 1
+          "old": "あわせて読む: domains/business.md か domains/tech.md（中身で選ぶ）",
+          "new": "あわせて読む: domains.md「業務・仕様・実務ドキュメント向け仕様」か domains.md「技術記事・エンジニア発信向け仕様」（中身で選ぶ）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
-          "old": "。文脈にない穴だけを問い、文脈に中身がある穴は「補える事実（本文には入れていません）」として報告に書く（`references/fact-recovery-details.md` 6章）。",
-          "new": "。",
-          "count": 1
-        },
-        {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "domains/tech.md",
-          "new": "「技術記事・エンジニア発信向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 6章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の6章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 7章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の7章",
-          "count": 2
+          "old": "（slop-catalog.md 7章の名詞化の言い回し）。diff の文体の硬化の候補は、この種類では参考として出るだけで、直す指示ではない。",
+          "new": "（slop-catalog.md 7章の名詞化の言い回し）。",
+          "count": 1,
+          "note": "mini_check は文体の硬化を見ない"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/formal.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/formal.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 15,
+      "part": 10,
       "kind": "verbatim_edited",
       "id": "dt-promo",
       "source": "skills/yomiyasu/references/doc-types/promo.md",
@@ -3130,80 +1655,59 @@
           {
             "pattern": "^lint\\ で外す規則:\\ ",
             "count": 1
-          },
-          {
-            "pattern": "^\\| 2\\. 焦がしニンニク油が香る本格派",
-            "count": 1
-          },
-          {
-            "pattern": "^\\| 自宅用にも配り用にも大活躍する",
-            "count": 1
           }
         ]
       },
       "substitutions": [
         {
-          "old": "（個人の記事は essay.md、店や会社の宣伝文は business.md）",
-          "new": "（個人の記事はエッセイの節、店や会社の宣伝文は業務の節）",
-          "count": 1
+          "old": "あわせて読む: domains/essay.md か domains/business.md（個人の記事は essay.md、店や会社の宣伝文は business.md）",
+          "new": "あわせて読む: domains.md「エッセイ・オピニオン・個人発信向け仕様」か domains.md「業務・仕様・実務ドキュメント向け仕様」（個人の記事はエッセイの節、店や会社の宣伝文は業務の節）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
           "old": "（`--doc-type promo` の diff の勢いの検査も、これらを見出しに数える。箇条書きの太字の行（- **…**）は数えないので、縮めていないかを読み比べる）",
           "new": "",
-          "count": 1
+          "count": 1,
+          "note": "mini_check は勢いを見ない"
         },
         {
           "old": "（lint の meta_filler の候補は確かめるだけにする）",
           "new": "",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
+        },
+        {
+          "old": "domains/essay.md の「過剰な修飾語を削る」と、domains/business.md の「過剰な装飾を減らす」",
+          "new": "domains.md「エッセイ・オピニオン・個人発信向け仕様」の「過剰な修飾語を削る」と、domains.md「業務・仕様・実務ドキュメント向け仕様」の「過剰な装飾を減らす」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
           "old": "yomiyasu は事実を確かめられないので",
           "new": "yomiyasu-mini は事実を確かめられないので",
-          "count": 1
-        },
-        {
-          "old": "。文脈に中身がある穴は「補える事実（本文には入れていません）」として報告に書く（`references/fact-recovery-details.md` 6章）。",
-          "new": "。",
-          "count": 1
-        },
-        {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 2
-        },
-        {
-          "old": "domains/essay.md",
-          "new": "「エッセイ・オピニオン・個人発信向け仕様」",
-          "count": 2
-        },
-        {
-          "old": "persona.md 8章",
-          "new": "「書き手と読み手（ペルソナ）」の8章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 7章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の7章",
-          "count": 1
-        },
-        {
-          "old": "doc-types/essay.md 3章",
-          "new": "「エッセイ・小説（essay）」の3章",
-          "count": 1
+          "count": 1,
+          "note": "スキルの名前"
         },
         {
           "old": "完了報告の最後（確認の記録の下）",
           "new": "確認の記録の下",
-          "count": 1
+          "count": 1,
+          "note": "「完了報告」は本体の check の呼び名。mini の SKILL.md の3章では本文のあとの欄"
+        },
+        {
+          "old": "（doc-types/essay.md 3章と同じ形）",
+          "new": "（doc-types.md「エッセイ・小説（essay）」の3章と同じ形）",
+          "count": 1,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/promo.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す。1.2.0 で上限に収めるため、表の例の行を2つ（焦がしニンニク油、大活躍）外した（残す型の例は表に残る）"
+      "note": "本体の doc-types/promo.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 16,
+      "part": 11,
       "kind": "verbatim_edited",
       "id": "dt-mail",
       "source": "skills/yomiyasu/references/doc-types/mail.md",
@@ -3215,7 +1719,7 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "43c84865368c6e1e61c0ac1645583933092ddcaabb49b6ed4b6c4621e9ba2d4f",
+      "sha256": "aafdef898a05c8526fed64c7b9e076dd618015704256e1a7ee4d1d0c9e5b4ca5",
       "transforms": {
         "heading_shift": 1,
         "drop_lines": [
@@ -3238,56 +1742,41 @@
           {
             "pattern": "^\\ \\ \\-\\ 「■\\ 勢い」の候",
             "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 宛先が社外なら、会話",
-            "count": 1
           }
         ]
       },
       "substitutions": [
         {
+          "old": "あわせて読む: domains/business.md",
+          "new": "あわせて読む: domains.md「業務・仕様・実務ドキュメント向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
           "old": "。lint もこの種類では、meta_filler のうち返信と結びの5つの型（「ご質問ありがとうございます」「必要なら次に〜します」「いかがでしたでしょうか」「ぜひ〜してみてください」「参考になれば幸いです」など）の候補を外す。meta_filler のほかの型（誇張や中身のない前置き）は外さない。",
           "new": "。",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "。lint はこの種類で emoji_prohibited を外す。",
           "new": "。",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "lint の同じ文末が続く候補（sentence_end_repetition）が出ても、",
           "new": "",
-          "count": 1
-        },
-        {
-          "old": "SKILL.md 2章 Step 1 の1",
-          "new": "この文書の「書き手と読み手（ペルソナ）」",
-          "count": 1
-        },
-        {
-          "old": "domains/business.md",
-          "new": "「業務・仕様・実務ドキュメント向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "persona.md 7章",
-          "new": "「書き手と読み手（ペルソナ）」の7章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 6章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の6章",
-          "count": 2
+          "count": 1,
+          "note": "mini には lint がない"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/mail.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/mail.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 17,
+      "part": 12,
       "kind": "verbatim_edited",
       "id": "dt-paper",
       "source": "skills/yomiyasu/references/doc-types/paper.md",
@@ -3299,7 +1788,7 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "39a7ff9aca340a003c637153c374f0dc1d668cda3520aab99923bffbc1c37f94",
+      "sha256": "0ae274c3e8da87bcad74aaee069d799f902f2944c2972e714070e225b18ccde9",
       "transforms": {
         "heading_shift": 1,
         "drop_lines": [
@@ -3316,10 +1805,6 @@
             "count": 1
           },
           {
-            "pattern": "^\\ \\ \\-\\ 引用の書き方の変化は",
-            "count": 1
-          },
-          {
             "pattern": "^\\ \\ \\-\\ 文体の硬化と勢い",
             "count": 1
           }
@@ -3327,47 +1812,36 @@
       },
       "substitutions": [
         {
-          "old": "。diff の文体の硬化と勢いの候補は、この種類では参考として出るだけで、直す指示ではない。",
-          "new": "。",
-          "count": 1
+          "old": "あわせて読む: domains/tech.md",
+          "new": "あわせて読む: domains.md「技術記事・エンジニア発信向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
-          "old": "。文脈にない穴だけを問い、文脈に中身がある穴は「補える事実（本文には入れていません）」として報告に書く（`references/fact-recovery-details.md` 6章）。",
-          "new": "。",
-          "count": 1
+          "old": "domains/tech.md 3章の、過度な論文調を削る項目",
+          "new": "domains.md「技術記事・エンジニア発信向け仕様」の3章の、過度な論文調を削る項目",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         },
         {
-          "old": "domains/tech.md 3章",
-          "new": "「技術記事・エンジニア発信向け仕様」の3章",
-          "count": 1
+          "old": "slop-catalog.md 7章の名詞化の行のとおり残す。diff の文体の硬化と勢いの候補は、この種類では参考として出るだけで、直す指示ではない。",
+          "new": "slop-catalog.md 7章の名詞化の行のとおり残す。",
+          "count": 1,
+          "note": "mini_check は文体の硬化と勢いを見ない"
         },
         {
-          "old": "domains/tech.md",
-          "new": "「技術記事・エンジニア発信向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "audience.md 8章",
-          "new": "「文書の種類と読者」の8章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 6章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の6章",
-          "count": 1
-        },
-        {
-          "old": "slop-catalog.md 7章",
-          "new": "`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の7章",
-          "count": 1
+          "old": "  - 引用の書き方の変化は「■ 意味が変わる恐れ」に出て、`--fail-on=meaning-risk` に数える。",
+          "new": "- 引用の書き方の変化は mini_check の「■ 意味が変わる恐れ」に出て、状態の行の `counted=` に数える。",
+          "count": 1,
+          "note": "引用の書き方の候補は mini_check にも出る。親の項目（diff の検査）を外したので、項目の段を上げた"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/paper.md。lint の規則の行と、mini にない検査・事実の補いを指す句を外す"
+      "note": "本体の doc-types/paper.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
       "output": "references/doc-types.md",
-      "part": 18,
+      "part": 13,
       "kind": "verbatim_edited",
       "id": "dt-script",
       "source": "skills/yomiyasu/references/doc-types/script.md",
@@ -3386,51 +1860,51 @@
           {
             "pattern": "^lint\\ で外す規則:\\ ",
             "count": 1
-          },
-          {
-            "pattern": "^\\| 少年「やった！」 \\|",
-            "count": 1
           }
         ]
       },
       "substitutions": [
         {
+          "old": "あわせて読む: domains/essay.md",
+          "new": "あわせて読む: domains.md「エッセイ・オピニオン・個人発信向け仕様」",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
           "old": "（lint の fragment_run と sentence_end_repetition は外す）",
           "new": "",
-          "count": 1
+          "count": 1,
+          "note": "mini には lint がない"
         },
         {
           "old": "lint の dialogue_period の指摘（台詞の数と、「。」で終わる割合）が出たら、台詞の最後の「。」だけを外す。",
           "new": "台詞が10個以上あり、最後の字が「。」の台詞が半分以上なら、台詞の最後の「。」だけを外す。",
-          "count": 1
+          "count": 1,
+          "note": "lint の dialogue_period の条件（台詞が10個以上、「。」で終わる台詞が半分以上。本体の同じ節の次の文にある）を目で数える条件にした"
         },
         {
           "old": "指摘が出ない台本（",
           "new": "そうでない台本（",
-          "count": 1
-        },
-        {
-          "old": "domains/essay.md",
-          "new": "「エッセイ・オピニオン・個人発信向け仕様」",
-          "count": 1
-        },
-        {
-          "old": "persona.md 8章",
-          "new": "「書き手と読み手（ペルソナ）」の8章",
-          "count": 1
-        },
-        {
-          "old": "（`references/fact-recovery-details.md` 6章）",
-          "new": "",
-          "count": 1
+          "count": 1,
+          "note": "lint の指摘を指す句"
         }
       ],
       "class": "C",
-      "note": "C。本体の doc-types/script.md（v2.2.0）。lint の規則の行と、mini にない検査・事実の補いを指す句を外す。dialogue_period の印の条件（台詞10個以上、「。」で終わる台詞が5割以上）を、目で数える条件に書き換えた。1.2.0 で上限に収めるため、「やった！」の例の行を外した（同じ決まりの例が残る）"
+      "note": "本体の doc-types/script.md。見出しを1段下げた。lint で外す規則の行と、mini にない検査と lint を指す句を外し、分野と種類のファイルの場所を替えた"
     },
     {
-      "output": "references/doc-types.md",
-      "part": 19,
+      "output": "references/domains.md",
+      "part": 0,
+      "kind": "own",
+      "id": "dom-head",
+      "text": "extract/own/dom-head.md",
+      "text_sha256": "7c6b691fc89000b9583edfad0c3bf22b686157553133aa74dda2b0cb7289b6be",
+      "reason": "3つの分野のファイルを1つにまとめた文書の題と前書き",
+      "class": "own"
+    },
+    {
+      "output": "references/domains.md",
+      "part": 1,
       "kind": "verbatim_edited",
       "id": "dom-tech",
       "source": "skills/yomiyasu/references/domains/tech.md",
@@ -3442,33 +1916,24 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "efcd3b633477b816bab2e0257099394d89cc35ae943999e96ce7451df6fcbc1a",
+      "sha256": "a45800b3fea46b45456ad00b8607f5ef347ede53d6a51f65826e1423f47d634a",
       "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "^\\| 設定を保存した瞬間に、古いキャッシュが静かに壊れます。 \\|",
-            "count": 1
-          },
-          {
-            "pattern": "^コードやシステムの働きを、人の知識や会話",
-            "count": 1
-          }
-        ]
+        "heading_shift": 1
       },
       "substitutions": [
         {
-          "old": "SKILL.mdの構造点検",
-          "new": "SKILL.md「Step 1: 文脈と段落の把握」の文の構造の点検",
-          "count": 1
+          "old": "（lint の `bold_not_rendered` の指摘と gemini-syntax.md 原則14）",
+          "new": "（gemini-syntax.md 原則14）",
+          "count": 1,
+          "note": "mini には lint がない"
         }
       ],
       "class": "C",
-      "note": "C。本体の domains/tech.md。調査の出典（著者とリンク）は本体のまま写す。1.2.0 で上限に収めるため、v2.5.0 で足されたコードの擬人化と calques.md を指す行（mini では SKILL.md と rules.md の「擬人化の解消」にある）と、「静かに壊れます」の例の行（同じ表に同じ型の例が残る）を外した"
+      "note": "本体の domains/tech.md。見出しを1段下げた。mini にない lint と、種類のファイルの場所を指す句を替えた"
     },
     {
-      "output": "references/doc-types.md",
-      "part": 20,
+      "output": "references/domains.md",
+      "part": 2,
       "kind": "verbatim_edited",
       "id": "dom-business",
       "source": "skills/yomiyasu/references/domains/business.md",
@@ -3480,33 +1945,16 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "416d0752959ae43cd030f2cbcee76425d457ae37f153164db64f7884f7df7685",
+      "sha256": "b68dbdf15d0145462794ba638c795cc9f13be9fe4d59e7dedafa945da6689aa3",
       "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "^\\| 現状の課題について解像度を上げます。 \\|",
-            "count": 1
-          },
-          {
-            "pattern": "^\\| 新機能の手触り感を確認します。 \\|",
-            "count": 1
-          }
-        ]
+        "heading_shift": 1
       },
-      "substitutions": [
-        {
-          "old": "SKILL.mdの構造点検",
-          "new": "SKILL.md「Step 1: 文脈と段落の把握」の文の構造の点検",
-          "count": 1
-        }
-      ],
       "class": "C",
-      "note": "C。本体の domains/business.md。1.2.0 で上限に収めるため、表の例の行を2つ（解像度を上げる、手触り感）外した（同じ型の例が残る）"
+      "note": "本体の domains/business.md。見出しを1段下げた"
     },
     {
-      "output": "references/doc-types.md",
-      "part": 21,
+      "output": "references/domains.md",
+      "part": 3,
       "kind": "verbatim_edited",
       "id": "dom-essay",
       "source": "skills/yomiyasu/references/domains/essay.md",
@@ -3518,254 +1966,315 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "aeeeb9f9c842d68fa0fcf2e956bd2f87c5f450bc820df931f3f94b903a8a8c7a",
+      "sha256": "5dccd1810c1b99b87e4bd27538240c32406be64280a4c6ee8be1ef9521eb3694",
       "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
+        "heading_shift": 1
       },
       "substitutions": [
         {
-          "old": "SKILL.mdの構造点検",
-          "new": "SKILL.md「Step 1: 文脈と段落の把握」の文の構造の点検",
-          "count": 1
-        },
-        {
-          "old": "doc-types/promo.md",
-          "new": "「紹介記事・宣伝文（promo）」",
-          "count": 2
+          "old": "（doc-types/promo.md）",
+          "new": "（doc-types.md「紹介記事・宣伝文（promo）」）",
+          "count": 2,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
         }
       ],
       "class": "C",
-      "note": "C。本体の domains/essay.md"
+      "note": "本体の domains/essay.md。見出しを1段下げた。mini にない lint と、種類のファイルの場所を指す句を替えた"
     },
     {
-      "output": "references/doc-types.md",
-      "part": 22,
+      "output": "references/fact-recovery.md",
+      "part": 0,
       "kind": "verbatim_edited",
-      "id": "aud-head",
-      "source": "skills/yomiyasu/references/audience.md",
+      "id": "fact-recovery",
+      "source": "skills/yomiyasu/references/fact-recovery.md",
       "heading": {
         "level": 1,
-        "text": "文書の種類と読者",
+        "text": "「事実の確かめ」（文脈から補うことと裏取り）",
+        "parents": []
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "36056bcfef43b48b9c17b063c53f34e8d8b7e061895f5dea26847d5c9a2a2e63",
+      "transforms": {
+        "drop_lines": [
+          {
+            "pattern": "^\\ \\ \\ ```",
+            "count": 2
+          },
+          {
+            "pattern": "^\\ \\ \\ <<<yomiya",
+            "count": 2
+          },
+          {
+            "pattern": "^\\ \\ \\ \\-RETRY_IN",
+            "count": 1
+          },
+          {
+            "pattern": "^\\ \\ \\ \\+RETRY_IN",
+            "count": 1
+          },
+          {
+            "pattern": "^\\ \\ \\ 保存は30日、削除",
+            "count": 1
+          },
+          {
+            "pattern": "^5\\.\\ run:\\ SKIL",
+            "count": 1
+          },
+          {
+            "pattern": "^\\-\\ 抜き書きを\\ `\\-\\-m",
+            "count": 1
+          }
+        ]
+      },
+      "substitutions": [
+        {
+          "old": "、check への渡し方、ほかの場面）",
+          "new": "、ほかの場面）",
+          "count": 1,
+          "note": "details 8章（check への渡し方）は写していない"
+        },
+        {
+          "old": "写し、最終稿と同じフォルダに「最終稿の名前.material.txt」で1回だけ書く（ファイルを書けないとき（ファイルに保存しないよう頼まれたときを含む）は、ファイルにせず `run --stdin` の material の部分に書く。details 8章）。この名前のファイルは SKILL.md の冒頭で名前だけの呼び出しの候補から除くので、名前を変えない。",
+          "new": "写し、内部メモにする（ファイルには書かない。mini_check は抜き書きを受け取らない）。",
+          "count": 1,
+          "note": "mini は抜き書きを check に渡さないので、ファイルに書かない"
+        },
+        {
+          "old": "区切りの行に出典を書く。",
+          "new": "根拠の文ごとに出典を添える。",
+          "count": 1,
+          "note": "区切りの行は check の資料の形"
+        },
+        {
+          "old": "書き直した文と読み比べる。\n\n6. 出力を見る: 自分で補った値が「資料にない数値・名前」に出て、抜き書きに同じ値と主張の行がなければ、Step 4 の1回の修正で補う前に戻す（相対の日付に添えた日付は戻さない）。「資料に基づく補足の候補」と「単位のない数とだけ一致」は、資料のその行に同じ値があることを示すだけで、根拠であることも正しいことも示さない。行と読み比べる。「事実の穴の候補」は一部だけで、根拠に中身があるときだけ補う。",
+          "new": "書き直した文と読み比べる。\n5. 出力を見る: 自分で補った値と名前が mini_check の「意味が変わる恐れ」か「元の文にない語」に出たら、抜き書きに同じ値と主張の行があるかを読み比べ、なければ Step 4 の1回の修正で補う前に戻す（相対の日付に添えた日付は戻さない）。mini_check は資料と照らさないので、候補に出ない値と名前も抜き書きと読み比べる。",
+          "count": 1,
+          "note": "check の照合の出力（資料にない数値・名前、補足の候補、事実の穴の候補）の代わりに、mini_check の出力と抜き書きを読み比べる"
+        },
+        {
+          "old": "7. 戻すだけの修正: それでも出典なしで補った所が残れば、その文を原文の形に戻すだけの修正をもう1回してよい。run の1行目は「修正は1回までの決まりを超えています」になるが、戻すだけなら進めて、報告に書く。",
+          "new": "6. 戻すだけの修正: それでも出典なしで補った所が残れば、その文を原文の形に戻すだけの修正をもう1回してよい。戻すだけなら進めて、報告に書く。",
+          "count": 1,
+          "note": "check の run の1行目の案内の句を外した"
+        },
+        {
+          "old": "8. verify のあとは本文を変えない。",
+          "new": "7. 最後の mini_check のあとは本文を変えない。",
+          "count": 1,
+          "note": "mini には verify がない"
+        },
+        {
+          "old": "正しくても diff の「意味が変わる恐れ」に出る。",
+          "new": "正しくても mini_check の「意味が変わる恐れ」に出る。",
+          "count": 1,
+          "note": "mini_check は本体の diff と同じ恐れを出す"
+        }
+      ],
+      "class": "C",
+      "note": "本体の fact-recovery.md。補ってよい条件、報告の形は本体のまま。check に渡す抜き書きのファイル（.material.txt と区切りの行、run --stdin、--material）と、check の照合の出力を読む手順を、抜き書きを内部メモにすることと mini_check の出力を読み比べる手順にした。手順の番号は詰めた"
+    },
+    {
+      "output": "references/fact-recovery-details.md",
+      "part": 0,
+      "kind": "verbatim",
+      "id": "frd-head",
+      "source": "skills/yomiyasu/references/fact-recovery-details.md",
+      "heading": {
+        "level": 1,
+        "text": "「事実の確かめ」の細部",
         "parents": []
       },
       "selector": {
         "scope": "own"
       },
-      "sha256": "b9ee23578fd009bf6cd0061348f7a9a8bce160d0496e23d3eee68c1c01175565",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
+      "sha256": "3e6c8d5664125598187dd9c96d198aa3ea1689bad40301dea32b8ef98ffba440",
+      "class": "C",
+      "note": "本体の fact-recovery-details.md の題と前書き。本体のまま"
+    },
+    {
+      "output": "references/fact-recovery-details.md",
+      "part": 1,
+      "kind": "verbatim_edited",
+      "id": "frd-5",
+      "source": "skills/yomiyasu/references/fact-recovery-details.md",
+      "heading": {
+        "level": 2,
+        "text": "5. 問いの形と例",
+        "parents": [
+          "「事実の確かめ」の細部"
+        ]
       },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "b889f9ea6b38354cbce690485fccafead0649aeb14e545eb1f27f77743935c26",
       "substitutions": [
         {
-          "old": "SKILL.md 2章 Step 1 の種類と読者の決め方の細部",
-          "new": "SKILL.md「Step 1: 文脈と段落の把握」の種類と読者の決め方の細部",
-          "count": 1
+          "old": "この例の check の照合の節には「資料にあった確度の語が最終稿にない: 確かめていない」が値を添えずに出るが、3行目の確度は資料の「かもしれない」と同じなので、そのままでよい。",
+          "new": "3行目の確度は資料の「かもしれない」と同じなので、そのままでよい。",
+          "count": 1,
+          "note": "mini_check は資料と照らさない"
+        }
+      ],
+      "class": "C",
+      "note": "例のあとの、check の照合の節に出る行の説明を外した"
+    },
+    {
+      "output": "references/fact-recovery-details.md",
+      "part": 2,
+      "kind": "verbatim_edited",
+      "id": "frd-6",
+      "source": "skills/yomiyasu/references/fact-recovery-details.md",
+      "heading": {
+        "level": 2,
+        "text": "6. 種類と宛先、意図した省略",
+        "parents": [
+          "「事実の確かめ」の細部"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "53565384e1007dae9277f0e57817eb88c77eeb9b53d902430c55a026de606f9d",
+      "substitutions": [
+        {
+          "old": "根拠のない誇張だけを doc-types/promo.md 2章どおり",
+          "new": "根拠のない誇張だけを doc-types.md「紹介記事・宣伝文（promo）」の2章どおり",
+          "count": 1,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
+        }
+      ],
+      "class": "C",
+      "note": "種類のファイルの場所だけを替えた"
+    },
+    {
+      "output": "references/fact-recovery-details.md",
+      "part": 3,
+      "kind": "verbatim",
+      "id": "frd-7",
+      "source": "skills/yomiyasu/references/fact-recovery-details.md",
+      "heading": {
+        "level": 2,
+        "text": "7. 穴の種類の細部",
+        "parents": [
+          "「事実の確かめ」の細部"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "d0b824bde99e1ca88375e7dbb594b08f2dc5b02cf5e06fb24e32ffbed05eef68",
+      "class": "C"
+    },
+    {
+      "output": "references/fact-recovery-details.md",
+      "part": 4,
+      "kind": "verbatim_edited",
+      "id": "frd-9",
+      "source": "skills/yomiyasu/references/fact-recovery-details.md",
+      "heading": {
+        "level": 2,
+        "text": "9. ほかの場面",
+        "parents": [
+          "「事実の確かめ」の細部"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "cdeea5440bc48714e44b2732722383bb9f431998c2d5d5d06a2532ae14d680b8",
+      "substitutions": [
+        {
+          "old": "しない（照合の見張りがない）",
+          "new": "しない（検査の見張りがない）",
+          "count": 1,
+          "note": "mini の見張りは mini_check の出力"
         },
         {
-          "old": "`persona.md`",
-          "new": "「書き手と読み手（ペルソナ）」",
-          "count": 1
+          "old": "提出は verify のあと",
+          "new": "提出は最後の mini_check のあと",
+          "count": 1,
+          "note": "mini には verify がない"
         },
         {
-          "old": "足さないこと（「情報の不増補」）",
-          "new": "足さないこと（SKILL.md「情報の不増補（足さない）」）",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の audience.md の題と前書き"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 23,
-      "kind": "verbatim_edited",
-      "id": "aud-2",
-      "source": "skills/yomiyasu/references/audience.md",
-      "heading": {
-        "level": 2,
-        "text": "2. 読者の手がかり",
-        "parents": [
-          "文書の種類と読者"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "cc590d34b860af41b0689583fe67adfcdd89607a2ba446080cea22865facf40a",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "persona.md 2章",
-          "new": "「書き手と読み手（ペルソナ）」の2章",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の audience.md の2章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 24,
-      "kind": "verbatim_edited",
-      "id": "aud-6",
-      "source": "skills/yomiyasu/references/audience.md",
-      "heading": {
-        "level": 2,
-        "text": "6. 推定のときに使う調整の範囲",
-        "parents": [
-          "文書の種類と読者"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "70c6a2764d163fd9a7cd6e41adbc69ff7098f95c4d1d6a568c58f3dd8dba07ce",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。本体の audience.md の6章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 25,
-      "kind": "verbatim_edited",
-      "id": "aud-7",
-      "source": "skills/yomiyasu/references/audience.md",
-      "heading": {
-        "level": 2,
-        "text": "7. 読者の3段階",
-        "parents": [
-          "文書の種類と読者"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "39a9942fcf7421459b1cc08c5a8179b876627da06adae316cda1d7c048496529",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。本体の audience.md の7章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 26,
-      "kind": "verbatim_edited",
-      "id": "aud-8",
-      "source": "skills/yomiyasu/references/audience.md",
-      "heading": {
-        "level": 2,
-        "text": "8. 用語の扱い",
-        "parents": [
-          "文書の種類と読者"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "91ac6c95288257c9d6bfefda97d357f95023ffee15de8aa24e4ce509027663a9",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "（slop-catalog.md 2章、5章）",
-          "new": "（`references/rules.md` の「AI生成文の不自然な語彙・構文カタログ」の2章、5章）",
-          "count": 1
+          "old": "check の run に `--new-run` を付けて新しい実行にする（保存名を変えるだけでは、前の実行につながることがある）。`--source` には",
+          "new": "mini_check の `--source` には",
+          "count": 1,
+          "note": "mini_check には実行のつながりがない"
         },
         {
-          "old": "SKILL.md「情報の不増補」",
-          "new": "SKILL.md「情報の不増補（足さない）」",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の audience.md の8章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 27,
-      "kind": "verbatim_edited",
-      "id": "aud-9",
-      "source": "skills/yomiyasu/references/audience.md",
-      "heading": {
-        "level": 2,
-        "text": "9. 文の長さと省略",
-        "parents": [
-          "文書の種類と読者"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "c285205127abdef90e15c49191a8045423dd1a2be6a0cc1aa38dfa9bef9da84f",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "doc-types の各ファイルの3章",
-          "new": "この文書の種類ごとの節の3章",
-          "count": 1
+          "old": "yomiyasu を呼んだ AI の答え",
+          "new": "yomiyasu-mini を呼んだ AI の答え",
+          "count": 1,
+          "note": "スキルの名前"
         },
         {
-          "old": "（平均30〜45字の目安は gemini-syntax.md 原則7）",
-          "new": "（平均30〜45字の目安は SKILL.md「文長と読点の調整」）",
-          "count": 1
+          "old": "yomiyasu の側から催促しない",
+          "new": "yomiyasu-mini の側から催促しない",
+          "count": 1,
+          "note": "スキルの名前"
+        },
+        {
+          "old": "区切りの行つきの抜き書き（`<<<yomiyasu:material 出典>>>`）",
+          "new": "出典を書いた抜き書き",
+          "count": 1,
+          "note": "区切りの行は check の資料の形"
         }
       ],
       "class": "C",
-      "note": "C。本体の audience.md の9章"
+      "note": "8章（check への渡し方と出力の見方の細部）は写していない。check の資料の区切りの行、run --stdin、照合の節の読み方、--no-record の章で、mini_check は資料を受け取らない。9章は、照合の見張りを検査の見張りに、verify を最後の mini_check に、check の --new-run を mini_check の --source に、区切りの行つきの抜き書きを出典を書いた抜き書きにした"
     },
     {
-      "output": "references/doc-types.md",
-      "part": 28,
+      "output": "references/gemini-syntax.md",
+      "part": 0,
       "kind": "verbatim_edited",
-      "id": "aud-10",
-      "source": "skills/yomiyasu/references/audience.md",
+      "id": "gemini-syntax",
+      "source": "skills/yomiyasu/references/gemini-syntax.md",
       "heading": {
-        "level": 2,
-        "text": "10. 「ここに説明が必要です」の書き方",
-        "parents": [
-          "文書の種類と読者"
-        ]
+        "level": 1,
+        "text": "自然な日本語への構文変換原則",
+        "parents": []
       },
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "5731799c178a4a79031775834a210b9d606c1d9179aa31c3c8b1e7d9adfab3d3",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
+      "sha256": "78b593952303fe2f02f44921fe553925acdcd830cdb41ad1c9cae488ff8d25a3",
       "substitutions": [
         {
-          "old": "SKILL.md 3章の",
-          "new": "SKILL.md「3. 出力フォーマット」の",
-          "count": 1
+          "old": "yomiyasuの静的検査スクリプトは、確認した範囲のMarkdown構文を扱う限定的な検査であり、完全なCommonMarkやGFMのレンダラーではない。公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類の比較だけで完全な表示一致を保証するものではない。検査で指摘がないこと（PASS）も、あらゆる環境での完全な表示や文章の自然さ、意味の保持を保証するものではない。警告が出た太字を残す場合や修正案が不確かな場合は、",
+          "new": "公開仕様と実際の表示先の間で解釈が異なる場合もあり、区切り記号の分類の比較だけで完全な表示一致を保証するものではない。修正案が不確かな場合は、",
+          "count": 1,
+          "note": "mini には太字を調べる静的検査（本体の lint）がない"
+        },
+        {
+          "old": "（doc-types/promo.md）",
+          "new": "（doc-types.md「紹介記事・宣伝文（promo）」）",
+          "count": 1,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
+        },
+        {
+          "old": "（doc-types/pr.md の「改善点」と同じ扱い）",
+          "new": "（doc-types.md「PR説明（pr）」の「改善点」と同じ扱い）",
+          "count": 1,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
+        },
+        {
+          "old": "太字を減らす規則（domains/tech.md等）",
+          "new": "太字を減らす規則（domains.md「技術記事・エンジニア発信向け仕様」等）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
         }
       ],
       "class": "C",
-      "note": "C。本体の audience.md の10章"
+      "note": "本体の gemini-syntax.md。原則14の、本体の静的検査（lint の太字の検査）の断りと、種類と分野のファイルの場所だけを替えた"
     },
     {
-      "output": "references/doc-types.md",
-      "part": 29,
-      "kind": "verbatim_edited",
-      "id": "per-head",
+      "output": "references/persona.md",
+      "part": 0,
+      "kind": "verbatim",
+      "id": "persona",
       "source": "skills/yomiyasu/references/persona.md",
       "heading": {
         "level": 1,
@@ -3773,467 +2282,455 @@
         "parents": []
       },
       "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "88f9490473acd3c51116556fbc9c06d95bbf003236fc9ef54cf94446cef7e191",
+      "class": "C",
+      "note": "本体の persona.md。本体のまま"
+    },
+    {
+      "output": "references/rephrase-test.md",
+      "part": 0,
+      "kind": "verbatim_edited",
+      "id": "rephrase-test",
+      "source": "skills/yomiyasu/references/rephrase-test.md",
+      "heading": {
+        "level": 1,
+        "text": "言い直しテスト",
+        "parents": []
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304",
+      "substitutions": [
+        {
+          "old": "diff は、否定していた語が",
+          "new": "mini_check は、否定していた語が",
+          "count": 1,
+          "note": "mini の検査"
+        },
+        {
+          "old": "（check の diff の出力）",
+          "new": "",
+          "count": 1,
+          "note": "mini の検査は mini_check だけ"
+        },
+        {
+          "old": "diff はこの形を",
+          "new": "mini_check はこの形を",
+          "count": 1,
+          "note": "mini の検査"
+        }
+      ],
+      "class": "C",
+      "note": "本体の rephrase-test.md。否定対比の逆転を恐れとして出す検査の名前（diff）を mini_check にした（mini_check は本体の diff と同じ恐れを出す）"
+    },
+    {
+      "output": "references/review-points.md",
+      "part": 0,
+      "kind": "verbatim_edited",
+      "id": "rp-head",
+      "source": "skills/yomiyasu/references/review-points.md",
+      "heading": {
+        "level": 1,
+        "text": "検査の出力の見方と目視の点検",
+        "parents": []
+      },
+      "selector": {
         "scope": "own"
       },
-      "sha256": "59b3bf853f8333983fbb565270cc58a684929067f8379e58620e7080851b58a9",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
+      "sha256": "2faedce0d5424c66974214ec243484638d63ccd97305a53e9a97edd680b71a11",
       "substitutions": [
         {
-          "old": "SKILL.md 2章 Step 1 の1の、",
-          "new": "SKILL.md「Step 1: 文脈と段落の把握」の、",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の persona.md の題と前書き"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 30,
-      "kind": "verbatim_edited",
-      "id": "per-skill",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "Step 1: 文脈と段落の把握",
-        "parents": [
-          "yomiyasu",
-          "2. 実行手順"
-        ]
-      },
-      "selector": {
-        "paragraphs": [
-          0,
-          0
-        ]
-      },
-      "sha256": "9537c92c32eed461eb96aa91e09ca4efc6902258b2b3576853cd62ae0609de52",
-      "transforms": {
-        "heading_shift": 0,
-        "drop_lines": [
-          {
-            "pattern": "^書き直す前に、文章全体と",
-            "count": 1
-          },
-          {
-            "pattern": "^1\\.\\ \\*\\*文書の種類と読",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\ \\-\\ 文書の種類は下",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\ \\-\\ 読者は、exp",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\ \\-\\ 自信がなく、決",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\ \\-\\ expert\\ ",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "直す前に `references/persona.md` を読み、",
-          "new": "直す前にこの節を読み、",
-          "count": 1
+          "old": "SKILL.md の Step 2 の1で lint の指摘を見るときと、Step 4 で `yomiyasu_check.py run` の出力の候補を確かめるときに読む。",
+          "new": "SKILL.md「Step 4: 読み手として読み、候補を確かめる」で `scripts/mini_check.py` の出力の候補を確かめるときに読む。",
+          "count": 1,
+          "note": "mini の検査は mini_check だけ"
         },
         {
-          "old": "形は persona.md 7章に従い",
-          "new": "形は7章に従い",
-          "count": 1
+          "old": "直したら run をもう一度実行する（SKILL.md の Step 4）。",
+          "new": "直したら mini_check をもう一度実行する（SKILL.md「Step 4: 読み手として読み、候補を確かめる」）。",
+          "count": 1,
+          "note": "mini の検査"
         },
         {
-          "old": "persona.md 9章の形で",
-          "new": "9章の形で",
-          "count": 1
+          "old": "lint は点数を出さない。",
+          "new": "",
+          "count": 1,
+          "note": "mini には lint がない"
         }
       ],
       "class": "C",
-      "note": "C。SKILL.md Step 1 の書き手と読み手の段落（L211）"
+      "note": "題と前書き。lint の指摘と check の run を指す句を mini_check にした。1章（check の出力の始めの行）は写していない"
     },
     {
-      "output": "references/doc-types.md",
-      "part": 31,
-      "kind": "verbatim_edited",
-      "id": "per-2",
-      "source": "skills/yomiyasu/references/persona.md",
+      "output": "references/review-points.md",
+      "part": 1,
+      "kind": "verbatim",
+      "id": "rp-2",
+      "source": "skills/yomiyasu/references/review-points.md",
       "heading": {
         "level": 2,
-        "text": "2. 3つの値と区分",
+        "text": "2. 出力の節ごとの見方",
         "parents": [
-          "書き手と読み手（ペルソナ）"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "46e230cd88ef174b1822f6d9de11e224038ce1208af823e93f34b57184f3f3b3",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "SKILL.md 2章 Step 1 の表",
-          "new": "この文書の「種類の一覧」",
-          "count": 1
-        },
-        {
-          "old": "audience.md 7章",
-          "new": "「文書の種類と読者」の7章",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の persona.md の2章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 32,
-      "kind": "verbatim_edited",
-      "id": "per-4",
-      "source": "skills/yomiyasu/references/persona.md",
-      "heading": {
-        "level": 2,
-        "text": "4. 推定のときの範囲",
-        "parents": [
-          "書き手と読み手（ペルソナ）"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "751a79885a8a2df0e60497e886483d5c4c99f43fb1c703bfe5c3023987dc32f7",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [
-        {
-          "old": "（audience.md 2章の手がかりだけ）",
-          "new": "（「文書の種類と読者」の2章の手がかりだけ）",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の persona.md の4章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 33,
-      "kind": "verbatim_edited",
-      "id": "per-5",
-      "source": "skills/yomiyasu/references/persona.md",
-      "heading": {
-        "level": 2,
-        "text": "5. 誰がの扱い",
-        "parents": [
-          "書き手と読み手（ペルソナ）"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "c584a4378135be6b5605623541d04a5eaa908190e8f30cf3b763c6778e04067e",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。本体の persona.md の5章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 34,
-      "kind": "verbatim_edited",
-      "id": "per-6",
-      "source": "skills/yomiyasu/references/persona.md",
-      "heading": {
-        "level": 2,
-        "text": "6. 誰にの扱い",
-        "parents": [
-          "書き手と読み手（ペルソナ）"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "5a659ec40122fd263d550567843fc13d8f7a2053187212e9d367a6f048d95e99",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": [
-          {
-            "pattern": "^- SKILL\\.md の「相手との関係",
-            "count": 1
-          }
-        ]
-      },
-      "substitutions": [
-        {
-          "old": "原文の宛先が指定の読み手と違う（3章）",
-          "new": "原文の宛先が指定の読み手と違う",
-          "count": 1
-        },
-        {
-          "old": "audience.md 8章",
-          "new": "「文書の種類と読者」の8章",
-          "count": 1
-        }
-      ],
-      "class": "C",
-      "note": "C。本体の persona.md の6章。最後の項目（本体の本文の「文書の立場と文末」の文を指す）は per-6-stance に書き直して分け、G1（stance）と G8（step1）で一緒に外す"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 35,
-      "kind": "rewritten",
-      "id": "per-6-stance",
-      "text": "extract/rewritten/per-6-stance.md",
-      "text_sha256": "edc5e640192aef476708cbe91c39097d2f92b1c04750c53af171c77648ce7b0d",
-      "from": [
-        {
-          "source": "skills/yomiyasu/references/persona.md",
-          "heading": {
-            "level": 2,
-            "text": "6. 誰にの扱い",
-            "parents": [
-              "書き手と読み手（ペルソナ）"
-            ]
-          },
-          "scope": "subtree",
-          "sha256": "5a659ec40122fd263d550567843fc13d8f7a2053187212e9d367a6f048d95e99"
-        }
-      ],
-      "class": "C",
-      "note": "本体の persona.md 6章の最後の項目。本体が指す文は、mini では doc-types.md の「文書の立場と文末」（r-stance）と SKILL.md の「文書の立場と文末」（stance）にあるので、どちらの節かを書いて指す"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 36,
-      "kind": "verbatim_edited",
-      "id": "per-7",
-      "source": "skills/yomiyasu/references/persona.md",
-      "heading": {
-        "level": 2,
-        "text": "7. 敬語の度合いの合わせ方",
-        "parents": [
-          "書き手と読み手（ペルソナ）"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "94cadf41c704a8609b2f3ece15934ca7f7664068b28ce91b22bcae6ebfa56ed9",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。本体の persona.md の7章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 37,
-      "kind": "verbatim_edited",
-      "id": "per-8",
-      "source": "skills/yomiyasu/references/persona.md",
-      "heading": {
-        "level": 2,
-        "text": "8. 場面ごとの注意",
-        "parents": [
-          "書き手と読み手（ペルソナ）"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "357c1902180bf56f2617d9c075d31001107e9a77e7eb3973fc61b2686ff0af65",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。本体の persona.md の8章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 38,
-      "kind": "verbatim_edited",
-      "id": "per-9",
-      "source": "skills/yomiyasu/references/persona.md",
-      "heading": {
-        "level": 2,
-        "text": "9. 知らせ方と示し方",
-        "parents": [
-          "書き手と読み手（ペルソナ）"
-        ]
-      },
-      "selector": {
-        "scope": "subtree"
-      },
-      "sha256": "e023420aa35aeaab2232143eb431bbb934deb878eae5069d4711784ed0567f97",
-      "transforms": {
-        "heading_shift": 1,
-        "drop_lines": []
-      },
-      "substitutions": [],
-      "class": "C",
-      "note": "C。本体の persona.md の9章"
-    },
-    {
-      "output": "references/doc-types.md",
-      "part": 39,
-      "kind": "verbatim_edited",
-      "id": "r-stance",
-      "source": "skills/yomiyasu/SKILL.md",
-      "heading": {
-        "level": 3,
-        "text": "文書の立場と文末",
-        "parents": [
-          "yomiyasu",
-          "1. 基本原則"
+          "検査の出力の見方と目視の点検"
         ]
       },
       "selector": {
         "scope": "own"
       },
-      "sha256": "f9da46198497d333de4976ec71815de761b3c1e47f10a685f765bc94201968c7",
+      "sha256": "eb8f1b69636b5ac93347ba4380de4274cd53c4dec8ce892809923997a574393b",
+      "class": "C",
+      "note": "2章の見出し。節は mini_check が出す2つ（意味が変わる恐れと、言い回しの種類の増減ほか）だけを写した。直した箇所、残した指摘の語、原文にない人や担当、見出しの形、読点の増加、文体の硬化、勢い、慎重な言い方、動かしてはいけない値、敬語の度合い、文体の切り替え、表現・書式の見直し候補、資料との照合、全文差分は、本体の check、diff、lint の出力の節で、mini_check は出さない"
+    },
+    {
+      "output": "references/review-points.md",
+      "part": 2,
+      "kind": "verbatim_edited",
+      "id": "rp-2-risk",
+      "source": "skills/yomiyasu/references/review-points.md",
+      "heading": {
+        "level": 3,
+        "text": "■ 意味が変わる恐れ",
+        "parents": [
+          "検査の出力の見方と目視の点検",
+          "2. 出力の節ごとの見方"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "f57efb0b72c98add3d6b30ad648a58254faf536c579bfda983675b33d69dc9ac",
+      "substitutions": [
+        {
+          "old": "コード・URL・引用、資料にない数値や名前が変わった箇所。",
+          "new": "コード・URL・引用が変わった箇所。",
+          "count": 1,
+          "note": "資料にない数値と名前は check の照合"
+        },
+        {
+          "old": "ただし文書の種類が formal、manual、proposal、pr、incident、paper、article のときは、「場合がある」「ことがある」を消して言い切った書き換えと、断定に「必ず」「確実に」などを足した書き換えを `--fail-on=meaning-risk` に数える（原文の文に「必須」「しなければならない」などの義務の語があるときの「必ず」は数えない）。",
+          "new": "",
+          "count": 1,
+          "note": "mini_check は文書の種類を受け取らないので、この数え方にならない"
+        },
+        {
+          "old": " `--fail-on=meaning-risk` に数える",
+          "new": "状態の行の `counted=` に数える",
+          "count": 2,
+          "note": "mini_check の状態の行の counted= は、本体の --fail-on=meaning-risk が数える件数"
+        },
+        {
+          "old": "`--fail-on=meaning-risk` に数える",
+          "new": "状態の行の `counted=` に数える",
+          "count": 3,
+          "note": "同上（前が読点のもの）"
+        },
+        {
+          "old": "`--fail-on` には数えない",
+          "new": "状態の行の `counted=` には数えない",
+          "count": 1,
+          "note": "同上"
+        },
+        {
+          "old": " `--fail-on` に数えない",
+          "new": "状態の行の `counted=` に数えない",
+          "count": 1,
+          "note": "同上"
+        },
+        {
+          "old": "（diff は依頼を見られないので候補に出る）",
+          "new": "（mini_check は依頼を見られないので候補に出る）",
+          "count": 1,
+          "note": "mini の検査"
+        },
+        {
+          "old": "diff では拾わない",
+          "new": "mini_check では拾わない",
+          "count": 1,
+          "note": "mini の検査"
+        }
+      ],
+      "class": "C",
+      "note": "mini_check は本体の diff と同じ恐れを出す。--fail-on=meaning-risk に数えるものは、mini_check の状態の行の counted= に数える。資料にない数値と名前（check の照合）と、文書の種類で数え方が変わる文（mini_check は種類を受け取らない）を外した"
+    },
+    {
+      "output": "references/review-points.md",
+      "part": 3,
+      "kind": "verbatim_edited",
+      "id": "rp-2-words",
+      "source": "skills/yomiyasu/references/review-points.md",
+      "heading": {
+        "level": 3,
+        "text": "■ 差分の見直し候補",
+        "parents": [
+          "検査の出力の見方と目視の点検",
+          "2. 出力の節ごとの見方"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "9f7f5a941e83636a16657f9c6ed6b3799a0fce73d041a70852579df270beff47",
       "transforms": {
-        "heading_shift": -1,
         "drop_lines": [
           {
-            "pattern": "^日本語は主語を省くことが",
+            "pattern": "^\\-\\ 許可・能力の言い方が",
             "count": 1
           },
           {
-            "pattern": "^常体・敬体は、変更の指定",
+            "pattern": "^\\-\\ 箇条書きを地の文にし",
             "count": 1
           },
           {
-            "pattern": "^\\-\\ 立場は次の3つのどれ",
+            "pattern": "^\\-\\ つながりを確かめる場",
             "count": 1
           },
           {
-            "pattern": "^\\ \\ \\-\\ \\*\\*勧め\\*\\*:\\ ",
+            "pattern": "^\\-\\ 文末の種類が変わった",
             "count": 1
           },
           {
-            "pattern": "^\\ \\ \\-\\ \\*\\*決まり\\*\\*:",
+            "pattern": "^\\-\\ 太字にならない書き方",
             "count": 1
           },
           {
-            "pattern": "^\\ \\ \\-\\ \\*\\*説明\\*\\*:\\ ",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 立場は、上の手がかり",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ 1\\.\\ 依頼にある行き",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ 2\\.\\ 本文の手がかり",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ 3\\.\\ 決まりと読む手",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 文末や語尾を見直すの",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 文末によって動作",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 指定された文体へ",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 依頼にある行き先",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 地の文の「です・ます」と「だ・である」が意図なく混在するとき。",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 立場や時制が適切",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ 文末が文書の中でそろ",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 立場・働き・時制を直",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 読み手への助言を",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 決まりの文書で、",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 説明の文書で、書",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 地の文の「です・ます」と「だ・である」が意図なく混在するときは、",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 文末をそろえるためだ",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 文末をそろえたときは",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 次のときは、「書き手",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 手がかりから立場",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ \\-\\ 依頼の分野や行き",
-            "count": 1
-          },
-          {
-            "pattern": "^\\ \\ 文末を1つも変えなか",
-            "count": 1
-          },
-          {
-            "pattern": "^\\-\\ 依頼か説明か決まらな",
+            "pattern": "^\\-\\ 見出しの数が変わった",
             "count": 1
           }
         ]
       },
-      "substitutions": [],
+      "substitutions": [
+        {
+          "old": "### ■ 差分の見直し候補",
+          "new": "### ■ 言い回しの種類の増減、元の文にない語、消えた語、文の種類を表す語が変わった文",
+          "count": 1,
+          "note": "mini_check の出力の節の名前"
+        }
+      ],
       "class": "C",
-      "note": "C。変更報告と現在の方針（L41-42）、文脈が明確でない場合（L44）、強さと依頼の語調（L65）、呼びかけと箇条書き（L72-74）。rules.md が 100,000 バイトを超えたので（v2.2.2 の calques.md の追記で 101,669 バイト）、doc-types.md の最後に移し、見出しを1段上げた。文書の立場は行き先と読み手で決めるので、書き手と読み手の節のあとに置く"
+      "note": "見出しを mini_check が出す節の名前にし、mini_check が出す3つの項目（言い回しの種類の増減、文の種類を表す語、元にない語と消えた語）だけを残した。許可・能力の言い方（mini_check では意味が変わる恐れに出る）、箇条書きと文の数、つながり、文末、太字、見出しの数はmini_check が出さない"
+    },
+    {
+      "output": "references/review-points.md",
+      "part": 4,
+      "kind": "verbatim_edited",
+      "id": "rp-3",
+      "source": "skills/yomiyasu/references/review-points.md",
+      "heading": {
+        "level": 2,
+        "text": "3. 候補に出なくても確かめること",
+        "parents": [
+          "検査の出力の見方と目視の点検"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "f4d528d916f8dd5ead52559f07b4e5bc3e16c97a08783a09135a44110ef29610",
+      "substitutions": [
+        {
+          "old": "（doc-types/promo.md）",
+          "new": "（doc-types.md「紹介記事・宣伝文（promo）」）",
+          "count": 1,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
+        }
+      ],
+      "class": "C",
+      "note": "種類のファイルの場所だけを替えた"
+    },
+    {
+      "output": "references/review-points.md",
+      "part": 5,
+      "kind": "verbatim_edited",
+      "id": "rp-4",
+      "source": "skills/yomiyasu/references/review-points.md",
+      "heading": {
+        "level": 2,
+        "text": "4. 目視の点検（Python を実行できないとき）",
+        "parents": [
+          "検査の出力の見方と目視の点検"
+        ]
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "a28e8ab5ba84add4ea0d60cbfb5be19bb6b15d2bd417ec924dd2de093d361d72",
+      "substitutions": [
+        {
+          "old": "「実行しなかった検査: lint、diff、最終稿の照合（Python を実行できないため。観点を目で点検した）」",
+          "new": "「実行しなかった検査: mini_check（Python を実行できないため。観点を目で点検した）」",
+          "count": 1,
+          "note": "mini の検査は mini_check だけ"
+        },
+        {
+          "old": "状態の行は `yomiyasu-check: not_run reason=no_python` にする。新規作成では diff の代わりに資料との照合を挙げる。",
+          "new": "状態の行は `yomiyasu-mini-check: not_run reason=no_python` にする（実行を断られたときは `reason=not_allowed`）。",
+          "count": 1,
+          "note": "mini_check の状態の行。新規作成では mini_check を実行しない"
+        }
+      ],
+      "class": "C",
+      "note": "確認の記録の書き方を mini_check に合わせ、実行を断られたときの理由を添えた（SKILL.md の雛形の理由の3つと合わせる）"
+    },
+    {
+      "output": "references/slop-catalog.md",
+      "part": 0,
+      "kind": "verbatim_edited",
+      "id": "slop-catalog",
+      "source": "skills/yomiyasu/references/slop-catalog.md",
+      "heading": {
+        "level": 1,
+        "text": "AI生成文の不自然な語彙・構文カタログ",
+        "parents": []
+      },
+      "selector": {
+        "scope": "subtree"
+      },
+      "sha256": "cdf2cef3f62ba8b75a02bc56b5ae8d2f69a9fac257b5c8fc56637adb3827bf97",
+      "substitutions": [
+        {
+          "old": "lint は `thin_evaluation`（info）の候補として出す（語の組は `references/lists/thin-evaluation.txt`）。",
+          "new": "",
+          "count": 1,
+          "note": "mini には lint と lists/ がない"
+        },
+        {
+          "old": "など（`references/lists/katakana-terms.txt`。`シナジー` は7章）",
+          "new": "など（`シナジー` は7章）",
+          "count": 1,
+          "note": "mini には lists/ がない"
+        },
+        {
+          "old": "中身が本文になければ語を残す。lint は `katakana_term`（info）の候補として出す。",
+          "new": "中身が本文になければ語を残す。",
+          "count": 1,
+          "note": "mini には lint がない"
+        },
+        {
+          "old": "文書の題は変えない。lint は essay、promo、script 以外で `metaphor_label`（info）の候補として出す。",
+          "new": "文書の題は変えない。",
+          "count": 1,
+          "note": "mini には lint がない"
+        },
+        {
+          "old": "lint はこの文に指摘を出さないので、指摘の出ない「と言えるでしょう」は直さない。lint は `say_hedge`（info）の候補として出す。",
+          "new": "",
+          "count": 1,
+          "note": "lint の指摘で直す範囲を決める文。残す文は前の文にある"
+        },
+        {
+          "old": "（domains/business.md と同じ扱い）",
+          "new": "（domains.md「業務・仕様・実務ドキュメント向け仕様」と同じ扱い）",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
+          "old": "（doc-types/promo.md）",
+          "new": "（doc-types.md「紹介記事・宣伝文（promo）」）",
+          "count": 2,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
+        },
+        {
+          "old": "diff は references/lists/nominalization.txt の一覧で推敲の前後の数を比べ、増えたら文体の硬化の候補に出す（一覧の語は足したり外したりしてよい）。",
+          "new": "",
+          "count": 1,
+          "note": "mini_check は文体の硬化を見ない"
+        },
+        {
+          "old": "domains の各ファイルのとおり",
+          "new": "`references/domains.md` の各節のとおり",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた"
+        },
+        {
+          "old": "エッセイと小説での扱いは doc-types/essay.md。",
+          "new": "エッセイと小説での扱いは doc-types.md「エッセイ・小説（essay）」。",
+          "count": 1,
+          "note": "種類のファイルは doc-types.md の節にまとめた"
+        },
+        {
+          "old": "lint は種類を指定したときに `pause_comma`（info）の候補として出す（6字以内の短い目的語の「を、」も候補に出す。並べと長い目的語には出さず、読み物の essay では出さない）。",
+          "new": "",
+          "count": 1,
+          "note": "mini には lint がない"
+        },
+        {
+          "old": "diff は読点が増えた推敲に「読点が増えた」の候補を出す。",
+          "new": "",
+          "count": 1,
+          "note": "mini_check は読点の増加を見ない"
+        },
+        {
+          "old": "lint は `copy_comma_noun`（info）の候補として出す（promo では2回目から）。",
+          "new": "",
+          "count": 1,
+          "note": "mini には lint がない"
+        },
+        {
+          "old": "lint は essay、promo、script、slides 以外で `bare_verb_chain`（info）の候補として出す。",
+          "new": "",
+          "count": 1,
+          "note": "mini には lint がない"
+        },
+        {
+          "old": "AI の文章によく出る言い回しのうち、lint が `ai_phrase`（info）と `calque`（info）の型3と、`metaphor_verb`（warn）の「前提が崩れる」で候補に出すもの。どれも、指摘が出ただけでは直さない。",
+          "new": "AI の文章によく出る言い回し。どれも、当たっただけでは直さない。",
+          "count": 1,
+          "note": "mini には lint がないので、目で探す言い回しとして読む"
+        },
+        {
+          "old": "（`ai_phrase`）",
+          "new": "",
+          "count": 3,
+          "note": "lint の規則の名前"
+        },
+        {
+          "old": "。`ai_phrase`）",
+          "new": "）",
+          "count": 2,
+          "note": "lint の規則の名前"
+        },
+        {
+          "old": "（`ai_phrase`。",
+          "new": "（",
+          "count": 2,
+          "note": "lint の規則の名前"
+        },
+        {
+          "old": "（`calque` 型3。「効いてくる」の形には `metaphor_verb`（warn）が先に出る）",
+          "new": "（直訳語の型3）",
+          "count": 1,
+          "note": "lint の規則の名前"
+        },
+        {
+          "old": "（`calque` 型3）",
+          "new": "（直訳語の型3）",
+          "count": 1,
+          "note": "lint の規則の名前"
+        },
+        {
+          "old": "。`calque` 型3）",
+          "new": "。直訳語の型3）",
+          "count": 1,
+          "note": "lint の規則の名前"
+        },
+        {
+          "old": "。`metaphor_verb`）",
+          "new": "）",
+          "count": 1,
+          "note": "lint の規則の名前"
+        },
+        {
+          "old": "本文への測定値の詰め込みは `references/domains/tech.md` 2章にある。lint はこの2つを候補に出さない。",
+          "new": "本文への測定値の詰め込みは domains.md「技術記事・エンジニア発信向け仕様」の2章にある。",
+          "count": 1,
+          "note": "分野のファイルは domains.md の節にまとめた。mini には lint がない"
+        }
+      ],
+      "class": "C",
+      "note": "本体の slop-catalog.md。lint の info の規則の名前と「lint は〜の候補として出す」の文、diff の硬化と読点の増加の検査の文、lists/ の一覧のファイルの句を外し、種類と分野のファイルの場所を替えた。10章の言い回しの表は、mini では目で探す言い回しと問いとして残し、lint の規則の名前だけを外した（calque の型3は直訳語の型3と書いた）"
     }
   ],
   "scripts": [

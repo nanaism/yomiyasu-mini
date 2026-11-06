@@ -29,7 +29,10 @@
   format "yomiyasu-mini-extract"、format_version 1、version "1.0.0"（mini の版。本体の版とは別に数える）、
   source {repository, tag, commit（40桁）, skill_dir}、output_dir "skills/yomiyasu-mini"、file_budget（ファイルの数）、
   include ["scripts.json"]（同じフォルダの表を読み込む。source と version が同じでなければ止める）、
-  front_matter {name, description {text, text_sha256, from}, license "MIT"}、
+  front_matter {name, description {text, text_sha256, from}, license "MIT",
+                allowed_tools [...]（省略可。`Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/<名前>.py *)` の形の並び。
+                本体と同じく license のあとに allowed-tools の1行として、空白でつないで書く。指すスクリプトは
+                配る一式にあること）}、
   documents [{output "SKILL.md" など, id（省略可）, parts [...]}]、
   copies [{output, from_repo | source, sha256（source のとき）, id（省略可）}]、
   forbidden_strings [...]（生成する .md と .py に入れない文字列）、
@@ -80,6 +83,7 @@ scripts.json はもう1つの書き方も読む（format "yomiyasu-mini-extract-
 「<ファイル>.md「…」」の中身への参照（行き先のファイルにその語句があるか）、SKILL.md の中身への参照、
 本体の道具の名前、mini の CLI（packing の last_head と last_tail）にないオプション、run と verify、
 本体 lint の規則の名前、「■ 」で始まる節の名前（生成した .py にないもの）が reference_allow の外にあれば止める。
+front matter の allowed-tools が指すスクリプトが配る一式になくても止める。
 --measure-variant では、行き先の欠け（ないファイル、ない語句、外したスクリプトのオプション）は知らせだけにする。
 """
 import argparse
@@ -117,6 +121,8 @@ GENERATED_NAMES = ("__version__", "SOURCE_TAG", "SOURCE_COMMIT", "_mini_m", "_mi
 SCOPE_NODES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
 COMP_NODES = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 MAIN_TOOLS = ("yomiyasu_lint", "yomiyasu_diff", "yomiyasu_check", "yomiyasu_hook")
+# front matter の allowed-tools の1項目（本体 SKILL.md と同じ形）。2つ目の組がスクリプトのパス
+ALLOWED_TOOL_RE = re.compile(r"^Bash\((python3|python|py -3) \$\{CLAUDE_SKILL_DIR\}/(scripts/[A-Za-z0-9_.-]+\.py) \*\)$")
 
 
 def _load_limits():
@@ -1167,7 +1173,7 @@ class Generator:
     def build_front_matter(self):
         r = self.report
         fm = self.table.get("front_matter")
-        if not check_keys(r, fm, {"name", "description", "license", "note"}, "front_matter"):
+        if not check_keys(r, fm, {"name", "description", "license", "allowed_tools", "note"}, "front_matter"):
             return None
         name = fm.get("name")
         if not isinstance(name, str) or not SKILL_NAME_RE.match(name) or len(name) > limits.NAME_MAX_CHARS:
@@ -1177,6 +1183,7 @@ class Generator:
             r.stop("FORMAT  front_matter の name「{}」が output_dir のフォルダの名前「{}」と違います。".format(name, self.root_name))
         if fm.get("license") != "MIT":
             r.stop("FORMAT  front_matter の license は MIT にしてください。")
+        tools = self.allowed_tools(fm)
         desc = fm.get("description")
         if not check_keys(r, desc, {"text", "text_sha256", "from", "note"}, "front_matter の description"):
             return None
@@ -1203,12 +1210,53 @@ class Generator:
             r.stop("FORMAT  description に YAML で区切りに読める字（「: 」「 #」や先頭の記号）があります。")
         if len(text) > limits.DESCRIPTION_SPEC_MAX_CHARS:
             r.stop("LIMIT  description が {}字を超えています。".format(limits.DESCRIPTION_SPEC_MAX_CHARS))
-        lines = ["---", "name: " + name, "description: " + text, "license: MIT", "metadata:",
-                 '  version: "{}"'.format(self.version),
-                 '  source-repository: "{}"'.format(self.source["repository"]),
-                 '  source-tag: "{}"'.format(self.source["tag"]),
-                 '  source-commit: "{}"'.format(self.source["commit"]), "---"]
+        lines = ["---", "name: " + name, "description: " + text, "license: MIT"]
+        if tools:
+            # 本体の SKILL.md と同じく、license のあとに1行で書く
+            lines.append("allowed-tools: " + " ".join(tools))
+        lines += ["metadata:",
+                  '  version: "{}"'.format(self.version),
+                  '  source-repository: "{}"'.format(self.source["repository"]),
+                  '  source-tag: "{}"'.format(self.source["tag"]),
+                  '  source-commit: "{}"'.format(self.source["commit"]), "---"]
         return "\n".join(lines) + "\n"
+
+    def allowed_tools(self, fm):
+        """front_matter の allowed_tools を確かめて返す。指すスクリプトのパスは self.tool_paths に入れ、
+        配る一式ができたあとで、あるかを確かめる（check_tool_paths）。"""
+        r = self.report
+        self.tool_paths = []
+        if "allowed_tools" not in fm:
+            return []
+        tools = fm.get("allowed_tools")
+        if not isinstance(tools, list) or not tools or not all(isinstance(t, str) for t in tools):
+            r.stop("FORMAT  front_matter の allowed_tools は空でない文字列の並びにしてください。")
+            return []
+        out = []
+        for item in tools:
+            m = ALLOWED_TOOL_RE.match(item)
+            if not m:
+                r.stop("FORMAT  front_matter の allowed_tools の「{}」が「Bash(python3 ${{CLAUDE_SKILL_DIR}}/scripts/"
+                       "<名前>.py *)」の形ではありません（使えるのは python3、python、py -3）。".format(item))
+                continue
+            if item in out:
+                r.stop("FORMAT  front_matter の allowed_tools に「{}」が2回あります。".format(item))
+                continue
+            out.append(item)
+            if m.group(2) not in self.tool_paths:
+                self.tool_paths.append(m.group(2))
+        return out
+
+    def check_tool_paths(self):
+        """allowed-tools が指すスクリプトが配る一式にあるか。測定用の写しでは知らせだけにする。"""
+        for path in getattr(self, "tool_paths", []):
+            if path in self.bundle:
+                continue
+            message = "front matter の allowed-tools が、mini の出力にない {} を指しています".format(path)
+            if self.args.measure_variant:
+                self.report.note("参照の欠け（測定用の写しなので止めない）: " + message)
+            else:
+                self.report.stop("REF  SKILL.md:1  " + message + "。")
 
     def build_part(self, out, i, part):
         r = self.report
@@ -2245,6 +2293,7 @@ class Generator:
             self.bundle[path] = data
         py_texts = [(p, t) for p, t in scripts]
         if not r.stops:
+            self.check_tool_paths()
             self.check_references(docs, [t for _, t in py_texts])
             self.check_outputs(docs, py_texts)
             if not args.measure_variant:
@@ -2296,7 +2345,10 @@ class Generator:
             files.append(entry)
         provenance = []
         fm = self.table.get("front_matter", {})
-        provenance.append({"output": "SKILL.md", "region": "front_matter", "description": fm.get("description")})
+        head = {"output": "SKILL.md", "region": "front_matter", "description": fm.get("description")}
+        if "allowed_tools" in fm:
+            head["allowed_tools"] = fm.get("allowed_tools")
+        provenance.append(head)
         for doc in self.documents:
             if self.dropped(doc):
                 continue

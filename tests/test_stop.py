@@ -273,6 +273,33 @@ class FixtureTableStopTest(unittest.TestCase):
         done = self.generate("--accept")
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
+    # front matter の allowed-tools（2.0.0 で足した。本体の SKILL.md と同じく license のあとに1行で書く）
+    def test_allowed_tools_written_after_license(self):
+        tools = ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)",
+                 "Bash(py -3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)"]
+        self.table["front_matter"]["allowed_tools"] = tools
+        self.save()
+        done = self.generate("--accept")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        with open(os.path.join(self.repo, _util.OUTPUT_DIR, "SKILL.md"), encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn("\nlicense: MIT\nallowed-tools: {}\nmetadata:\n".format(" ".join(tools)), text)
+        manifest = _util.load_json(os.path.join(self.repo, "MANIFEST.json"))
+        self.assertEqual(manifest["provenance"][0]["allowed_tools"], tools)
+
+    def test_allowed_tools_bad_form_stops(self):
+        for value in (["Bash(python3 scripts/mini_check.py *)"], ["Bash(node ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)"],
+                      [], "Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/mini_check.py *)"):
+            with self.subTest(value=value):
+                self.table["front_matter"]["allowed_tools"] = value
+                self.save()
+                self.assertStopped(self.generate("--accept"), "FORMAT", "allowed_tools")
+
+    def test_allowed_tools_missing_script_stops(self):
+        self.table["front_matter"]["allowed_tools"] = ["Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/no_such.py *)"]
+        self.save()
+        self.assertStopped(self.generate("--accept"), "REF", "allowed-tools", "scripts/no_such.py")
+
     def test_forbidden_string_stops(self):
         self.own_file("status.md", "### 状態の行\n\nyomiyasu-check: executed と書かない。\n")
         self.assertStopped(self.generate("--accept"), "FORBIDDEN", "yomiyasu-check: executed")
