@@ -5,7 +5,7 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "e0177404840178cb6dfb648b19b9928380abd04a",
+    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e",
     "skill_dir": "skills/yomiyasu"
   },
   "scripts": [
@@ -60,7 +60,7 @@
         "last": "scripts/mini_check.py",
         "part_head": {
           "text": "extract/py/part_head.py",
-          "text_sha256": "687570ec3f380f6def3bb04e083830e9400ddaf09064083ce639fc0c01c59bf6"
+          "text_sha256": "b420c6ee170fff78759708d049cab35f16c8f01b4190ecd42589e37b7ea5223f"
         },
         "loader": {
           "text": "extract/py/loader.py",
@@ -68,7 +68,7 @@
         },
         "last_head": {
           "text": "extract/py/check_head.py",
-          "text_sha256": "f47e2e72225b2ed96241d427fcdbc8bbce9d9868d10d41ba45620eb9f3dfec66"
+          "text_sha256": "6eb8bbd3e4b732b51d8588576cc8b9efbcae040bad513e5469cac90577cb549e"
         },
         "last_tail": {
           "text": "extract/py/check_cli.py",
@@ -80,7 +80,7 @@
           "module": "vis",
           "name": "decode_source",
           "stmts": 1,
-          "sha256": "5aa057e70e4890e4fc08b231038fa69b2f904ff3aba7bfcfae6bf27e496c44d3"
+          "sha256": "fdb5cf108d0e22f34d718ab50a73443d8bfe31d073c475d24d495905424554f5"
         },
         {
           "module": "vis",
@@ -92,13 +92,13 @@
           "module": "vis",
           "name": "_normalize_choice",
           "stmts": 1,
-          "sha256": "7fa0c4e920178ba29ba16a8c4b461bac4af2f4e62419b7ac1d9a15ab52c14110"
+          "sha256": "045eeb99b9ecac0177a92641cd7eac6e1aaaf988155f828aa2714629694b44c9"
         },
         {
           "module": "vis",
           "name": "normalize_doc_type",
           "stmts": 1,
-          "sha256": "a3ff8c28f7fdd9301a1e678164fdc9d82ca8e03ba0930afe7cd44e9af83da42e"
+          "sha256": "5c5f04186194ee1f590c122a2c16421e9d2a6a000767d303877938a1e797b9db"
         },
         {
           "module": "diff",

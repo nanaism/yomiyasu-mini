@@ -1,7 +1,8 @@
-# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（e0177404840178cb6dfb648b19b9928380abd04a）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査の部品。本体の yomiyasu_diff.py と markdown_visibility.py の定義を、元の字のまま入れている。
 単独では使わない。同じフォルダの mini_check.py が読む。"""
+from __future__ import annotations
 import os
 import re
 import difflib
@@ -9,6 +10,9 @@ import unicodedata
 from array import array
 from bisect import bisect_left, bisect_right
 from collections import Counter, OrderedDict
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
+from pathlib import Path
+from typing import AbstractSet, Literal, NoReturn, Protocol, TypedDict
 
 
 def _mini_on_error(name, error):
@@ -58,9 +62,9 @@ def _mini_bind(name, names):
 
 __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
+SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
 
-_mini_bind("mini_diff_1", "_CHAR_ALIGN_LIMIT _END _HALF_WIDTH _KeySet _UNITS _WEAK_EACH _WEAK_SINGLE _affix_ratio _common_affix _image_path_start _unit_pattern")
+_mini_bind("mini_diff_1", "_CHAR_ALIGN_LIMIT _END _HALF_WIDTH _KeySet _Number _Sentence _Sides _UNITS _WEAK_EACH _WEAK_SINGLE _affix_ratio _common_affix _image_path_start _unit_pattern")
 
 _TYPE_PATTERNS = (
     ("伝聞", r"そう(?:(?<=[るうくすつぬぶむぐ]そう)|(?<=だそう)|(?<=ったそう)|(?<=んだそう)|(?<=ないそう))"
@@ -117,7 +121,7 @@ _STOP = re.compile("[" + _STOPS + "]")
 _NOT_BODY = set("。、，！？!?「」『』（）() \n\u3000")
 _SENTENCE_PIECE = re.compile(r"[^。！？!?\n]+[。！？!?]*[」』）)]*")
 
-def _mark_positions(text: str):
+def _mark_positions(text: str) -> list:
     found = [(m.start(), kind, m.group(0)) for kind, pattern in TYPE_MARKERS.items()
              if any(literal in text for literal in _TYPE_LITERALS[kind]) for m in pattern.finditer(text)]
     heads = [(start, hit) for start, kind, hit in found if kind == "例え" and hit in _SIMILE_HEADS]
@@ -137,7 +141,7 @@ def _mark_positions(text: str):
     found.sort(key=lambda item: item[0])
     return found
 
-def _marks_in(positions, spans, kinds=TYPE_MARKERS, keys=None):
+def _marks_in(positions: Sequence, spans: Sequence, kinds: Collection[str] = TYPE_MARKERS, keys: Sequence[int] | None = None) -> dict:
     if keys is None:
         keys = [item[0] for item in positions]
     marks = OrderedDict()
@@ -148,7 +152,7 @@ def _marks_in(positions, spans, kinds=TYPE_MARKERS, keys=None):
                 hits.append(hit)
     return OrderedDict((kind, marks[kind]) for kind in kinds if kind in marks)
 
-def _sentence_spans(t: str):
+def _sentence_spans(t: str) -> list[tuple[int, int]]:
     spans, offset, in_code = [], 0, False
     for line in t.split("\n"):
         head = line.strip()
@@ -161,7 +165,7 @@ def _sentence_spans(t: str):
         offset += len(line) + 1
     return spans
 
-def _slide_to_sentence_edges(opcodes, o: str, r: str):
+def _slide_to_sentence_edges(opcodes: Sequence, o: str, r: str) -> list[tuple]:
     ops = [list(op) for op in opcodes]
     for k in range(1, len(ops) - 1):
         tag, prev, nxt = ops[k][0], ops[k - 1], ops[k + 1]
@@ -195,12 +199,12 @@ def _slide_to_sentence_edges(opcodes, o: str, r: str):
             nxt[3] += shift
     return [tuple(op) for op in ops]
 
-def _bigrams(text: str):
+def _bigrams(text: str) -> set[str]:
     return {text[i:i + 2] for i in range(len(text) - 1)}
 
 _LAST_TYPE_RANGES = [None]
 
-def _type_changes(o: str, r: str, opcodes):
+def _type_changes(o: str, r: str, opcodes: Sequence) -> list:
     if not opcodes:
         return []
     o_marks, r_marks = _mark_positions(o), _mark_positions(r)
@@ -220,20 +224,20 @@ def _type_changes(o: str, r: str, opcodes):
             out.append({"orig": "".join(texts), "rewrite": _range_sentences(r, a, b), "lost": lost, "added": added})
     return out
 
-def _range_sentences(r, a, b):
+def _range_sentences(r: str, a: int, b: int) -> str:
     left = max(r.rfind(ch, 0, a) for ch in "。！？!?\n") + 1
     right = b if b and r[b - 1] in "。！？!?" else min([i for i in (r.find(ch, b) for ch in "。！？!?\n") if i != -1] + [len(r)])
     right = right + 1 if right < len(r) and r[right] in "。！？!?" else right
     return r[left:right].strip()
 
-def _type_ranges(o: str, r: str, opcodes):
+def _type_ranges(o: str, r: str, opcodes: Sequence) -> list:
     opcodes = _slide_to_sentence_edges(opcodes, o, r)
     starts = [op[1] for op in opcodes]
 
-    def bare(op):
+    def bare(op: Sequence) -> bool:
         return op[0] == "insert" and not any(ch in _STOPS for ch in r[op[3]:op[4]])
 
-    def map_start(i):
+    def map_start(i: int) -> int:
         k = max(0, bisect_right(starts, i) - 1)
         tag, i1, i2, j1, j2 = opcodes[k]
         if i1 == i and k and opcodes[k - 1][1] == i and bare(opcodes[k - 1]):
@@ -242,14 +246,14 @@ def _type_ranges(o: str, r: str, opcodes):
             return j1 + min(i - i1, j2 - j1)
         return j2 if tag == "insert" else j1
 
-    def map_end(e):
+    def map_end(e: int) -> int:
         k = bisect_left(starts, e)
         if k < len(opcodes) and opcodes[k][1] == e and o[e - 1] not in _STOPS and bare(opcodes[k]):
             return opcodes[k][4]
         tag, i1, i2, j1, j2 = opcodes[max(0, k - 1)]
         return j1 + min(e - i1, j2 - j1) if tag == "equal" else j2
 
-    def aligned(i, j):
+    def aligned(i: int, j: int) -> float:
         k, count = max(0, bisect_right(starts, i) - 1), 0
         while k < len(opcodes) and opcodes[k][1] < j:
             tag, i1, i2, j1, j2 = opcodes[k]
@@ -262,7 +266,7 @@ def _type_ranges(o: str, r: str, opcodes):
     r_spans = _sentence_spans(r)
     r_starts = [a for a, _ in r_spans]
 
-    def owns_sentence(i, j):
+    def owns_sentence(i: int, j: int) -> bool:
         a, b = map_start(i), map_end(j)
         k = bisect_right(r_starts, a) - 1
         if b <= a or k < 0 or r_spans[k][1] <= a:
@@ -309,7 +313,7 @@ def _type_ranges(o: str, r: str, opcodes):
     _widen_to_sentences(groups, moved, r_spans)
     return [tuple(g) for g in groups] + moved
 
-def _overlapping(items, spans):
+def _overlapping(items: Sequence, spans: Sequence) -> list:
     order = sorted(range(len(items)), key=lambda k: items[k][2])
     starts = [items[k][2] for k in order]
     reach, top = [], None
@@ -330,8 +334,8 @@ def _overlapping(items, spans):
         out.append([items[k] for k in found])
     return out
 
-def _pair_gone_sentences(o, r, opcodes, groups, moved, gone, r_spans):
-    def dice(x, y):
+def _pair_gone_sentences(o: str, r: str, opcodes: list, groups: list, moved: list, gone: Sequence, r_spans: Sequence) -> list:
+    def dice(x: set[str], y: set[str]) -> float:
         return 2 * len(x & y) / ((len(x) + len(y)) or 1)
 
     r_grams = [_bigrams(r[a:b].strip()) for a, b in r_spans]
@@ -339,7 +343,7 @@ def _pair_gone_sentences(o, r, opcodes, groups, moved, gone, r_spans):
     moved_over = _overlapping(moved, r_spans)
     group_grams = {}
 
-    def grams_of(g):
+    def grams_of(g: Sequence) -> set[str]:
         grams = group_grams.get(id(g))
         if grams is None:
             grams = group_grams[id(g)] = _bigrams("".join(g[0]))
@@ -404,7 +408,7 @@ def _pair_gone_sentences(o, r, opcodes, groups, moved, gone, r_spans):
                 g[2] = b
     return [g for g in groups if id(g) not in drop]
 
-def _widen_to_sentences(groups, moved, r_spans):
+def _widen_to_sentences(groups: list, moved: Sequence, r_spans: Sequence) -> None:
     if not groups:
         return
     r_starts, r_ends = [a for a, _ in r_spans], [b for _, b in r_spans]
@@ -448,11 +452,11 @@ _RISK_ORDER = {"number": 0, "negation": 1, "swap": 2, "sentence_type": 3, "prote
                "promise_review": 13, "modality": 14, "modality_review": 15, "choice": 16, "causality": 17,
                "number_qualifier": 18}
 
-def _risk(kind, subkind, old_line, new_line, old, new, detail):
+def _risk(kind: str, subkind: str | None, old_line: int | None, new_line: int | None, old: str | None, new: str | None, detail: dict) -> dict:
     return {"kind": kind, "subkind": subkind, "old_line": old_line, "new_line": new_line,
             "old": old, "new": new, "detail": detail, "basis": None}
 
-def _group_index(group, sentence=None, side=1):
+def _group_index(group: dict, sentence: _Sentence | None = None, side: int = 1) -> int:
     hunks = group.get("hunks")
     if not hunks or sentence is None:
         return group["hunk"]["index"]
@@ -514,7 +518,7 @@ _QUANTITY_CHANGE_BEFORE = {_WEAK_SINGLE: "(?:(?:複数|すべて|全て|全部|�
                                        "|一斉に|一気に|いっぺんに|複数(?:件|個|の[^、。]{1,6})?(?:を|でも)?|いくつでも|いくつも)"
                                        "(?:[^、。]{1,8}?を)?"}
 
-def _sentence_numbers(sides, side, sentence):
+def _sentence_numbers(sides: _Sides, side: int, sentence: _Sentence) -> list:
     numbers, starts = sides.numbers(side)
     end = sentence.start + len(sentence.text)
     return numbers[bisect_left(starts, sentence.start):bisect_left(starts, end)]
@@ -522,7 +526,7 @@ def _sentence_numbers(sides, side, sentence):
 _CLAUSE_END = re.compile(r"[、，,。．！？!?]")
 _CONTEXT_WORD = re.compile(r"[一-龥々〆ヵヶ]+|[ァ-ヴー]+|[A-Za-z]+")
 
-def _number_contexts(sides, side, sentence, numbers):
+def _number_contexts(sides: _Sides, side: int, sentence: _Sentence, numbers: Sequence[_Number]) -> Counter:
     found = Counter()
     text = sentence.text
     rows = sides.analyses[side]["lines"]
@@ -540,7 +544,7 @@ def _number_contexts(sides, side, sentence, numbers):
         found[(context, number.key)] += 1
     return found
 
-def _number_texts(sides, side, numbers, keys):
+def _number_texts(sides: _Sides, side: int, numbers: Sequence[_Number], keys: Counter | None) -> list[str]:
     keys = Counter(keys)
     texts = []
     for number in numbers:
@@ -549,7 +553,7 @@ def _number_texts(sides, side, numbers, keys):
             texts.append(sides.texts[side][number.start:number.end])
     return texts
 
-def _number_risks(sides, full, groups):
+def _number_risks(sides: _Sides, full: dict, groups: list) -> list:
     out = []
     old_all, new_all = sides.all_keys(0), sides.all_keys(1)
     shown_removed, shown_added = set(), set()
@@ -647,7 +651,7 @@ def _number_risks(sides, full, groups):
             out.append((hunk, 1000000 + start, risk))
     return out
 
-def _order_changed(sides, old, old_numbers, new, new_numbers):
+def _order_changed(sides: _Sides, old: _Sentence, old_numbers: Sequence[_Number], new: _Sentence, new_numbers: Sequence[_Number]) -> bool:
     if [number.key for number in old_numbers] == [number.key for number in new_numbers]:
         return False
     if _number_contexts(sides, 0, old, old_numbers) == _number_contexts(sides, 1, new, new_numbers):
@@ -663,7 +667,7 @@ def _order_changed(sides, old, old_numbers, new, new_numbers):
 
 _LEAD_MODIFIERS = ("合計", "最大", "最小", "最短", "最長", "およそ", "約", "計")
 
-def _lead(text, sentence, number):
+def _lead(text: str, sentence: _Sentence, number: _Number) -> str:
     end = number.start
     for word in _LEAD_MODIFIERS:
         if text.endswith(word, max(sentence.start, end - len(word)), end):
@@ -672,7 +676,7 @@ def _lead(text, sentence, number):
     before = text[max(sentence.start, end - 2):end]
     return "^" if not before or before.endswith(("、", "，", ",")) else before
 
-def _strong_swapped(old_text, old, old_numbers, new_text, new, new_numbers):
+def _strong_swapped(old_text: str, old: _Sentence, old_numbers: Sequence[_Number], new_text: str, new: _Sentence, new_numbers: Sequence[_Number]) -> bool:
     olds = [(n.key, _lead(old_text, old, n)) for n in old_numbers if not n.weak]
     news = [(n.key, _lead(new_text, new, n)) for n in new_numbers if not n.weak]
     olds = [pair for pair in olds if pair[1] != "^"]
@@ -683,13 +687,13 @@ def _strong_swapped(old_text, old, old_numbers, new_text, new, new_numbers):
         return False
     return [k for k, _ in olds] != [k for k, _ in news] and Counter(olds) != Counter(news)
 
-def _unit_orders(numbers):
+def _unit_orders(numbers: Sequence[_Number]) -> dict:
     out = {}
     for number in numbers:
         out.setdefault(number.unit, []).append(number.key)
     return out
 
-def _number_phrases(sides, side, sentence, numbers):
+def _number_phrases(sides: _Sides, side: int, sentence: _Sentence, numbers: Sequence[_Number]) -> tuple[dict, dict]:
     rows = sides.analyses[side]["lines"]
     if sentence.line - 1 < len(rows) and rows[sentence.line - 1]["kind"] == "table":
         return {}, {}
@@ -706,7 +710,7 @@ def _number_phrases(sides, side, sentence, numbers):
         previous = number.end - sentence.start
     return clause, near
 
-def _cluster_partners(numbers, cancelled, others):
+def _cluster_partners(numbers: Sequence[_Number], cancelled: Collection[tuple], others: Sequence) -> set[tuple]:
     partners = set()
     kept = None
     for number in numbers:
@@ -719,7 +723,7 @@ def _cluster_partners(numbers, cancelled, others):
             partners.update(cluster)
     return partners
 
-def _moved_keys(extra, opposite, source, partner):
+def _moved_keys(extra: Sequence, opposite: Counter, source: str, partner: str) -> Counter:
     units = set(unit for (_, unit), count in opposite.items() if count > 0)
     moved = Counter()
     pair_ratio = None
@@ -735,17 +739,17 @@ def _moved_keys(extra, opposite, source, partner):
         moved.update(number.key for number in numbers if number.unit not in units)
     return moved
 
-def _text_ratio(a, b):
+def _text_ratio(a: str, b: str) -> float:
     if len(a) > _CHAR_ALIGN_LIMIT or len(b) > _CHAR_ALIGN_LIMIT:
         return _affix_ratio(a, b)
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
-def _ratio_bound(a, b):
+def _ratio_bound(a: str, b: str) -> float:
     if len(a) > _CHAR_ALIGN_LIMIT or len(b) > _CHAR_ALIGN_LIMIT:
         return 1.0
     return difflib.SequenceMatcher(None, a, b, autojunk=False).quick_ratio()
 
-def _unpaired_around(sides, side, sentences, index, paired):
+def _unpaired_around(sides: _Sides, side: int, sentences: Sequence[_Sentence], index: int, paired: Collection[int]) -> list:
     found = []
     position = index - 1
     while position >= 0 and position not in paired:
@@ -757,7 +761,7 @@ def _unpaired_around(sides, side, sentences, index, paired):
         position += 1
     return found
 
-def _quantity_text(sentences, index, paired, own, own_numbers, other_numbers, other_doc):
+def _quantity_text(sentences: Sequence[_Sentence], index: int, paired: Collection[int], own: _Sentence, own_numbers: Sequence[_Number], other_numbers: Sequence[_Number], other_doc: str) -> str:
     joined = _with_unpaired_text(sentences, index, paired)
     if joined == own.text:
         return joined
@@ -771,12 +775,12 @@ def _quantity_text(sentences, index, paired, own, own_numbers, other_numbers, ot
         return joined
     return own.text
 
-def _weak_head(doc, number):
+def _weak_head(doc: str, number: _Number) -> str:
     skip = 1 if number.weak == _WEAK_SINGLE else 2
     match = _QUANTITY_HEAD.match(doc, number.end + skip) if doc else None
     return match.group(0) if match else ""
 
-def _quantity_negated(text, position):
+def _quantity_negated(text: str, position: int) -> bool:
     end = _QUANTITY_CLAUSE_END.search(text, position)
     rest = text[position:end.start() if end else len(text)]
     lead = _QUANTITY_LEAD.match(rest)
@@ -787,7 +791,7 @@ def _quantity_negated(text, position):
     rest = _NEGATION_WORDS.sub(lambda match: match.group(0)[:-1] + "＃", rest)
     return _QUANTITY_NEG.search(rest) is not None or _negative_zu(rest)
 
-def _head_clauses(text, head):
+def _head_clauses(text: str, head: str) -> str | None:
     body = text.rstrip(" \t\n。！？!?」』）)")
     if head not in body or _QUANTITY_SENTENCE_END.search(body):
         return None
@@ -802,11 +806,11 @@ def _head_clauses(text, head):
             picked.append(clauses[index])
     return "、".join(picked)
 
-def _one_sentence_without(text, head):
+def _one_sentence_without(text: str, head: str) -> bool:
     body = text.rstrip(" \t\n。！？!?」』）)")
     return head not in body and not _QUANTITY_SENTENCE_END.search(body)
 
-def _other_subject_masked(own_text, partner_text):
+def _other_subject_masked(own_text: str, partner_text: str) -> str:
     topic = _QUANTITY_TOPIC.match(own_text)
     topic = topic.group(1).strip() if topic else ""
     if not topic:
@@ -826,7 +830,7 @@ def _other_subject_masked(own_text, partner_text):
         out.append(clause)
     return "、".join(out)
 
-def _quantity_changed(number, doc, own_text, partner_text, partner_words):
+def _quantity_changed(number: _Number, doc: str, own_text: str, partner_text: str, partner_words: set[str]) -> bool:
     words = _QUANTITY_FOR.get(number.weak)
     if words is None:
         return False
@@ -866,7 +870,7 @@ def _quantity_changed(number, doc, own_text, partner_text, partner_words):
         return bool(partner_words & words)
     return bool(partner_words & (words | _QUANTITY_CLAUSE_WORDS[number.weak]))
 
-def _with_unpaired_text(sentences, index, paired):
+def _with_unpaired_text(sentences: Sequence[_Sentence | _Body], index: int, paired: Collection[int]) -> str:
     first = index
     while first > 0 and first - 1 not in paired:
         first -= 1
@@ -875,7 +879,7 @@ def _with_unpaired_text(sentences, index, paired):
         last += 1
     return "".join(sentence.text for sentence in sentences[first:last + 1])
 
-def _following_unpaired(sides, side, sentences, index, paired):
+def _following_unpaired(sides: _Sides, side: int, sentences: Sequence[_Sentence], index: int, paired: Collection[int]) -> list:
     found = []
     position = index + 1
     while position < len(sentences) and position not in paired:
@@ -883,7 +887,7 @@ def _following_unpaired(sides, side, sentences, index, paired):
         position += 1
     return found
 
-def _cancel_notation(removed, added, old_numbers, new_numbers):
+def _cancel_notation(removed: Counter, added: Counter, old_numbers: Sequence[_Number], new_numbers: Sequence[_Number]) -> tuple[Counter, Counter]:
     if not removed or not added:
         return removed, added
     removed, added = Counter(removed), Counter(added)
@@ -902,10 +906,10 @@ def _cancel_notation(removed, added, old_numbers, new_numbers):
                 other[(number.value, match)] -= 1
     return +removed, +added
 
-def _quantity_words(text):
+def _quantity_words(text: str) -> set[str]:
     return set(_quantity_word_counts(text))
 
-def _quantity_word_counts(text):
+def _quantity_word_counts(text: str) -> Counter[str]:
     counts = Counter()
     for match in _QUANTITY_WORDS.finditer(text):
         word = _QUANTITY_SAME.get(match.group(0), match.group(0))
@@ -916,7 +920,7 @@ def _quantity_word_counts(text):
             counts[word] += 1
     return counts
 
-def _drop_weak(removed, added, old_numbers, new_numbers, old_text="", new_text="", old_doc="", new_doc=""):
+def _drop_weak(removed: Counter, added: Counter, old_numbers: Sequence[_Number], new_numbers: Sequence[_Number], old_text: str = "", new_text: str = "", old_doc: str = "", new_doc: str = "") -> tuple[Counter, Counter]:
     old_words, new_words = _quantity_word_counts(old_text), _quantity_word_counts(new_text)
     for mine, other, numbers, partner_words, doc, own_text, partner_text in (
             (removed, added, old_numbers, set(new_words - old_words), old_doc, old_text, new_text),
@@ -929,14 +933,14 @@ def _drop_weak(removed, added, old_numbers, new_numbers, old_text="", new_text="
                 mine[key] -= min(count, mine[key])
     return +removed, +added
 
-def _notation_index(numbers):
+def _notation_index(numbers: Sequence[_Number]) -> dict:
     index = {}
     for number in numbers:
         if number.notation is not None:
             index.setdefault(number.key, []).append(number)
     return index
 
-def _notation_match(number, other, unit=None):
+def _notation_match(number: _Number, other: _KeySet, unit: str | None = None) -> bool:
     if number.unit or number.notation is None:
         return False
     units = other.units.get(number.value, ())
@@ -970,7 +974,7 @@ def _notation_match(number, other, unit=None):
                 return True
     return False
 
-def _units_fit(joins, units):
+def _units_fit(joins: Sequence[str], units: Sequence[str]) -> bool:
     kinds = set(joins) - set(("adjacent",))
     named = [unit for unit in units if unit]
     if kinds == set(("range",)):
@@ -990,19 +994,20 @@ def _units_fit(joins, units):
     resets = sum(1 for left, right in zip(positions, positions[1:]) if left >= right)
     return resets <= list(joins).count("range")
 
-def _present(key, notation, other):
+def _present(key: tuple, notation: dict, other: _KeySet | None) -> bool:
+    assert other is not None
     if key in other.keys:
         return True
     if key[1]:
         return False
     return any(_notation_match(number, other) for number in notation.get(key, ()))
 
-def _sentence_finder(sides, side, groups):
+def _sentence_finder(sides: _Sides, side: int, groups: list) -> Callable[[int], tuple[int, int, str]]:
     key = "old" if side == 0 else "new"
     sentences = [sentence for group in groups for sentence in group[key]]
     starts = [sentence.start for sentence in sentences]
 
-    def find(position):
+    def find(position: int) -> tuple[int, int, str]:
         index = bisect_right(starts, position) - 1
         if index >= 0 and position < sentences[index].start + len(sentences[index].text):
             sentence = sentences[index]
@@ -1011,12 +1016,12 @@ def _sentence_finder(sides, side, groups):
         return (line, sides.starts[side][line - 1], sides.lines[side][line - 1].strip())
     return find
 
-def _hunk_finder(full, side):
+def _hunk_finder(full: dict, side: int) -> Callable[[int], int | None]:
     first, last = ("old_start", "old_end") if side == 0 else ("new_start", "new_end")
     hunks = full["hunks"]
     starts = [hunk[first] for hunk in hunks]
 
-    def find(line):
+    def find(line: int) -> int | None:
         index = bisect_right(starts, line) - 1
         if index >= 0 and hunks[index][first] <= line <= hunks[index][last]:
             return hunks[index]["index"]
@@ -1052,18 +1057,18 @@ _SENTENCE_TAIL = re.compile(r"[。！？!?]*[」』）)]*$")
 _HIRAGANA = re.compile(r"[ぁ-ゖ]")
 _WORD_CHAR = re.compile(r"[一-龥々〆ヵヶァ-ヴー]")
 
-def _negation_marks(text):
+def _negation_marks(text: str) -> list:
     masked = _NEGATION_MASKED.sub(lambda match: "＃" * len(match.group(0)), text)
     masked = _NEGATION_WORDS.sub(lambda match: match.group(0)[:-1] + "＃", masked)
     masked = _ADVERB_MAZU.sub("＃＃", masked)
     return [(match.start(), match.end()) for match in _NEGATION.finditer(masked)]
 
-def _char_opcodes(a, b):
+def _char_opcodes(a: str, b: str) -> list:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
 
 _WIDEN_RIGHT = 6
 
-def _widen(text, left, right):
+def _widen(text: str, left: int, right: int) -> str:
     head = text[left] if left < len(text) else ""
     starts_with_word = bool(head) and bool(_WORD_CHAR.match(head))
     if not starts_with_word:
@@ -1081,10 +1086,10 @@ def _widen(text, left, right):
         count += 1
     return text[left:right]
 
-def _covered(left, right, marks):
+def _covered(left: int, right: int, marks: Sequence) -> int:
     return sum(max(0, min(right, b) - max(left, a)) for a, b in marks)
 
-def _changed_places(old, new):
+def _changed_places(old: str, new: str) -> list:
     if len(old) > _CHAR_ALIGN_LIMIT or len(new) > _CHAR_ALIGN_LIMIT:
         head, tail = _common_affix(old, new)
         old_end, new_end = len(old) - tail, len(new) - tail
@@ -1104,13 +1109,13 @@ def _changed_places(old, new):
             places.append((i1, i2, j1, j2))
     return places
 
-def _unmarked_letters(text, left, right, hits):
+def _unmarked_letters(text: str, left: int, right: int, hits: Sequence) -> str:
     return "".join(text[position] for position in range(left, right)
                    if not any(a <= position < b for a, b in hits) and not _HIRAGANA.match(text[position]))
 
 _ZU_TO_TE = (frozenset(("さずに", "せずに", "さず", "せず")), frozenset(("して", "し")))
 
-def _verb_stem_change(old_part, new_part):
+def _verb_stem_change(old_part: str, new_part: str) -> int:
     if not old_part or not new_part or not all(_HIRAGANA.match(ch) for ch in old_part + new_part):
         return 0
     pair = (old_part, new_part)
@@ -1121,13 +1126,15 @@ def _verb_stem_change(old_part, new_part):
         return 2
     return 0
 
-def _negation_flip(old, new):
+def _negation_flip(old: str, new: str) -> tuple[str, str] | None:
     old_marks, new_marks = _negation_marks(old), _negation_marks(new)
     same_total = len(old_marks) == len(new_marks)
     if same_total and not old_marks:
         return None
-    old_end = len(old) - len(_SENTENCE_TAIL.search(old).group(0))
-    new_end = len(new) - len(_SENTENCE_TAIL.search(new).group(0))
+    old_tail, new_tail = _SENTENCE_TAIL.search(old), _SENTENCE_TAIL.search(new)
+    assert old_tail is not None and new_tail is not None
+    old_end = len(old) - len(old_tail.group(0))
+    new_end = len(new) - len(new_tail.group(0))
     found, directions = None, set()
     for i1, i2, j1, j2 in _changed_places(old, new):
         old_hits = [(a, b) for a, b in old_marks if a < i2 and b > i1]
@@ -1150,7 +1157,7 @@ def _negation_flip(old, new):
         return found
     return None
 
-def _negation_risks(sides, groups):
+def _negation_risks(sides: _Sides, groups: list) -> list:
     out = []
     order = 0
     for group in groups:
@@ -1170,7 +1177,7 @@ _CASE_WORD = re.compile(r"[一-龥々ァ-ヴーA-Za-z0-9０-９・]{1,12}")
 _HONORIFIC = re.compile(r"さん|くん|ちゃん")
 _CASE_PARTICLE = re.compile(r"から|より|が|を|に|は|へ")
 
-def _case_map(text):
+def _case_map(text: str) -> dict:
     found = OrderedDict()
     for match in _CASE_WORD.finditer(text):
         word, end = match.group(0), match.end()
@@ -1186,12 +1193,12 @@ def _case_map(text):
 
 _PASSIVE = re.compile(r"(?:さ|ら)れ(?:る|た|て|ます|ました|ない)")
 
-def _passive_rewrite(old_text, new_text, before, after, words):
+def _passive_rewrite(old_text: str, new_text: str, before: dict[str, str], after: dict[str, str], words: Collection[str]) -> bool:
     if bool(_PASSIVE.search(old_text)) == bool(_PASSIVE.search(new_text)):
         return False
     return all(set((before[word], after[word])) == set(("が", "に")) for word in words)
 
-def _swap_risks(sides, groups):
+def _swap_risks(sides: _Sides, groups: list) -> list:
     out = []
     order = 0
     for group in groups:
@@ -1223,17 +1230,17 @@ _QUESTION = re.compile(r"(?:[？?]|か[。？?])[」』）)]*$")
 _NOT_QUESTION_KA = re.compile(r"(?:明ら|確|わず|僅|静|豊|ほ|速や|穏や|鮮や|細や|爽や|健や|和や|緩や|賑や|にぎや|華や|"
                               r"密|愚|疎|おろ|遥|はる|ほの|柔ら|滑ら|なめら|清ら|朗ら|安ら|大ま)か。[」』）)]*$")
 
-def _is_question(text):
+def _is_question(text: str) -> bool:
     text = text.rstrip()
     return bool(_QUESTION.search(text)) and not _NOT_QUESTION_KA.search(text)
 
 _FINAL_PERIOD_IN_QUOTE = re.compile(r"。(?=[」』]+$)")
 
-def _only_final_period_removed(old, new):
+def _only_final_period_removed(old: str, new: str) -> bool:
     old, new = old.rstrip(), new.rstrip()
     return _FINAL_PERIOD_IN_QUOTE.sub("", old) == new or _FINAL_PERIOD_IN_QUOTE.sub("", new) == old
 
-def _question_risks(sides, groups):
+def _question_risks(sides: _Sides, groups: list) -> list:
     out = []
     order = 0
     for group in groups:
@@ -1247,10 +1254,10 @@ def _question_risks(sides, groups):
                 order += 1
     return out
 
-def _is_quote_row(row):
+def _is_quote_row(row: dict) -> bool:
     return bool(row["quote_depth"]) or row["kind"] == "quote"
 
-def _protected_spans(sides, side):
+def _protected_spans(sides: _Sides, side: int) -> tuple[list, list]:
     found = []
     text = sides.texts[side]
     for left, right, kind in sides.analyses[side]["protected_spans"]:
@@ -1266,13 +1273,13 @@ def _protected_spans(sides, side):
     found.sort()
     return found, [left for left, _, _ in found]
 
-def _protected_risks(sides, full):
+def _protected_risks(sides: _Sides, full: dict) -> list:
     spans = [_protected_spans(sides, 0), _protected_spans(sides, 1)]
     out = []
     for hunk in full["hunks"]:
         found = OrderedDict()
 
-        def hit(subkind, block, side, line_no):
+        def hit(subkind: str, block: str, side: int, line_no: int) -> None:
             entry = found.setdefault(subkind, [block, [None, None]])
             if entry[1][side] is None:
                 entry[1][side] = line_no
@@ -1323,7 +1330,7 @@ def _protected_risks(sides, full):
             out.append((hunk["index"], order, _risk("protected", subkind, old_line, new_line, old, new, {"block": block})))
     return out
 
-def _protected_contents(sides, side, hunk, spans):
+def _protected_contents(sides: _Sides, side: int, hunk: dict, spans: Sequence) -> dict:
     first, last = ("old_start", "old_end") if side == 0 else ("new_start", "new_end")
     if hunk[last] < hunk[first]:
         return {}
@@ -1346,7 +1353,7 @@ def _protected_contents(sides, side, hunk, spans):
             found.setdefault("quote", []).append(("quote", sides.lines[side][line_no - 1], line_no))
     return found
 
-def _protected_hits(sides, side, left, right, spans):
+def _protected_hits(sides: _Sides, side: int, left: int, right: int, spans: Sequence) -> list:
     found, lefts = spans
     hits = []
     index = max(0, bisect_right(lefts, left) - 1)
@@ -1362,7 +1369,7 @@ def _protected_hits(sides, side, left, right, spans):
             break
     return hits
 
-def _find_line(sides, side, text):
+def _find_line(sides: _Sides, side: int, text: str) -> int | None:
     head = text.split("\n")[0]
     end = _SENTENCE_END.search(head)
     head = (head[:end.end()] if end else head).strip()[:20]
@@ -1373,12 +1380,12 @@ def _find_line(sides, side, text):
             return index + 1
     return None
 
-def _marks_risks(sides, type_changes):
+def _marks_risks(sides: _Sides, type_changes: Sequence | None) -> list:
     return [_risk("sentence_type", "marks", _find_line(sides, 0, change["orig"]), _find_line(sides, 1, change["rewrite"]),
                   change["orig"], change["rewrite"], {"lost": change["lost"], "added": change["added"]})
             for change in (type_changes or [])]
 
-def _modality_risks(sides, changes):
+def _modality_risks(sides: _Sides, changes: Sequence | None) -> list:
     out = []
     for change in changes or ():
         out.append(_risk("modality_review" if change["subkind"] == "ability_lost" else "modality", change["subkind"],
@@ -1387,7 +1394,7 @@ def _modality_risks(sides, changes):
                          {"lost": change["lost"], "added": change["added"], "from": change["from"], "to": change["to"]}))
     return out
 
-def _logic_risks(sides, changes):
+def _logic_risks(sides: _Sides, changes: Sequence | None) -> list:
     return [_risk(change["kind"], change["subkind"], _find_line(sides, 0, change["orig"]), _find_line(sides, 1, change["rewrite"]),
                   change["orig"], change["rewrite"],
                   {"from": change["from"], "to": change["to"], "old_hits": change["old_hits"], "new_hits": change["new_hits"]})
@@ -1450,13 +1457,15 @@ _QUALIFIER_BOUNDS = frozenset(("lower", "upper", "bound"))
 
 _QUALIFIER_STRICT = frozenset(("lower_in", "lower_ex", "upper_in", "upper_ex"))
 
-def _qualifier_yaku_ok(text, start, at):
+def _qualifier_yaku_ok(text: str, start: int, at: int) -> bool:
     if at <= start or text[at - 1:at + 1] not in _QUALIFIER_YAKU_WORDS:
         return True
     return at - 2 >= start and text[at - 2:at] in _QUALIFIER_YAKU_NOUNS
 
-def _qualifier_tail(text, number, end):
-    at = _QUALIFIER_SKIP.match(text, number.end, end).end()
+def _qualifier_tail(text: str, number: _Number, end: int) -> tuple[int, bool]:
+    skipped = _QUALIFIER_SKIP.match(text, number.end, end)
+    assert skipped is not None
+    at = skipped.end()
     unit = bool(number.unit) or any(char in "万億兆" for char in text[number.end:at])
     if not number.unit and at == number.end:
         katakana = _QUALIFIER_KATAKANA_UNIT.match(text, at, end)
@@ -1464,7 +1473,7 @@ def _qualifier_tail(text, number, end):
             at, unit = katakana.end(), True
     return at, unit
 
-def _qualifier_shown_end(text, number, end):
+def _qualifier_shown_end(text: str, number: _Number, end: int) -> int:
     at, unit = number.end, bool(number.unit)
     shown = _QUALIFIER_SHOWN.match(text, at, end)
     if shown is not None:
@@ -1476,7 +1485,7 @@ def _qualifier_shown_end(text, number, end):
     part = _QUALIFIER_PART.match(text, at, end) if unit else None
     return part.end() if part is not None else at
 
-def _qualifier_after(text, at, end, number, unit, names, words):
+def _qualifier_after(text: str, at: int, end: int, number: _Number, unit: bool, names: set[str], words: list[str]) -> int:
     if unit:
         part = _QUALIFIER_PART.match(text, at, end)
         if part is not None:
@@ -1488,7 +1497,9 @@ def _qualifier_after(text, at, end, number, unit, names, words):
         if found is None:
             break
         at = found.end()
-        name, word = found.lastgroup, found.group(found.lastgroup)
+        name = found.lastgroup
+        assert name is not None
+        word = found.group(name)
         if word in _QUALIFIER_UNIT_ONLY and not unit:
             continue
         if word == "前後" and not unit and _QUALIFIER_VERSION_BEFORE.search(text, 0, number.start):
@@ -1501,7 +1512,7 @@ def _qualifier_after(text, at, end, number, unit, names, words):
         words.append(word)
     return at
 
-def _qualifier_marks(text, start, end, number):
+def _qualifier_marks(text: str, start: int, end: int, number: _Number) -> tuple[set[str], list[str], set[str]]:
     names, words, near = set(), [], set()
     head = text[max(start, number.start - _QUALIFIER_BEFORE_REACH):number.start]
     before = _QUALIFIER_BEFORE.search(head)
@@ -1521,7 +1532,7 @@ def _qualifier_marks(text, start, end, number):
         near.update(("lower", "upper") if near_after.lastgroup == "both" else (near_after.lastgroup,))
     return names, words, near
 
-def _qualifier_joined(text, previous, number, end):
+def _qualifier_joined(text: str, previous: _Number, number: _Number, end: int) -> bool:
     if previous.end == number.start:
         return True
     at, unit = _qualifier_tail(text, previous, number.start)
@@ -1535,7 +1546,7 @@ def _qualifier_joined(text, previous, number, end):
 _QUALIFIER_SENTENCE_STOP = re.compile(r"[。！？!?\n]")
 _QUALIFIER_SPLIT_DECIMAL = re.compile(r"[0-9０-９]．$")
 
-def _qualifier_reach(sides, side, sentence, numbers):
+def _qualifier_reach(sides: _Sides, side: int, sentence: _Sentence, numbers: Sequence[_Number]) -> str:
     text = sides.texts[side]
     start, end = sentence.start, sentence.start + len(sentence.text)
     reach = max([end] + [number.end for number in numbers])
@@ -1544,7 +1555,7 @@ def _qualifier_reach(sides, side, sentence, numbers):
         end = stop.end() if stop is not None else len(text)
     return text[start:end]
 
-def _qualifier_states(sides, side, sentence, numbers):
+def _qualifier_states(sides: _Sides, side: int, sentence: _Sentence, numbers: Sequence[_Number]) -> list:
     text = sides.texts[side]
     start = sentence.start
     end = start + len(_qualifier_reach(sides, side, sentence, numbers))
@@ -1569,11 +1580,11 @@ def _qualifier_states(sides, side, sentence, numbers):
         out.append((key, frozenset(names), tuple(words), frozenset(near), shown))
     return out
 
-def _qualifier_change(old_names, new_names, old_near, new_near, old_words, new_words):
-    def families(names):
+def _qualifier_change(old_names: AbstractSet[str], new_names: AbstractSet[str], old_near: AbstractSet[str], new_near: AbstractSet[str], old_words: AbstractSet[str], new_words: AbstractSet[str]) -> tuple:
+    def families(names: Collection) -> set[str]:
         return set(name.split("_")[0] for name in names)
 
-    def present(family, fams, near, words):
+    def present(family: str, fams: AbstractSet[str], near: AbstractSet[str], words: AbstractSet[str]) -> bool:
         has = fams | near | words
         if family == "bound":
             return bool(has & _QUALIFIER_BOUNDS)
@@ -1589,7 +1600,7 @@ def _qualifier_change(old_names, new_names, old_near, new_near, old_words, new_w
             strict.append(family)
     return lost, added, strict
 
-def _qualifier_risks(sides, groups):
+def _qualifier_risks(sides: _Sides, groups: list) -> list:
     out = []
     for group in groups:
         for i, j in group["pairs"]:
@@ -1637,6 +1648,7 @@ def _qualifier_risks(sides, groups):
                     if words[0] is None:
                         words = [set(f for f, regex in _QUALIFIER_SENTENCE.items() if regex.search(old.text)),
                                     set(f for f, regex in _QUALIFIER_SENTENCE.items() if regex.search(new.text))]
+                    assert words[0] is not None and words[1] is not None
                     lost, added, strict = _qualifier_change(before[1], after[1], before[3], after[3], words[0], words[1])
                     if not (lost or added or strict):
                         continue
@@ -1657,7 +1669,7 @@ _STIFF_KANJI = re.compile("[" + _K + "]")
 class _Body(tuple):
     __slots__ = ()
 
-    def __new__(cls, text, raw, line, start):
+    def __new__(cls: type[_Body], text: str, raw: str, line: int, start: int) -> _Body:
         return tuple.__new__(cls, (text, raw, line, start))
 
     text = property(lambda self: self[0])
@@ -1667,7 +1679,7 @@ class _Body(tuple):
 
 class _Masker:
 
-    def __init__(self, sides, side, skip_kinds=_BODY_SKIP_KINDS):
+    def __init__(self, sides: _Sides, side: int, skip_kinds: Collection[str] = _BODY_SKIP_KINDS) -> None:
         analysis = sides.analyses[side]
         self.rows = analysis["lines"]
         self.skip_kinds = skip_kinds
@@ -1675,7 +1687,7 @@ class _Masker:
         self.lefts = [left for left, _ in spans]
         self.spans = spans
 
-    def mask(self, text, start):
+    def mask(self, text: str, start: int) -> str:
         end = start + len(text)
         first = max(0, bisect_right(self.lefts, start) - 1)
         pieces, cursor = [], start
@@ -1695,11 +1707,11 @@ class _Masker:
             pieces.append(text[cursor - start:])
         return "".join(pieces)
 
-    def kind(self, sentence):
+    def kind(self, sentence: _Sentence) -> str | None:
         index = sentence.line - 1
         return self.rows[index]["kind"] if index < len(self.rows) else None
 
-    def body(self, sentence):
+    def body(self, sentence: _Sentence) -> _Body | None:
         index = sentence.line - 1
         if index < len(self.rows) and self.rows[index]["kind"] in self.skip_kinds:
             return None
@@ -1717,18 +1729,12 @@ _TOKEN_OKURI_MID = _OKURI_MID + "たいめわ"
 _TOKEN = re.compile("[" + _K + "]+(?:[" + _TOKEN_OKURI_MID + "][" + _K + "]+)*(?:[" + _OKURI_TAIL + "]|(?<=[" + _K + "])[さみ](?![ぁ-ゖ]))?"
                     "|[ァ-ヴー]{2,}|[A-Za-z][A-Za-z0-9_.+#-]+")
 
-CONTRAST_WEIGHTS = ("目的", "狙い", "重要", "まず", "第一に", "ねらい", "狙っ", "狙う", "主眼", "主目的", "主な", "最優先",
-                    "優先", "何より", "最も", "一番", "重視", "重点", "大事", "大切", "目指", "筆頭", "中心")
-
-_STOP_TOKENS = frozenset(CONTRAST_WEIGHTS + ("場合", "部分", "程度", "意味", "自体", "以上", "以下", "全部", "全体", "一部",
-                                             "問題", "必要", "ところ", "もの", "こと"))
-
 _ZU_PREV = frozenset("わかさたなまらがばぱせけげてでねべめれえきぎしじちにびみりい")
 _ZU_NEXT = re.compile("[、。，．" + _K + "ァ-ヴA-Za-zＡ-Ｚａ-ｚ]|に")
 
 _CONTRAST_SKIP_KINDS = _BODY_SKIP_KINDS - frozenset(("heading", "table"))
 
-def _negative_zu(text):
+def _negative_zu(text: str) -> bool:
     start = 0
     while True:
         i = text.find("ず", start)
@@ -1744,15 +1750,3 @@ def _negative_zu(text):
             continue
         if i + 1 == len(text) or _ZU_NEXT.match(text, i + 1):
             return True
-
-_KATAKANA_HEAD = re.compile(r"[ァ-ヴー]")
-_LATIN_HEAD = re.compile(r"[A-Za-z]")
-
-def _is_token(token):
-    if token in _STOP_TOKENS:
-        return False
-    if _KATAKANA_HEAD.match(token) or _LATIN_HEAD.match(token):
-        return len(token) >= 2
-    if len(token) == 2 and token[1] in "さみ":
-        return True
-    return len(_STIFF_KANJI.findall(token)) >= 2

@@ -253,6 +253,26 @@ def _drop_hashes(obj):
             _drop_hashes(value)
 
 
+class AnnotationNamesTest(unittest.TestCase):
+    """注釈の名前を閉包と名前の確かめに数える（Python 3.14 の symtable は from __future__ import annotations のある注釈の
+    名前を参照に数えず、3.9 は数える。どちらでも同じ閉包と同じ出力にするため。本体 v3.0.0 の型注釈で見つけた）。"""
+
+    def test_names_in_annotations(self):
+        generate = _util.load_tool("generate")
+        tree = generate.ast.parse(
+            "from __future__ import annotations\n"
+            "def f(a: Line, *rest: Extra, **kw: Kw) -> Ret:\n"
+            "    x: Local = 1\n"
+            "    def g(b: Inner) -> None:\n"
+            "        pass\n"
+            "    return x\n"
+            "class C:\n"
+            "    field: Field\n")
+        self.assertEqual(generate.annotation_names(tree), {"Line", "Extra", "Kw", "Ret", "Local", "Inner", "Field"})
+        src = "from __future__ import annotations\ndef f(a: Missing) -> int:\n    return 1\n"
+        self.assertIn("Missing", generate.undefined_globals(src, "x.py"))
+
+
 class RealGenerateTest(unittest.TestCase):
     """本番の抽出表（extract/table.json）での生成。"""
 

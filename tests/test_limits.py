@@ -102,6 +102,10 @@ class LimitValuesTest(unittest.TestCase):
             "7行目で open（モード w）": dict(base, **{"scripts/a.py": b"\n\n\n\n\nfrom io import open as o\no('x', 'w')\n"}),
             "sys.modules['os']": dict(base, **{"scripts/a.py": b"import sys\nsys.modules['os'].remove('x')\n"}),
             "exec（文字列）": dict(base, **{"scripts/a.py": b"exec('import subprocess')\n"}),
+            ".write_text()": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').write_text('y')\n"}),
+            ".unlink()": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').unlink()\n"}),
+            ".open（モード w）": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').open('w')\n"}),
+            ".open（モードが定数でない）": dict(base, **{"scripts/a.py": b"from pathlib import Path\nm = 'a'\nPath('x').open(m)\n"}),
             "読めません": dict(base, **{"scripts/a.py": b"def (:\n"}),
             "25,000,000": dict(base, **{"big.txt": b"x" * 25000001}),
             "100,000": dict(base, **{"references/rules.md": b"x" * 100001}),
@@ -120,7 +124,8 @@ class LimitValuesTest(unittest.TestCase):
         # 読むだけの open と os.path は使ってよい
         reading = (b"import os\nwith open(os.path.join('a', 'b'), 'rb') as h:\n    h.read()\nopen('c')\nos.getcwd()\n"
                    b"os.path.samestat(os.stat('.'), os.stat('..'))\nos.path.samefile('a', 'b')\n"
-                   b"q = os.sep.replace('a', 'b')\nflag = getattr(os, 'O_NONBLOCK', 0)\nexec(compile('', 'x', 'exec'))\n")
+                   b"q = os.sep.replace('a', 'b')\nflag = getattr(os, 'O_NONBLOCK', 0)\nexec(compile('', 'x', 'exec'))\n"
+                   b"from pathlib import Path\nwith Path('p').open('rb') as h:\n    h.read()\nPath('p').open()\n")
         self.assertEqual(limits.files_problems({"SKILL.md": base["SKILL.md"], "scripts/a.py": reading}, "yomiyasu-mini"), [])
         self.assertEqual(limits.files_problems(dict(base, **{"references/rules.md": b"x" * 100000}), "yomiyasu-mini"), [])
         # スキルの名前を None にすれば、SKILL.md の name は形だけを確かめる。

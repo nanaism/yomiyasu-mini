@@ -5,7 +5,7 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "e0177404840178cb6dfb648b19b9928380abd04a",
+    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e",
     "skill_dir": "skills/yomiyasu"
   },
   "output_dir": "skills/yomiyasu-mini",

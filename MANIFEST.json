@@ -5,17 +5,17 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "e0177404840178cb6dfb648b19b9928380abd04a"
+    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e"
   },
   "output_dir": "skills/yomiyasu-mini",
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "bf230552a83f52f6b2c419f77d2a30a648d29eba174cec351b439750338538d3"
+      "sha256": "a37bcbd1ad16e153377d0090c548171b95cb343f8f37cf53ad2ab6efa46b72ba"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "5d2e956bb06ac564ace0e5984bfdee07f22ea2b67f2b92c64bec6c77af41fa3e"
+      "sha256": "76e2b508c96877e17adbf940d81d6605ca4ed896f69b7d863b7172c3c53b43e9"
     }
   ],
   "files": [
@@ -29,7 +29,7 @@
       "path": "skills/yomiyasu-mini/SKILL.md",
       "bytes": 40197,
       "chars": 15215,
-      "sha256": "6271d80f45a9f4f67ae8efc6a5b82165a67786ffa7223d4c4611af907ab20399"
+      "sha256": "6a88e8e73122ffdb24c7ae1e2d89396aae335f42ca6e0145b8d95f236c9b8025"
     },
     {
       "path": "skills/yomiyasu-mini/references/audience.md",
@@ -99,27 +99,27 @@
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
-      "bytes": 86307,
-      "chars": 72492,
-      "sha256": "cd42179590a7f0cb7ccdc9315ab655b3cb074136fecf8d8057a211f869003d3c"
+      "bytes": 87997,
+      "chars": 74182,
+      "sha256": "4a79d08894a1e0994315cecf7bf5e3590896b6b848fe2697282788ba22815854"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
-      "bytes": 82711,
-      "chars": 80471,
-      "sha256": "de6082075b98cad4ff91bb8981c92d9cd99f5b9dabcddcbb5b743699cd2246d0"
+      "bytes": 87244,
+      "chars": 85004,
+      "sha256": "749c53dd9361ead16ea82cd8f64046620e6187c204854b23497ca8d714783edd"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
-      "bytes": 86751,
-      "chars": 79619,
-      "sha256": "e46c5d975a73fc7e503c59ceb3eb61ed93d9a5abd3433a52e77fb95ce4d2af81"
+      "bytes": 89898,
+      "chars": 82940,
+      "sha256": "ee3d7092d1a605e9972901c866cd7f48b86afd52bdc5dc1eb6520598b00ca81b"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_3.py",
-      "bytes": 86283,
-      "chars": 70603,
-      "sha256": "c661f58785cbf61a3d68449c83cefa22ed5ea57d9b0379936374798c01a1670c"
+      "bytes": 89348,
+      "chars": 73494,
+      "sha256": "92ffa74c467cf29d7743748bdfec20b8bc83fba63911c13b7efd02afed5fe031"
     }
   ],
   "provenance": [
@@ -2774,9 +2774,9 @@
       "outputs": [
         {
           "output": "scripts/mini_diff_1.py",
-          "bytes": 82711,
-          "units": 184,
-          "body_bytes": 80147,
+          "bytes": 87244,
+          "units": 186,
+          "body_bytes": 84459,
           "names": [
             "vis:_ASCII_PUNCT",
             "vis:_HTML_BLOCK_TAGS",
@@ -2792,6 +2792,8 @@
             "vis:_INLINE_EVENTS",
             "vis:_FENCE_OPEN",
             "vis:_ATX_HEADING",
+            "vis:MarkdownLine",
+            "vis:MarkdownBlock",
             "vis:unicode_whitespace",
             "vis:_escaped",
             "vis:_tag_space_end",
@@ -2967,9 +2969,9 @@
         },
         {
           "output": "scripts/mini_diff_2.py",
-          "bytes": 86751,
-          "units": 182,
-          "body_bytes": 84000,
+          "bytes": 89898,
+          "units": 177,
+          "body_bytes": 86907,
           "names": [
             "diff:_TYPE_PATTERNS",
             "diff:TYPE_MARKERS",
@@ -3144,21 +3146,19 @@
             "diff:_OKURI_TAIL",
             "diff:_TOKEN_OKURI_MID",
             "diff:_TOKEN",
-            "diff:CONTRAST_WEIGHTS",
-            "diff:_STOP_TOKENS",
             "diff:_ZU_PREV",
             "diff:_ZU_NEXT",
             "diff:_CONTRAST_SKIP_KINDS",
-            "diff:_negative_zu",
-            "diff:_KATAKANA_HEAD",
-            "diff:_LATIN_HEAD",
-            "diff:_is_token"
+            "diff:_negative_zu"
           ],
           "bound": [
             "mini_diff_1:_CHAR_ALIGN_LIMIT",
             "mini_diff_1:_END",
             "mini_diff_1:_HALF_WIDTH",
             "mini_diff_1:_KeySet",
+            "mini_diff_1:_Number",
+            "mini_diff_1:_Sentence",
+            "mini_diff_1:_Sides",
             "mini_diff_1:_UNITS",
             "mini_diff_1:_WEAK_EACH",
             "mini_diff_1:_WEAK_SINGLE",
@@ -3171,9 +3171,9 @@
         },
         {
           "output": "scripts/mini_diff_3.py",
-          "bytes": 86283,
-          "units": 173,
-          "body_bytes": 83352,
+          "bytes": 89348,
+          "units": 178,
+          "body_bytes": 86241,
           "names": [
             "diff:COUNTED_TYPES",
             "diff:BUILTIN_LISTS",
@@ -3195,6 +3195,8 @@
             "diff:_SUBORDINATE",
             "diff:_CLAUSE_BREAK",
             "diff:_TOPIC",
+            "diff:CONTRAST_WEIGHTS",
+            "diff:_STOP_TOKENS",
             "diff:_NEG_AFTER",
             "diff:_DEMOTE_WORD",
             "diff:_OTHER_NOUN",
@@ -3221,6 +3223,9 @@
             "diff:_WEIGHT_ONLY_CLAUSE",
             "diff:_neg_after",
             "diff:_clause_bounds",
+            "diff:_KATAKANA_HEAD",
+            "diff:_LATIN_HEAD",
+            "diff:_is_token",
             "diff:_ADJ_NOUN",
             "diff:_negated_tokens",
             "diff:_SHOWN_TAIL",
@@ -3348,16 +3353,14 @@
             "diff:_GAP_FIGURE"
           ],
           "bound": [
+            "mini_diff_1:_Sides",
             "mini_diff_1:_line_sentences",
             "mini_diff_1:normalize",
-            "mini_diff_2:CONTRAST_WEIGHTS",
             "mini_diff_2:TYPE_MARKERS",
             "mini_diff_2:_Body",
             "mini_diff_2:_CONTRAST",
             "mini_diff_2:_CONTRAST_SKIP_KINDS",
             "mini_diff_2:_K",
-            "mini_diff_2:_KATAKANA_HEAD",
-            "mini_diff_2:_LATIN_HEAD",
             "mini_diff_2:_Masker",
             "mini_diff_2:_OKURI_TAIL",
             "mini_diff_2:_STIFF_KANJI",
@@ -3366,7 +3369,6 @@
             "mini_diff_2:_bigrams",
             "mini_diff_2:_group_index",
             "mini_diff_2:_is_question",
-            "mini_diff_2:_is_token",
             "mini_diff_2:_mark_positions",
             "mini_diff_2:_negation_marks",
             "mini_diff_2:_negative_zu",
@@ -3377,9 +3379,9 @@
         },
         {
           "output": "scripts/mini_check.py",
-          "bytes": 86307,
+          "bytes": 87997,
           "units": 87,
-          "body_bytes": 66464,
+          "body_bytes": 67925,
           "names": [
             "diff:MARKERS",
             "diff:_MARKER_REGEXES",
@@ -3471,6 +3473,7 @@
           ],
           "bound": [
             "mini_diff_1:_ExactSequenceMatcher",
+            "mini_diff_1:_Sentence",
             "mini_diff_1:_Sides",
             "mini_diff_1:_line_sentences",
             "mini_diff_1:_sentence_pairs",

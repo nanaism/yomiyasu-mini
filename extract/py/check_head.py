@@ -2,6 +2,7 @@
 本体 yomiyasu（版は SOURCE_TAG）の diff() の meaning_risks、markers、new_words、lost_words、type_changes と同じ値を出す。
 検出の定義は本体から元の字のまま取り出し、mini_diff_*.py とこのファイルに分けて入れている。標準ライブラリだけで動き、外へ通信しない。
 ファイルを書かず、作業フォルダの外のファイルと、作業フォルダから下の点で始まる名前のファイルやフォルダの中は読まない。"""
+from __future__ import annotations
 import os
 import re
 import difflib
@@ -9,6 +10,9 @@ import unicodedata
 from array import array
 from bisect import bisect_left, bisect_right
 from collections import Counter, OrderedDict
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
+from pathlib import Path
+from typing import AbstractSet, Literal, NoReturn, Protocol, TypedDict
 import json as _mini_json
 
 _MINI_USAGE = """使い方: python3 scripts/mini_check.py --source 原文.md --final 最終稿.md [--json]

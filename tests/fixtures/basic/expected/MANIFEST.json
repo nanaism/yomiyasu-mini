@@ -5,17 +5,17 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "e0177404840178cb6dfb648b19b9928380abd04a"
+    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e"
   },
   "output_dir": "skills/yomiyasu-mini",
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "efa97cbd7165240004a74440c643e8d941be009c0bd6a64de6f156d887cd26d4"
+      "sha256": "36984905fef91d9c7fd0891f7e79c06ff602e07c3765bb9c18e83377ecc0d424"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "7037f0815fabc926af5a01d07cf0281424e9e7e8b5d16705d23698f143051902"
+      "sha256": "19085850b5962c3a6cb145c1686442db8c5550974261764fb082fdef6bd28c00"
     }
   ],
   "files": [
@@ -29,7 +29,7 @@
       "path": "skills/yomiyasu-mini/SKILL.md",
       "bytes": 8568,
       "chars": 3146,
-      "sha256": "c59b4228cb82647dcb3ff4cdf733262a75f98174e35120ab8664112445be304b"
+      "sha256": "dd9e4dc08571da948936a96ba38f67ab79786c8157b7c767d45879259fb83ee7"
     },
     {
       "path": "skills/yomiyasu-mini/UNICODE-LICENSE.txt",
@@ -45,21 +45,21 @@
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
-      "bytes": 3495,
-      "chars": 3221,
-      "sha256": "27d9f8c8d3d77bb214aa8f6b8e1dc748a8bcc7671c1e6d11f90442e4bb89ed10"
+      "bytes": 3665,
+      "chars": 3391,
+      "sha256": "6a22813657ba2d64acb0e70d83e7e02fb175562d081a05e4dfe2681fb8988350"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
-      "bytes": 1574,
-      "chars": 1478,
-      "sha256": "d48152066f78d17b2ebb9353c4c1dd6a5c0aef7b946fc01b0e55015753b77bbb"
+      "bytes": 1654,
+      "chars": 1558,
+      "sha256": "f5476fd8f6bcb3f808c55821fec4fd976e1b69f55b6af7d44c25a5cf0fa25ee1"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
-      "bytes": 1183,
-      "chars": 937,
-      "sha256": "c2c4a45d54c6e8fde821664c6a422550df9f76997c989f7122e8f7c30e8ca278"
+      "bytes": 1218,
+      "chars": 972,
+      "sha256": "f6ad6376153099d0013a89b624886f26a6c24dc22cb87ca1ac30321af794ebfd"
     }
   ],
   "provenance": [
@@ -363,9 +363,9 @@
       "outputs": [
         {
           "output": "scripts/mini_diff_1.py",
-          "bytes": 1574,
+          "bytes": 1654,
           "units": 8,
-          "body_bytes": 1141,
+          "body_bytes": 1186,
           "names": [
             "vis:decode_source",
             "diff:_NORMALIZE_BOLD",
@@ -382,7 +382,7 @@
         },
         {
           "output": "scripts/mini_diff_2.py",
-          "bytes": 1183,
+          "bytes": 1218,
           "units": 1,
           "body_bytes": 764,
           "names": [
@@ -393,9 +393,9 @@
         },
         {
           "output": "scripts/mini_check.py",
-          "bytes": 3495,
+          "bytes": 3665,
           "units": 3,
-          "body_bytes": 984,
+          "body_bytes": 1050,
           "names": [
             "vis:_normalize_choice",
             "vis:normalize_doc_type",
@@ -408,7 +408,8 @@
             "mini_diff_2:DOC_TYPES"
           ],
           "imports": [
-            "import unicodedata"
+            "import unicodedata",
+            "from collections.abc import Callable, Collection, Iterable, Sequence"
           ]
         }
       ]

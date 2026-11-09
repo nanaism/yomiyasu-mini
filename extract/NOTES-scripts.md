@@ -7,8 +7,8 @@ mini のスクリプトは、本体（初めは v2.1.1（fbe02c9）、今は v3.
 - 書き方は `format "yomiyasu-mini-extract-scripts"`（1つの抽出をファイルの最上位に書く形）。`version` と `source` は table.json と同じ値にする（違えば生成が止まる）。
 - `modules`: `vis`（markdown_visibility.py）と `diff`（yomiyasu_diff.py）。`from_modules` は、diff が vis から読み込む8つの名前（本体の try の中の from … import と同じ）。
 - `roots`: 閉包の根の名前16個。meaning_risks のための12個（full_diff、_sentence_pairs、_Sides、normalize、decode_source、normalize_doc_type、_type_changes、_ExactSequenceMatcher、_meaning_risks、meaning_risks、FAIL_ON_KINDS、fail_on_count）と、下の2章で足した4個（_MARKER_REGEXES、CONTENT、_risk_section、_rule_lines）。
-- `limits`: 部品1本の取り出した文は 80,000 バイトまで（`part_body_bytes`。2.0.0 で 84,000 に上げた。8.1）。頭の自前の文と CLI を足したファイルは 90,000 バイトまで（`file_bytes`）。どの部品に入れるかは、閉包を強連結成分の順に並べて前から詰めて決める（`packing "scc"`）。結果は MANIFEST.json に出る。
-- `allowed_imports`: array、bisect、collections、difflib、hashlib、json、os、re、sys、types、unicodedata。
+- `limits`: 部品1本の取り出した文は 80,000 バイトまで（`part_body_bytes`。2.0.0 で 84,000 に、さらに 87,000 に上げた。8.1、8.3）。頭の自前の文と CLI を足したファイルは 90,000 バイトまで（`file_bytes`）。どの部品に入れるかは、閉包を強連結成分の順に並べて前から詰めて決める（`packing "scc"`）。結果は MANIFEST.json に出る。
+- `allowed_imports`: __future__、array、bisect、collections、difflib、hashlib、json、os、pathlib、re、sys、types、typing、unicodedata（__future__、pathlib、typing は 8.3 で足した）。
 - `own`: 自前の文4つ（extract/py/）。`outputs` で、部品3本の頭に part-head と loader、mini_check.py の頭に check-head と loader、末尾に check-cli を置く。
 - `names`: 閉包の名前の組618個と、それぞれの文の数と sha256。
 - `watch`: 取り出さないが、変わったら見直しに出す名前2つ（diff と _rule_candidates）。check-cli がこの2つの手順を写しているため。
@@ -127,7 +127,7 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 - 取り出した diff の定義（`_load_list`）は、`scripts/` の1つ上の `references/lists/` に一覧のファイルがなければ、定義の中の `BUILTIN_LISTS` を使う。mini は lists/ を配らない。v3.0.0 の lists/ は v2.5.0 と同じで、diff が読む5つの一覧（fact-gaps、feelings、hedges、intensifiers、nominalization）のファイルの中身が `BUILTIN_LISTS` と同じであることを、本体の `_load_list` と `BUILTIN_LISTS` を比べて確かめた。本体の diff はファイルを、mini は `BUILTIN_LISTS` を読むが、値は同じになる。
 - mini_check の CLI は check() に文書の種類を渡さない（1.x と同じ）。状態の行の counted= は、本体の diff を --doc-type なしで実行したときの --fail-on=meaning-risk の数と同じ。文書の種類で数え方が変わる確度の候補は、mini_check では候補に出るが、状態の行の counted= には数えない（NOTES-content.md 9.2）。
 - SKILL.md の front matter の allowed-tools に、mini_check.py を python3、python、py -3 で呼ぶ3つを書いた（NOTES-content.md 9.1）。部品の mini_diff_N.py は mini_check.py が読み込むので、allowed-tools には書かない。
-- 大きさ（Python 3.9.6 と 3.14.5 で同じバイト。上限は1本 90,000 バイト、取り出した文は1本 84,000 バイト。8.1 と 8.2 の直しを入れたあと）:
+- 大きさ（Python 3.9.6 と 3.14.5 で同じバイト。上限は1本 90,000 バイト、取り出した文は1本 84,000 バイト。8.1 と 8.2 の直しを入れたあと。8.3 のあとの大きさは 8.3 にある）:
 
 | ファイル | バイト | 字 |
 |---|---|---|
@@ -163,3 +163,15 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 - ファイルの番号が 0: Python の st_ino は 0 でなければ一つに決まる値で、0 を返す環境では samestat がどれも同じと答える。作業フォルダの st_ino が 0 なら綴りで比べ（前の relpath の形）、たどる途中では st_ino が 0 でないフォルダだけを作業フォルダと比べる。_mini_same も st_ino が 0 なら同じファイルとは言わない。
 - 測った153回のそれぞれの最後の mini_check の呼び出しを、その回の作業フォルダの原文と最終稿の写しで同じ引数のまま動かし、出力を記録と比べると、状態の行の base= の値のほかは153回とも記録と同じ出力になった（公開のときに抽出の元のコミットを付け直すまでは base= も同じ）。
 - 試験: --stdin の分け方を本体の _split_stdin と表の入力で比べる試験（StdinSplitParity）、CR だけの改行、点で始まるファイルとフォルダを指すシンボリックリンク、空の最終稿と同じファイル、綴りの違う中のパス（macOS）、長いシンボリックリンクの鎖、引いた本文を替えないこと、点で始まる名前のフォルダの下の作業フォルダ、FIFO、ファイルの番号が 0 の環境を足した。測った一式（8.1 のあと）のスクリプトでは、このうち6つ（空の最終稿と同じファイル、綴りの違うパス、長い鎖、引いた本文、FIFO、番号が 0）が落ちる。--stdin の分け方と、点で始まる名前のフォルダの下の作業フォルダの試験は、測った一式でも通る（8.2 で変えていない振る舞いを留める試験）。
+
+### 8.3 本体 v3.0.0 に入った型注釈と pathlib に合わせたとき（2.0.0）
+
+51本×3回の測りのあと、本体 v3.0.0 に外部の PR #54（配布するスクリプトに型注釈を付け、パスの扱いを pathlib に移す）が入った（本体の SKILL.md と references は変わらない）。本体の markdown_visibility.py と yomiyasu_diff.py は、`from __future__ import annotations` と collections.abc・pathlib・typing の import を持つようになった。
+
+- 取り出す定義は、これまでどおり本体の字のまま（型注釈つき）にした。注釈を外して写すと、本体の文と字が違ってくるため。そのかわり、mini の自前の頭の文（part_head.py、check_head.py）の docstring のすぐあとに `from __future__ import annotations` を置き、本体と同じ collections.abc・pathlib・typing の import を足した。future import がないと、Python 3.9 では `str | None` のような注釈が定義の時に読まれて TypeError になる。tools/generate.py は、future import のある本体のファイルから文を取り出すスクリプトにこの import がなければ止まる（FUTURE。試験は test_stop の test_missing_future_import_stops）。試験用の見本の頭の文にも同じ future import を足した。
+- allowed_imports に __future__、pathlib、typing を足した。tools/limits.py の使わないモジュールから pathlib を外した（取り出す _load_list が、一覧のファイルを Path(…).open("rb") で読む）。そのかわり、pathlib の書き込みのメソッド（write_text、write_bytes、touch、mkdir、unlink、rmdir、rename、symlink_to、hardlink_to、chmod など）と、モジュールでないものの .open の書くモードを止めるようにした。
+- 閉包の名前は625個（vis 37、diff 588）。足されたのは型の注釈に使う TypedDict の MarkdownLine と MarkdownBlock。見直しの一覧は253件（中身の変わった名前247、足された名前2、見張り2、自前の文2）。見張りの diff と _rule_candidates は、注釈と docstring を除くと前と同じで、check-cli が写している手順は変えなくてよかった。625個のうち、注釈・docstring・assert のほかに中身が変わったのは18個で、どれも同じ働きの書き替え（match の結果を一時の変数に入れてから使う、:= の式、組の代入を分ける、_load_list のパスを Path で組む、_Sides の immutable を __init__ で作る）。働きが変わりうるのは analyze_markdown に足された current is not None の確かめだけで、前なら例外になった場合だけに当たる。
+- 大きさ: 注釈の字で取り出した文が増え、part_body_bytes を 84,000 から 87,000 に上げた（87,200 では mini_diff_2.py が 90,000 を超える）。4本は mini_check.py 87,997、mini_diff_1.py 87,244、mini_diff_2.py 89,898、mini_diff_3.py 89,348 バイトで、どれも 90,000 以下（mini_diff_2.py の残りは102バイト）。配るファイルは17個のまま。
+- parity: 本体の木（PR #54 のあと）で tests/test_parity.py の20件が Python 3.9.6 と 3.14.5 で通った。本体の試験は110本で、本文に「diff(」がある46本（1,506件の試験）から4,167件の入力が集まり、食い違い0、恐れ2,702件、20種類すべてが出た。本体の tests/corpus は48組のまま。
+- 測った153回のそれぞれの最後の mini_check の呼び出しを、作り直したスクリプトで同じ引数のまま動かすと、状態の行の base= の値のほかは153回とも記録と同じ出力になった。
+- Python の版による閉包の違い: Python 3.14 の symtable は、`from __future__ import annotations` のある注釈の名前を参照に数えない（3.9 は数える）。そのままでは、注釈にだけ出る MarkdownLine と MarkdownBlock が 3.9 では閉包に入り、3.14 では入らず、生成したものが Python の版で違った（3.14 の --check が見直しの一覧を出した）。tools/generate.py が注釈の式の名前を ast で拾って参照に足し（annotation_names）、名前の確かめ（undefined_globals）にも足すようにした。3.9 で作ったものは変わらず、3.14 でも同じバイトになった。試験は test_generate.AnnotationNamesTest。

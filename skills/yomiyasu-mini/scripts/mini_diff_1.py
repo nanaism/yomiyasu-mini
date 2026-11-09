@@ -1,7 +1,8 @@
-# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（e0177404840178cb6dfb648b19b9928380abd04a）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査の部品。本体の yomiyasu_diff.py と markdown_visibility.py の定義を、元の字のまま入れている。
 単独では使わない。同じフォルダの mini_check.py が読む。"""
+from __future__ import annotations
 import os
 import re
 import difflib
@@ -9,6 +10,9 @@ import unicodedata
 from array import array
 from bisect import bisect_left, bisect_right
 from collections import Counter, OrderedDict
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
+from pathlib import Path
+from typing import AbstractSet, Literal, NoReturn, Protocol, TypedDict
 
 
 def _mini_on_error(name, error):
@@ -58,7 +62,7 @@ def _mini_bind(name, names):
 
 __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
+SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
 
 _ASCII_PUNCT = set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
 _HTML_BLOCK_TAGS = set(('address article aside base basefont blockquote body caption center col colgroup '
@@ -83,19 +87,34 @@ _INLINE_EVENTS = re.compile(r'[\\`<\[\]hw]')
 _FENCE_OPEN = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
 _ATX_HEADING = re.compile(r'^ {0,3}#{1,6}(?:[ \t]+|$)')
 
-def unicode_whitespace(ch):
+class MarkdownLine(TypedDict):
+    line: int
+    raw: str
+    start: int
+    ending: str
+    content_start: int
+    content: str
+    quote_depth: int
+    list_item: bool
+    kind: str
+
+class MarkdownBlock(TypedDict):
+    kind: str
+    lines: list[MarkdownLine]
+
+def unicode_whitespace(ch: str) -> bool:
     if not ch: return True
     if len(ch) > 1:
         return all(unicode_whitespace(c) for c in ch)
     return ch in '\t\n\r\f' or unicodedata.category(ch) == 'Zs'
 
-def _escaped(text, position):
+def _escaped(text: str, position: int) -> bool:
     start = position
     while start > 0 and text[start - 1] == '\\':
         start -= 1
     return (position - start) % 2 == 1
 
-def _tag_space_end(text, start):
+def _tag_space_end(text: str, start: int) -> int:
     pos = start
     while pos < len(text) and text[pos] in ' \t': pos += 1
     if text.startswith('\r\n', pos): pos += 2
@@ -103,12 +122,12 @@ def _tag_space_end(text, start):
     while pos < len(text) and text[pos] in ' \t': pos += 1
     return pos
 
-def _terminator_positions(text):
+def _terminator_positions(text: str) -> dict[str, list[int]]:
     return {token: [match.start() for match in re.finditer(re.escape(token), text)]
             for token in ('-->', '?>', ']]>', '>')}
 
-def _tag_end(text, start, terminators=None):
-    def closed(token, begin):
+def _tag_end(text: str, start: int, terminators: dict[str, list[int]] | None = None) -> int | None:
+    def closed(token: str, begin: int) -> int | None:
         if terminators is None:
             end = text.find(token, begin)
         else:
@@ -155,7 +174,7 @@ def _tag_end(text, start, terminators=None):
             if pos == begin: return None
     return None
 
-def _link_end(text, opening):
+def _link_end(text: str, opening: int) -> int | None:
     pos = opening + 1
     while pos < len(text) and text[pos] in ' \t\n\r': pos += 1
     if pos >= len(text): return None
@@ -201,7 +220,7 @@ def _link_end(text, opening):
     while pos < len(text) and text[pos] in ' \t\n\r': pos += 1
     return pos + 1 if pos < len(text) and text[pos] == ')' else None
 
-def inline_protected_spans(text):
+def inline_protected_spans(text: str) -> list[tuple[int, int, str]]:
     runs = [(m.start(), m.end()) for m in re.finditer(r'`+', text)]
     by_width = {}
     for start, end in runs:
@@ -286,7 +305,7 @@ def inline_protected_spans(text):
         pos += 1
     return sorted(spans)
 
-def _columns(text):
+def _columns(text: str) -> int:
     columns = 0
     for ch in text:
         if ch == ' ': columns += 1
@@ -294,7 +313,7 @@ def _columns(text):
         else: break
     return columns
 
-def _containers(raw, allow_list=True):
+def _containers(raw: str, allow_list: bool = True) -> tuple[int, int, bool]:
     if (type(raw) is str and raw and raw[0] not in ' >'
             and (not allow_list or (_CONTAINER_MARKER is _CONTAINER_MARKER_DEFAULT
                                    and raw[0] not in '-+*' and not raw[0].isdigit()))):
@@ -319,7 +338,7 @@ def _containers(raw, allow_list=True):
         break
     return pos, quotes, list_item
 
-def _physical_lines(text):
+def _physical_lines(text: str) -> list[tuple[int, str, str]]:
     rows = []
     start = 0
     for ending in re.finditer(r'\r\n|\r|\n', text):
@@ -328,7 +347,7 @@ def _physical_lines(text):
     rows.append((start, text[start:], ''))
     return rows
 
-def _table_cells(content):
+def _table_cells(content: str) -> list[str]:
     stripped = content.strip(' \t')
     starts = [0]
     ends = []
@@ -343,36 +362,36 @@ def _table_cells(content):
     return cells
 
 class _RowCursor:
-    def __init__(self, lines, row, column=0):
+    def __init__(self, lines: list[str], row: int, column: int = 0) -> None:
         self.lines = lines
         self.row = row
         self.column = column
 
-    def char(self):
+    def char(self) -> str | None:
         line = self.lines[self.row]
         if self.column < len(line):
             return line[self.column]
         return '\n' if self.row + 1 < len(self.lines) else None
 
-    def following(self):
+    def following(self) -> str | None:
         line = self.lines[self.row]
         return line[self.column + 1] if self.column + 1 < len(line) else None
 
-    def advance(self):
+    def advance(self) -> None:
         if self.column < len(self.lines[self.row]):
             self.column += 1
         elif self.row + 1 < len(self.lines):
             self.row += 1
             self.column = 0
 
-    def escape(self):
+    def escape(self) -> bool:
         if self.char() == '\\' and self.following() in _ASCII_PUNCT:
             self.advance()
             self.advance()
             return True
         return False
 
-def _reference_gap(cursor):
+def _reference_gap(cursor: _RowCursor) -> bool:
     seen = False
     while cursor.char() in (' ', '\t'):
         cursor.advance()
@@ -384,7 +403,7 @@ def _reference_gap(cursor):
             cursor.advance()
     return seen
 
-def _reference_destination(cursor):
+def _reference_destination(cursor: _RowCursor) -> bool:
     if cursor.char() == '<':
         cursor.advance()
         while cursor.char() is not None:
@@ -399,8 +418,7 @@ def _reference_destination(cursor):
         return False
     count = 0
     depth = 0
-    while cursor.char() is not None and cursor.char() not in (' ', '\t', '\n'):
-        ch = cursor.char()
+    while (ch := cursor.char()) is not None and ch not in (' ', '\t', '\n'):
         if cursor.escape():
             count += 2
             continue
@@ -418,7 +436,7 @@ def _reference_destination(cursor):
         count += 1
     return count > 0 and depth == 0
 
-def _reference_title_end(cursor):
+def _reference_title_end(cursor: _RowCursor) -> int | None:
     opener = cursor.char()
     closer = ')' if opener == '(' else opener
     cursor.advance()
@@ -438,7 +456,7 @@ def _reference_title_end(cursor):
         cursor.advance()
     return None
 
-def reference_definition_end(lines, start, paragraph_context=False):
+def reference_definition_end(lines: list[str], start: int, paragraph_context: bool = False) -> int | None:
     if paragraph_context or not 0 <= start < len(lines):
         return None
     cursor = _RowCursor(lines, start)
@@ -451,8 +469,7 @@ def reference_definition_end(lines, start, paragraph_context=False):
     cursor.advance()
     label_length = 0
     meaningful = False
-    while cursor.char() is not None and cursor.char() != ']':
-        ch = cursor.char()
+    while (ch := cursor.char()) is not None and ch != ']':
         if cursor.escape():
             label_length += 2
             meaningful = True
@@ -485,11 +502,11 @@ def reference_definition_end(lines, start, paragraph_context=False):
     title_row = _reference_title_end(cursor)
     return destination_row if title_row is None and title_on_later_row else title_row
 
-def analyze_markdown(text, skip_frontmatter=True):
-    lines = []
-    blocks = []
+def analyze_markdown(text: str, skip_frontmatter: bool = True) -> dict:
+    lines: list[MarkdownLine] = []
+    blocks: list[MarkdownBlock] = []
     protected = []
-    current = None
+    current: MarkdownBlock | None = None
     fence = None
     html_until = None
     active_list_indent = 0
@@ -521,7 +538,7 @@ def analyze_markdown(text, skip_frontmatter=True):
                 active_list_indent = 0
         content = raw[prefix:]
         stripped = content.strip(' \t')
-        info = {'line': index + 1, 'raw': raw, 'start': start, 'ending': ending,
+        info: MarkdownLine = {'line': index + 1, 'raw': raw, 'start': start, 'ending': ending,
                 'content_start': start + prefix, 'content': content,
                 'quote_depth': depth, 'list_item': list_item, 'kind': 'paragraph'}
         if prefix:
@@ -580,10 +597,14 @@ def analyze_markdown(text, skip_frontmatter=True):
                 elif html_start.startswith('<![CDATA['): html_until = r'\]\]>'
                 elif re.match(r'<![A-Z]', html_start): html_until = '>'
                 elif re.match(r'<(?:script|pre|style|textarea)(?:[ \t>]|$)', html_start, re.I):
-                    tag = re.match(r'<([A-Za-z]+)', html_start).group(1)
+                    opening = re.match(r'<([A-Za-z]+)', html_start)
+                    assert opening is not None
+                    tag = opening.group(1)
                     html_until = '</' + tag + r'\s*>'
                 elif re.match(r'</?([A-Za-z][A-Za-z0-9-]*)(?:[ \t/>]|$)', html_start):
-                    tag = re.match(r'</?([A-Za-z][A-Za-z0-9-]*)', html_start).group(1).lower()
+                    opening = re.match(r'</?([A-Za-z][A-Za-z0-9-]*)', html_start)
+                    assert opening is not None
+                    tag = opening.group(1).lower()
                     if tag in _HTML_BLOCK_TAGS: html_until = 'blank'
                     elif (current is None or current['kind'] not in ('paragraph', 'list', 'quote')):
                         end = _tag_end(html_start, 0)
@@ -603,7 +624,7 @@ def analyze_markdown(text, skip_frontmatter=True):
             protected.append((start, start + len(raw) + len(ending), kind))
         continue_block = (current is not None and current['kind'] == kind
                           and kind not in ('heading', 'table', 'list'))
-        if continue_block and kind == 'quote' and current['lines'][0]['quote_depth'] != depth:
+        if continue_block and kind == 'quote' and current is not None and current['lines'][0]['quote_depth'] != depth:
             continue_block = False
         if kind == 'list' and current is not None and current['kind'] == 'list' and not _containers(raw)[2]:
             continue_block = True
@@ -613,8 +634,9 @@ def analyze_markdown(text, skip_frontmatter=True):
         if not continue_block:
             current = {'kind': info['kind'], 'lines': []}
             blocks.append(current)
+        assert current is not None
         current['lines'].append(info)
-    reference_blocks = []
+    reference_blocks: list[MarkdownBlock] = []
     for block in blocks:
         rows = block['lines']
         offset = 0
@@ -656,7 +678,7 @@ def analyze_markdown(text, skip_frontmatter=True):
             'protected_spans': ordered, 'mask_spans': merged,
             'mask_ends': [right for _, right in merged]}
 
-def decode_source(data):
+def decode_source(data: str | bytes | bytearray) -> tuple[str, dict]:
     if isinstance(data, str):
         text = data
     else:
@@ -691,7 +713,7 @@ DOC_TYPES = (
     ("script", "台詞・脚本", ("essay.md",)),
 )
 
-def _normalize_choice(option, value, rows):
+def _normalize_choice(option: str, value: object, rows: Sequence[tuple]) -> str | None:
     if value is None:
         return None
     normalized = unicodedata.normalize("NFKC", str(value)).strip().lower()
@@ -702,7 +724,7 @@ def _normalize_choice(option, value, rows):
     raise ValueError("{} に使えない値です: {}。使えるのは {}です。".format(
         option, shown, "、".join("{}（{}）".format(row[0], row[1]) for row in rows)))
 
-def normalize_doc_type(value):
+def normalize_doc_type(value: object) -> str | None:
     return _normalize_choice("--doc-type", value, DOC_TYPES)
 
 _END = r"(?=[。、！!？?よねがけのかし]|です|$)"
@@ -734,7 +756,7 @@ _MATCH_ROLLING_MIN = 256
 _ROLLING_MOD = (1 << 61) - 1
 _ROLLING_BASE = 1000000007
 
-def _common_prefix_len(a, i, b, j, limit):
+def _common_prefix_len(a: str, i: int, b: str, j: int, limit: int) -> int:
     if limit <= 0:
         return 0
     if a[i:i + limit] == b[j:j + limit]:
@@ -754,7 +776,7 @@ def _common_prefix_len(a, i, b, j, limit):
             high = middle
     return low
 
-def _common_suffix_len(a, i, b, j, limit):
+def _common_suffix_len(a: str, i: int, b: str, j: int, limit: int) -> int:
     if limit <= 0:
         return 0
     if a[i - limit:i] == b[j - limit:j]:
@@ -774,7 +796,7 @@ def _common_suffix_len(a, i, b, j, limit):
             high = middle
     return low
 
-def _automaton_longest(a, alo, ahi, b, blo, bhi, cap):
+def _automaton_longest(a: str, alo: int, ahi: int, b: str, blo: int, bhi: int, cap: int) -> difflib.Match:
     link = [-1]
     length = [0]
     trans = [{}]
@@ -828,13 +850,13 @@ def _automaton_longest(a, alo, ahi, b, blo, bhi, cap):
         return difflib.Match(alo, blo, 0)
     return difflib.Match(best_end - best + 1, first[best_state] - best + 1, best)
 
-def _gram_index(b, q):
+def _gram_index(b: str, q: int) -> tuple:
     shift = len(b).bit_length()
     keep = (1 << (63 - shift)) - 1
     keys = sorted([((hash(b[j:j + q]) & keep) << shift) | j for j in range(len(b) - q + 1)])
     return array("q", keys), shift, keep, (1 << shift) - 1
 
-def _rolling_hashes(codes, size):
+def _rolling_hashes(codes: list, size: int) -> Iterator[int]:
     if size <= 0 or len(codes) < size:
         return
     mod, base = _ROLLING_MOD, _ROLLING_BASE
@@ -849,22 +871,29 @@ def _rolling_hashes(codes, size):
 
 class _ExactSequenceMatcher(difflib.SequenceMatcher):
 
-    def set_seq1(self, a):
+    a: Sequence[str]
+    b: Sequence[str]
+    isjunk: Callable[[str], object] | None
+    bjunk: set[str]
+    bpopular: set[str]
+    b2j: dict[str, list[int]]
+
+    def set_seq1(self, a: Sequence[str]) -> None:
         if a is not self.__dict__.get("a"):
             self.__dict__.pop("_collision_rate", None)
         difflib.SequenceMatcher.set_seq1(self, a)
 
-    def set_seq2(self, b):
+    def set_seq2(self, b: Sequence[str]) -> None:
         if b is not self.__dict__.get("b"):
             for key in ("_collision_rate", "_seed_indexes", "_probe_indexes"):
                 self.__dict__.pop(key, None)
         difflib.SequenceMatcher.set_seq2(self, b)
 
-    def _fast(self):
+    def _fast(self) -> bool:
         return (self.isjunk is None and not self.bjunk and not self.bpopular
                 and type(self.a) is str and type(self.b) is str)
 
-    def get_matching_blocks(self):
+    def get_matching_blocks(self) -> list[difflib.Match]:
         if self.matching_blocks is not None:
             return self.matching_blocks
         if not self._fast():
@@ -897,7 +926,7 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
         self.matching_blocks = list(map(difflib.Match._make, non_adjacent))
         return self.matching_blocks
 
-    def find_longest_match(self, alo=0, ahi=None, blo=0, bhi=None):
+    def find_longest_match(self, alo: int = 0, ahi: int | None = None, blo: int = 0, bhi: int | None = None) -> difflib.Match:
         ahi = len(self.a) if ahi is None else ahi
         bhi = len(self.b) if bhi is None else bhi
         if not (self._fast() and type(alo) is int and type(ahi) is int and type(blo) is int and type(bhi) is int
@@ -905,8 +934,9 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
             return difflib.SequenceMatcher.find_longest_match(self, alo, ahi, blo, bhi)
         return self._longest(alo, ahi, blo, bhi, min(ahi - alo, bhi - blo))
 
-    def _longest(self, alo, ahi, blo, bhi, bound):
+    def _longest(self, alo: int, ahi: int, blo: int, bhi: int, bound: int) -> difflib.Match:
         a, b = self.a, self.b
+        assert isinstance(a, str) and isinstance(b, str)
         la, lb = ahi - alo, bhi - blo
         cap = min(bound, la, lb)
         if cap <= 0:
@@ -945,7 +975,7 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
             return _automaton_longest(a, alo, ahi, b, blo, bhi, cap)
         return self._bisect_length(alo, ahi, blo, bhi, cap)
 
-    def _bisect_length(self, alo, ahi, blo, bhi, cap):
+    def _bisect_length(self, alo: int, ahi: int, blo: int, bhi: int, cap: int) -> difflib.Match:
         low, high, found = 0, cap, None
         codes = []
         while low < high:
@@ -957,8 +987,9 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
                 low, found = middle, match
         return found if found is not None else difflib.Match(alo, blo, 0)
 
-    def _first_of_length(self, alo, ahi, blo, bhi, size, codes):
+    def _first_of_length(self, alo: int, ahi: int, blo: int, bhi: int, size: int, codes: list) -> difflib.Match | None:
         a, b = self.a, self.b
+        assert isinstance(a, str) and isinstance(b, str)
         if size < _MATCH_ROLLING_MIN:
             seen = {hash(b[j:j + size]) for j in range(blo, bhi - size + 1)}
             for i in range(alo, ahi - size + 1):
@@ -988,8 +1019,9 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
                 return difflib.Match(i, j, size)
         return None
 
-    def _probe(self, alo, ahi, blo, bhi, size):
+    def _probe(self, alo: int, ahi: int, blo: int, bhi: int, size: int) -> difflib.Match | None:
         a, b = self.a, self.b
+        assert isinstance(a, str) and isinstance(b, str)
         if bhi - blo <= _MATCH_WHOLE_INDEX_MIN:
             first = {}
             for j in range(bhi - size, blo - 1, -1):
@@ -1024,8 +1056,9 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
                 p += 1
         return None
 
-    def _probe_local(self, alo, ahi, blo, bhi, size):
+    def _probe_local(self, alo: int, ahi: int, blo: int, bhi: int, size: int) -> difflib.Match | None:
         a, b = self.a, self.b
+        assert isinstance(a, str) and isinstance(b, str)
         if bhi - blo <= ahi - alo:
             first = {}
             for j in range(bhi - size, blo - 1, -1):
@@ -1049,8 +1082,9 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
                     break
         return None if best is None else difflib.Match(best[0], best[1], size)
 
-    def _seeded(self, alo, ahi, blo, bhi, length, cap, budget):
+    def _seeded(self, alo: int, ahi: int, blo: int, bhi: int, length: int, cap: int, budget: int) -> difflib.Match | None | Literal[False]:
         a, b = self.a, self.b
+        assert isinstance(a, str) and isinstance(b, str)
         q = _MATCH_SEED_LONG if length >= 2 * _MATCH_SEED_LONG else _MATCH_SEED_SHORT
         indexes = self.__dict__.setdefault("_seed_indexes", {})
         index = indexes.get(q)
@@ -1087,8 +1121,9 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
             return False
         return difflib.Match(best[1], best[2], -best[0])
 
-    def _extend_seeds(self, seeds, alo, ahi, blo, bhi, q, length, cap):
+    def _extend_seeds(self, seeds: Sequence, alo: int, ahi: int, blo: int, bhi: int, q: int, length: int, cap: int) -> tuple[int, int, int] | None:
         a, b = self.a, self.b
+        assert isinstance(a, str) and isinstance(b, str)
         best = None
         for t, u in seeds:
             back = _common_suffix_len(a, t, b, u, min(t - alo, u - blo, cap - q))
@@ -1099,7 +1134,7 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
                     best = candidate
         return best
 
-    def _collision(self):
+    def _collision(self) -> float:
         rate = self.__dict__.get("_collision_rate")
         if rate is None:
             count_a, count_b = Counter(self.a), Counter(self.b)
@@ -1107,7 +1142,7 @@ class _ExactSequenceMatcher(difflib.SequenceMatcher):
             rate = self._collision_rate = same / float(max(1, len(self.a) * len(self.b)))
         return rate
 
-    def _dp(self, alo, ahi, blo, bhi):
+    def _dp(self, alo: int, ahi: int, blo: int, bhi: int) -> difflib.Match:
         a, b2j = self.a, self.b2j
         besti, bestj, bestsize = alo, blo, 0
         j2len = {}
@@ -1137,28 +1172,30 @@ _ATX = re.compile(r"^( {0,3})(#{1,6})((?:[ \t].*)?)$")
 
 _LIMIT_NAMES = ("long_fragment", "too_large", "budget")
 
-def _split_lines(text):
+def _split_lines(text: str) -> list:
     lines = text.split("\n")
     if text.endswith("\n"):
         lines.pop()
     return lines
 
-def _line_starts(lines):
+def _line_starts(lines: Sequence[str]) -> list:
     starts, position = [], 0
     for line in lines:
         starts.append(position)
         position += len(line) + 1
     return starts
 
-def _is_blank(line):
+def _is_blank(line: str) -> bool:
     return not line.strip()
 
-def _analyze(text):
+def _analyze(text: str) -> dict:
     analysis = analyze_markdown(text.replace("\r", " ") if "\r" in text else text)
     spans, changed = [], False
     for left, right, kind in analysis["protected_spans"]:
         if kind == "bare_url":
-            end = _URL_CHARS.match(text, left).end()
+            matched_url = _URL_CHARS.match(text, left)
+            assert matched_url is not None
+            end = matched_url.end()
             if left < end < right:
                 right, changed = end, True
         spans.append((left, right, kind))
@@ -1169,7 +1206,7 @@ def _analyze(text):
 
 _URL_CHARS = re.compile(r"[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]*")
 
-def _align(old, new, similar=False):
+def _align(old: Sequence[str], new: Sequence[str], similar: bool = False) -> list:
     pairs = []
     _align_range(old, new, 0, len(old), 0, len(new), similar, pairs, 0)
     return pairs
@@ -1178,7 +1215,7 @@ _SMALL_GAP = 400
 _GAP_WINDOW = 8
 _ALIGN_DEPTH = 64
 
-def _align_range(old, new, i1, i2, j1, j2, similar, out, depth):
+def _align_range(old: Sequence[str], new: Sequence[str], i1: int, i2: int, j1: int, j2: int, similar: bool, out: list, depth: int) -> None:
     while i1 < i2 and j1 < j2 and old[i1] == new[j1]:
         out.append((i1, j1, True))
         i1, j1 = i1 + 1, j1 + 1
@@ -1199,7 +1236,7 @@ def _align_range(old, new, i1, i2, j1, j2, similar, out, depth):
             out.extend(_fill_gap(old, new, i1, i2, j1, j2, similar))
     out.extend(reversed(tail))
 
-def _unique_anchors(old, new, i1, i2, j1, j2):
+def _unique_anchors(old: Sequence[str], new: Sequence[str], i1: int, i2: int, j1: int, j2: int) -> list:
     count_old = Counter(old[i1:i2])
     count_new = Counter(new[j1:j2])
     where = {}
@@ -1226,7 +1263,7 @@ def _unique_anchors(old, new, i1, i2, j1, j2):
         index = previous[index]
     return chain[::-1]
 
-def _fill_gap(old, new, i1, i2, j1, j2, similar):
+def _fill_gap(old: Sequence[str], new: Sequence[str], i1: int, i2: int, j1: int, j2: int, similar: bool) -> list:
     if i1 >= i2 or j1 >= j2:
         return []
     found = []
@@ -1266,7 +1303,7 @@ def _fill_gap(old, new, i1, i2, j1, j2, similar):
         previous_i, previous_j = i + 1, j + 1
     return pairs
 
-def _common_affix(a, b):
+def _common_affix(a: str, b: str) -> tuple:
     limit = min(len(a), len(b))
     low, high = 0, limit
     while low < high:
@@ -1285,13 +1322,13 @@ def _common_affix(a, b):
             high = middle - 1
     return head, low
 
-def _affix_ratio(a, b):
+def _affix_ratio(a: str, b: str) -> float:
     if not a and not b:
         return 1.0
     head, tail = _common_affix(a, b)
     return 2.0 * (head + tail) / (len(a) + len(b))
 
-def _pair_similar(old, new, i1, i2, j1, j2):
+def _pair_similar(old: Sequence[str], new: Sequence[str], i1: int, i2: int, j1: int, j2: int) -> list:
     pairs = []
     start = j1
     matcher = difflib.SequenceMatcher(None, "", "", autojunk=False)
@@ -1319,7 +1356,7 @@ def _pair_similar(old, new, i1, i2, j1, j2):
             start = best + 1
     return pairs
 
-def _opcodes(pairs, n, m):
+def _opcodes(pairs: list, n: int, m: int) -> list:
     blocks = []
     i = j = 0
     for x, y, _ in pairs + [(n, m, True)]:
@@ -1329,7 +1366,7 @@ def _opcodes(pairs, n, m):
         i, j = x + 1, y + 1
     return blocks
 
-def _merge_segments(segments):
+def _merge_segments(segments: Sequence) -> list:
     merged = []
     for tag, text in segments:
         if not text:
@@ -1340,7 +1377,7 @@ def _merge_segments(segments):
             merged.append([tag, [text]])
     return [[tag, parts[0] if len(parts) == 1 else "".join(parts)] for tag, parts in merged]
 
-def _char_segments(a, b):
+def _char_segments(a: str, b: str) -> list:
     limit = min(len(a), len(b))
     head = 0
     while head < limit and a[head] == b[head]:
@@ -1363,17 +1400,19 @@ def _char_segments(a, b):
     segments.append(["=", a[len(a) - tail:]])
     return _merge_segments(segments)
 
-def _fragments(text):
+def _fragments(text: str) -> list:
     pieces, position, size = [], 0, len(text)
     while position < size:
-        end = _FRAGMENT.match(text, position).end()
+        fragment = _FRAGMENT.match(text, position)
+        assert fragment is not None
+        end = fragment.end()
         if end == position:
             end = position + 1
         pieces.append(text[position:end])
         position = end
     return pieces
 
-def _plan_segments(a, b):
+def _plan_segments(a: str, b: str) -> tuple[int, Callable[[], list], bool]:
     if len(a) <= _BLOCK_ALIGN_LIMIT and len(b) <= _BLOCK_ALIGN_LIMIT:
         return len(a) + len(b), lambda: _char_segments(a, b), False
     old, new = _fragments(a), _fragments(b)
@@ -1387,7 +1426,7 @@ def _plan_segments(a, b):
         else:
             cost += len(old[i]) + len(new[j])
 
-    def build():
+    def build() -> list:
         segments = []
         i = j = 0
         for x, y, same in pairs + [(len(old), len(new), None)]:
@@ -1409,7 +1448,7 @@ def _plan_segments(a, b):
         return _merge_segments(segments)
     return cost, build, long_fragment
 
-def _kinds(analysis, first, last):
+def _kinds(analysis: dict, first: int, last: int) -> list[str]:
     kinds = []
     rows = analysis["lines"]
     for index in range(first, last):
@@ -1422,39 +1461,44 @@ def _kinds(analysis, first, last):
 
 class _Sides:
 
-    def __init__(self, orig, rw):
+    def __init__(self, orig: str, rw: str) -> None:
         self.texts = (orig, rw)
         self.lines = (_split_lines(orig), _split_lines(rw))
         self.starts = (_line_starts(self.lines[0]), _line_starts(self.lines[1]))
         self.analyses = (_analyze(orig), _analyze(rw))
-        self._normalized = [None, None]
-        self._numbers = [None, None]
+        self._normalized: list[list[str] | None] = [None, None]
+        self._numbers: list[tuple[list[_Number],list[int]] | None] = [None, None]
         self.quiet_marks = []
+        self.immutable: dict = {}
 
-    def line_of(self, side, position):
+    def line_of(self, side: int, position: int) -> int:
         return max(1, bisect_right(self.starts[side], position))
 
-    def normalized_lines(self, side):
+    def normalized_lines(self, side: int) -> list[str]:
         if self._normalized[side] is None:
             self._normalized[side] = [normalize(line) for line in self.lines[side]]
-        return self._normalized[side]
+        result = self._normalized[side]
+        assert result is not None
+        return result
 
-    def numbers(self, side):
+    def numbers(self, side: int) -> tuple[list[_Number], list[int]]:
         if self._numbers[side] is None:
             found = _find_numbers(self.texts[side], self.analyses[side])
             self._numbers[side] = (found, [number.start for number in found])
-        return self._numbers[side]
+        result = self._numbers[side]
+        assert result is not None
+        return result
 
-    def all_keys(self, side):
+    def all_keys(self, side: int) -> _KeySet:
         cache = self.__dict__.setdefault("_all_keys", {})
         if side not in cache:
             cache[side] = _KeySet(_find_numbers(self.texts[side], self.analyses[side], ()))
         return cache[side]
 
-def full_diff(orig, rw, encoding_notes=None):
+def full_diff(orig: str, rw: str, encoding_notes: Sequence[dict] | None = None) -> dict:
     return _build_full_diff(orig, rw, encoding_notes)[0]
 
-def _build_full_diff(orig, rw, encoding_notes):
+def _build_full_diff(orig: str, rw: str, encoding_notes: Sequence[dict] | None) -> tuple:
     sides = _Sides(orig, rw)
     old_lines, new_lines = sides.lines
     limits = set()
@@ -1488,7 +1532,7 @@ def _build_full_diff(orig, rw, encoding_notes):
     }
     return full, sides
 
-def _make_hunk(index, tag, i1, i2, j1, j2, sides):
+def _make_hunk(index: int, tag: dict, i1: int, i2: int, j1: int, j2: int, sides: _Sides) -> dict:
     old_part, new_part = sides.lines[0][i1:i2], sides.lines[1][j1:j2]
     old_blocks, new_blocks = _kinds(sides.analyses[0], i1, i2), _kinds(sides.analyses[1], j1, j2)
     whitespace_only = _SPACES.sub("", "\n".join(old_part)) == _SPACES.sub("", "\n".join(new_part))
@@ -1507,7 +1551,7 @@ def _make_hunk(index, tag, i1, i2, j1, j2, sides):
             "old_lines": old_part, "new_lines": new_part,
             "segments": None, "segments_omitted": None}
 
-def _mark_moved(hunks):
+def _mark_moved(hunks: list[dict]) -> None:
     added = {}
     for hunk in hunks:
         for offset, line in enumerate(hunk["new_lines"]):
@@ -1539,14 +1583,14 @@ _NO_SENTENCE_KINDS = ("code", "frontmatter", "html_block")
 class _Sentence(tuple):
     __slots__ = ()
 
-    def __new__(cls, text, line, start):
+    def __new__(cls: type[_Sentence], text: str, line: int, start: int) -> _Sentence:
         return tuple.__new__(cls, (text, line, start))
 
     text = property(lambda self: self[0])
     line = property(lambda self: self[1])
     start = property(lambda self: self[2])
 
-def _line_sentences(sides, side, first, last):
+def _line_sentences(sides: _Sides, side: int, first: int, last: int) -> list[_Sentence]:
     sentences = []
     rows = sides.analyses[side]["lines"]
     for index in range(first, last):
@@ -1566,7 +1610,7 @@ def _line_sentences(sides, side, first, last):
                 sentences.append(_Sentence(text, index + 1, sides.starts[side][index] + start))
     return sentences
 
-def _sentence_pairs(sides, full):
+def _sentence_pairs(sides: _Sides, full: dict) -> list:
     groups = []
     hunks = full["hunks"]
     index = 0
@@ -1591,7 +1635,7 @@ def _sentence_pairs(sides, full):
         index += len(run)
     return groups
 
-def _hunk_group(sides, hunk):
+def _hunk_group(sides: _Sides, hunk: dict) -> dict:
     old = _line_sentences(sides, 0, hunk["old_start"] - 1, hunk["old_end"])
     new = _line_sentences(sides, 1, hunk["new_start"] - 1, hunk["new_end"])
     pairs = []
@@ -1603,14 +1647,14 @@ def _hunk_group(sides, hunk):
             pairs = [(i, j) for i, j, _ in _align([s.text for s in old], [s.text for s in new], similar=True)]
     return {"hunk": hunk, "old": old, "new": new, "pairs": pairs}
 
-def _blank_between(sides, first, second):
+def _blank_between(sides: _Sides, first: dict, second: dict) -> bool:
     for side, end_key, start_key in ((0, "old_end", "old_start"), (1, "new_end", "new_start")):
         for line in sides.lines[side][first[end_key]:second[start_key] - 1]:
             if not _is_blank(line):
                 return False
     return True
 
-def _run_shifted(sides, run):
+def _run_shifted(sides: _Sides, run: list[dict]) -> bool:
     differs = False
     replaced = 0
     for hunk in run:
@@ -1621,7 +1665,7 @@ def _run_shifted(sides, run):
             replaced += 1
     return differs and replaced >= 2
 
-def _paragraph_count(lines):
+def _paragraph_count(lines: Sequence[str]) -> int:
     count, inside = 0, False
     for line in lines:
         blank = _is_blank(line)
@@ -1645,7 +1689,7 @@ _UNITS = ("週間", "時間", "か月", "ヶ月", "カ月", "ヵ月", "TB", "GB"
 
 _UNIT_NOT_BEFORE = {"階": "層", "条": "件"}
 
-def _unit_pattern(units):
+def _unit_pattern(units: Sequence[str]) -> str:
     return "|".join(re.escape(unit) + ("(?!" + _UNIT_NOT_BEFORE[unit] + ")" if unit in _UNIT_NOT_BEFORE else "")
                     for unit in sorted(units, key=len, reverse=True))
 
@@ -1750,14 +1794,14 @@ _LIST_NUMBER = re.compile(r"^[ \t]*(?:>[ \t]*)*(?:[0-9]{1,9}[.)](?=[ \t]|$)|\([0
 _NUMBER_MASKED = ("code", "inline_code", "autolink", "bare_url", "link_destination", "frontmatter", "html_block",
                   "html_token", "reference_definition", "image")
 
-def _image_path_start(text, left, right):
+def _image_path_start(text: str, left: int, right: int) -> int:
     middle = text.find("](", left, right)
     return right if middle < 0 else middle + 2
 
 class _Number(tuple):
     __slots__ = ()
 
-    def __new__(cls, start, end, value, unit, notation=None, weak=False, cluster=None):
+    def __new__(cls: type[_Number], start: int, end: int, value: str, unit: str, notation: tuple | None = None, weak: str | bool = False, cluster: tuple | None = None) -> _Number:
         return tuple.__new__(cls, (start, end, value, unit, notation, weak, cluster))
 
     start = property(lambda self: self[0])
@@ -1769,12 +1813,12 @@ class _Number(tuple):
     weak = property(lambda self: self[5])
     cluster = property(lambda self: self[6])
 
-def _plain_number(digits):
+def _plain_number(digits: str) -> str:
     whole, dot, fraction = digits.partition(".")
     whole = whole.lstrip("0") or "0"
     return whole + dot + fraction
 
-def _kanji_value(text):
+def _kanji_value(text: str) -> int | None:
     if not any(ch in _KANJI_UNITS for ch in text):
         return int("".join(str(_KANJI_DIGITS[ch]) for ch in text))
     total, current, last = 0, None, 10000
@@ -1791,7 +1835,7 @@ def _kanji_value(text):
             current = _KANJI_DIGITS[ch]
     return total + (current or 0)
 
-def _number_mask(text, analysis, masked_kinds=_NUMBER_MASKED):
+def _number_mask(text: str, analysis: dict, masked_kinds: Collection[str] = _NUMBER_MASKED) -> str:
     chars = list(text.translate(_HALF_WIDTH))
     for left, right, kind in analysis["protected_spans"]:
         if kind == "image" and kind in masked_kinds:
@@ -1804,7 +1848,7 @@ def _number_mask(text, analysis, masked_kinds=_NUMBER_MASKED):
     masked = "".join(chars)
     return _LIST_NUMBER.sub(lambda match: " " * len(match.group(0)), masked)
 
-def _find_numbers(text, analysis, masked_kinds=_NUMBER_MASKED, unit_pattern=_UNIT):
+def _find_numbers(text: str, analysis: dict, masked_kinds: Collection[str] = _NUMBER_MASKED, unit_pattern: re.Pattern[str] = _UNIT) -> list[_Number]:
     masked = _number_mask(text, analysis, masked_kinds)
     found = []
     taken = []
@@ -1871,7 +1915,7 @@ def _find_numbers(text, analysis, masked_kinds=_NUMBER_MASKED, unit_pattern=_UNI
     found.sort(key=lambda number: (number.start, number.end))
     return _with_notation(masked, found)
 
-def _kana_number_ok(text, match):
+def _kana_number_ok(text: str, match: re.Match[str]) -> bool:
     word, end = match.group(0), match.end()
     strict = word in _KANA_NUMBER_STRICT
     if strict and match.start():
@@ -1890,7 +1934,7 @@ def _kana_number_ok(text, match):
         return False
     return not strict or text.startswith(_KANA_NUMBER_NEXT_STRICT, end)
 
-def _kanji_head_ok(kanji_text, head, taken, found):
+def _kanji_head_ok(kanji_text: str, head: re.Match[str], taken: Sequence[tuple[int, int]], found: Sequence) -> bool:
     start = head.start(1)
     if not _kanji_before_ok(kanji_text, start):
         return False
@@ -1900,7 +1944,7 @@ def _kanji_head_ok(kanji_text, head, taken, found):
         return False
     return _kanji_value(head.group(1)) is not None
 
-def _kanji_before_ok(kanji_text, start):
+def _kanji_before_ok(kanji_text: str, start: int) -> bool:
     before = kanji_text[start - 1] if start else ""
     if not before or not _KANJI.match(before) or before in _KANJI_BEFORE:
         return True
@@ -1908,14 +1952,14 @@ def _kanji_before_ok(kanji_text, start):
         return True
     return _KANJI_CHAIN.search(kanji_text, max(0, start - _KANJI_CHAIN_REACH), start) is not None
 
-def _whole_period(kanji_text, start, counter):
+def _whole_period(kanji_text: str, start: int, counter: str) -> bool:
     if not start or counter not in _SAME_PERIOD.get(kanji_text[start - 1], ()):
         return False
     if kanji_text[max(0, start - 2):start] in _WHOLE_PERIOD_WORDS:
         return True
     return counter in ("日", "年") and (start < 2 or not _KANJI.match(kanji_text[start - 2]))
 
-def _kanji_excluded(match):
+def _kanji_excluded(match: re.Match[str]) -> str:
     text = match.group(0)
     if text == "十分":
         start = match.start()
@@ -1940,10 +1984,10 @@ def _kanji_excluded(match):
         return text
     return "＃" * len(text)
 
-def _hour_word_before(text, start):
+def _hour_word_before(text: str, start: int) -> bool:
     return text[max(0, start - 2):start] in _TIME_OF_DAY_WORDS or (start > 0 and text[start - 1] in _TIME_OF_DAY_CHARS)
 
-def _join_kind(between):
+def _join_kind(between: str) -> str:
     if not between:
         return "adjacent"
     if _JOIN_RANGE.search(between):
@@ -1954,7 +1998,7 @@ def _join_kind(between):
         return "slash"
     return "dash"
 
-def _with_notation(masked, found):
+def _with_notation(masked: str, found: list[_Number]) -> list[_Number]:
     groups = list(range(len(found)))
     joins = {}
     for index in range(1, len(found)):
@@ -1994,10 +2038,10 @@ def _with_notation(masked, found):
 
 class _KeySet(object):
 
-    def __init__(self, numbers):
+    def __init__(self, numbers: Sequence[_Number]) -> None:
         self.keys = set()
         self.units = {}
-        self.clusters = {}
+        self.clusters: dict = {}
         for number in numbers:
             self.keys.add(number.key)
             self.units.setdefault(number.value, set()).add(number.unit)

@@ -1,14 +1,15 @@
-# yomiyasu-mini 1.0.0。nanaism/yomiyasu v3.0.0（e0177404840178cb6dfb648b19b9928380abd04a）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 1.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """試験用の部品。mini_check.py から読む。"""
+from __future__ import annotations
 
 __version__ = "1.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
+SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
 
 import re
 
-def decode_source(data):
+def decode_source(data: str | bytes | bytearray) -> tuple[str, dict]:
     if isinstance(data, str):
         text = data
     else:

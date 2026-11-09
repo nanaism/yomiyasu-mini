@@ -59,9 +59,14 @@ WINDOWS_RESERVED_NAMES = (("AUX", "CON", "NUL", "PRN") + tuple("COM{}".format(i)
 ALLOWED_EXTENSIONS = (".csv", ".json", ".md", ".py", ".txt", ".yaml")
 FILE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-# スクリプトで使わないモジュール（ネットワーク、別のプロセス、ファイルを書く道具）
-FORBIDDEN_IMPORTS = ("asyncio", "ctypes", "ftplib", "http", "multiprocessing", "pathlib", "pty", "shutil", "smtplib",
+# スクリプトで使わないモジュール（ネットワーク、別のプロセス、ファイルを書く道具）。pathlib は、本体 v3.0.0 の取り出す定義が
+# ファイルを読むのに使うので通し（Path(…).open("rb")）、書き込みのメソッドを forbidden_calls で止める
+FORBIDDEN_IMPORTS = ("asyncio", "ctypes", "ftplib", "http", "multiprocessing", "pty", "shutil", "smtplib",
                      "socket", "ssl", "subprocess", "tempfile", "urllib", "xmlrpc")
+# pathlib.Path の、ファイルを書く・消す・名前を変えるメソッド（どの式の属性でも挙げる。型は見ない）。replace は str.replace と
+# 見分けられないので挙げない
+PATH_WRITE_METHODS = ("chmod", "hardlink_to", "lchmod", "link_to", "mkdir", "rename", "rmdir", "symlink_to", "touch",
+                      "unlink", "write_bytes", "write_text")
 # スクリプトで使わない os の関数（ファイルを書く・消す・名前を変える、別のプロセスを動かす、作業フォルダを変える）。
 # exec と spawn で始まる名前も使わない。open() は読むだけのモード（"r"、"rb" など）にする。
 FORBIDDEN_OS_NAMES = ("chdir", "chflags", "chmod", "chown", "chroot", "copy_file_range", "fchdir", "fchmod", "fchown",
@@ -194,11 +199,13 @@ def _forbidden_os_name(attr):
     return attr in FORBIDDEN_OS_NAMES or attr.startswith(FORBIDDEN_OS_PREFIXES)
 
 
-def _open_mode(call):
-    """open(...) のモードの文字列。書いていなければ "r"、文字列の定数でないか、* や ** で渡していれば None。"""
+def _open_mode(call, first=False):
+    """open(...) のモードの文字列。書いていなければ "r"、文字列の定数でないか、* や ** で渡していれば None。
+    first なら1つ目の引数がモード（Path.open）、そうでなければ2つ目（open、io.open）。"""
     if any(isinstance(a, ast.Starred) for a in call.args) or any(k.arg is None for k in call.keywords):
         return None
-    node = call.args[1] if len(call.args) > 1 else next((k.value for k in call.keywords if k.arg == "mode"), None)
+    at = 0 if first else 1
+    node = call.args[at] if len(call.args) > at else next((k.value for k in call.keywords if k.arg == "mode"), None)
     if node is None:
         return "r"
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
@@ -267,6 +274,13 @@ def forbidden_calls(tree):
                 mode = _open_mode(node)
                 if mode is None or any(c in mode for c in "wax+"):
                     found.append((node.lineno, "open（モードが定数でない）" if mode is None else "open（モード {}）".format(mode)))
+            elif isinstance(func, ast.Attribute) and func.attr in PATH_WRITE_METHODS and not _is_os(func.value, os_names):
+                found.append((node.lineno, ".{}()".format(func.attr)))
+            elif isinstance(func, ast.Attribute) and func.attr == "open" and not _is_os(func.value, os_names):
+                # Path(…).open(mode) など、モジュールでないものの open。モードは1つ目の引数か mode=
+                mode = _open_mode(node, first=True)
+                if mode is None or any(c in mode for c in "wax+"):
+                    found.append((node.lineno, ".open（モードが定数でない）" if mode is None else ".open（モード {}）".format(mode)))
     return sorted(found)
 
 

@@ -154,7 +154,7 @@ mini の3件を1件ずつ読みました。1件は「1メソッド」を「1つ�
 | 検査 | 意味が変わる恐れ（本体の diff と同じ結果） | lint（AIらしい言い回しの候補）、diff、最終稿の照合と記録 |
 | 状態の行 | `yomiyasu-mini-check: ran …` | `yomiyasu-check: executed …` |
 
-mini の検査は、本体の diff が出す意味が変わる恐れ（`meaning_risks`）を、本体と同じ結果で出します。本体の `tests/corpus/` の48組と、本体の試験から集めた4,166の入力で、本体 v3.0.0 の `yomiyasu_diff.py` と同じ結果になることを試験で確かめています。
+mini の検査は、本体の diff が出す意味が変わる恐れ（`meaning_risks`）を、本体と同じ結果で出します。本体の `tests/corpus/` の48組と、本体の試験から集めた4,167の入力で、本体 v3.0.0 の `yomiyasu_diff.py` と同じ結果になることを試験で確かめています。
 
 mini には lint がありません。AIらしい言い回しや直訳語と、プロジェクトの語の一覧（`.yomiyasu-words/` の `flag.txt` と `flag-patterns.txt`）の語が残っていないかは、モデルが文を読んで確かめるように SKILL.md で決めています（`allow.txt` の語は直しません）。本体の check の実行の記録（run と verify）もないので、mini の状態の行は本体と別の形にしています。
 

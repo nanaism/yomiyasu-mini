@@ -1,7 +1,8 @@
-# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（e0177404840178cb6dfb648b19b9928380abd04a）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査の部品。本体の yomiyasu_diff.py と markdown_visibility.py の定義を、元の字のまま入れている。
 単独では使わない。同じフォルダの mini_check.py が読む。"""
+from __future__ import annotations
 import os
 import re
 import difflib
@@ -9,6 +10,9 @@ import unicodedata
 from array import array
 from bisect import bisect_left, bisect_right
 from collections import Counter, OrderedDict
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
+from pathlib import Path
+from typing import AbstractSet, Literal, NoReturn, Protocol, TypedDict
 
 
 def _mini_on_error(name, error):
@@ -58,10 +62,10 @@ def _mini_bind(name, names):
 
 __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
+SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
 
-_mini_bind("mini_diff_1", "_line_sentences normalize")
-_mini_bind("mini_diff_2", "CONTRAST_WEIGHTS TYPE_MARKERS _Body _CONTRAST _CONTRAST_SKIP_KINDS _K _KATAKANA_HEAD _LATIN_HEAD _Masker _OKURI_TAIL _STIFF_KANJI _TOKEN _ZU_MARK _bigrams _group_index _is_question _is_token _mark_positions _negation_marks _negative_zu _risk _sentence_spans")
+_mini_bind("mini_diff_1", "_Sides _line_sentences normalize")
+_mini_bind("mini_diff_2", "TYPE_MARKERS _Body _CONTRAST _CONTRAST_SKIP_KINDS _K _Masker _OKURI_TAIL _STIFF_KANJI _TOKEN _ZU_MARK _bigrams _group_index _is_question _mark_positions _negation_marks _negative_zu _risk _sentence_spans")
 
 COUNTED_TYPES = ("pr", "article", "incident", "proposal", "manual", "formal", "paper")
 
@@ -150,7 +154,7 @@ _LIST_PROBLEMS = {}
 _LIST_ABSENT = (FileNotFoundError, NotADirectoryError)
 _LIST_PROBLEM_WIDTH = 40
 
-def parse_list(text, pattern=False):
+def parse_list(text: str, pattern: bool = False) -> list:
     if text.startswith("﻿"):
         text = text[1:]
     out = []
@@ -172,12 +176,12 @@ def parse_list(text, pattern=False):
             out.append(line.strip())
     return out
 
-def _compile_item(item):
+def _compile_item(item: Sequence) -> tuple:
     return (item[0],) + tuple(re.compile(regex) for regex in item[1:])
 
 _ANY_OF_CACHE = {}
 
-def _any_of(items):
+def _any_of(items: Sequence) -> re.Pattern[str] | None:
     cached = _ANY_OF_CACHE.get(id(items))
     if cached is not None and cached[0] is items:
         return cached[1]
@@ -194,7 +198,7 @@ def _any_of(items):
     _ANY_OF_CACHE[id(items)] = (items, combined)
     return combined
 
-def _list_problem_text(error):
+def _list_problem_text(error: BaseException) -> str:
     if isinstance(error, UnicodeDecodeError):
         return "UTF-8 として読めません"
     if isinstance(error, re.error):
@@ -205,14 +209,14 @@ def _list_problem_text(error):
         return str(error)
     return "{}: {}".format(type(error).__name__, error)
 
-def _load_list(name):
+def _load_list(name: str) -> tuple[Sequence, str]:
     if name in _LIST_CACHE:
         return _LIST_CACHE[name]
     pattern = _LIST_PATTERNS[name]
     items, source, problem = None, "builtin", None
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "references", "lists", name + ".txt")
+    path = str(Path(str(Path(str(Path(os.path.normpath(__file__)).absolute())).parent), os.pardir, 'references', 'lists', name + '.txt'))
     try:
-        with open(path, "rb") as handle:
+        with Path(path).open('rb') as handle:
             data = handle.read()
     except _LIST_ABSENT:
         data = None
@@ -237,7 +241,7 @@ def _load_list(name):
     _LIST_PROBLEMS[name] = problem
     return _LIST_CACHE[name]
 
-def _all_bodies(sides, side, masker=None):
+def _all_bodies(sides: _Sides, side: int, masker: _Masker | None = None) -> list[_Body]:
     masker = masker or _Masker(sides, side)
     sentences = _line_sentences(sides, side, 0, len(sides.lines[side]))
     return [body for body in (masker.body(sentence) for sentence in sentences) if body is not None and body.text.strip()]
@@ -251,6 +255,12 @@ _SUBORDINATE = re.compile(r"(?:た)?(?:ので|から|ため|場合|とき|時|�
 _CLAUSE_BREAK = re.compile(r"[、。，,．！？!?「」『』（）()：:\n|｜]")
 
 _TOPIC = re.compile(r"(?:(?<=[^ぁ-ゖ])|(?<=[のにとで]))は|は(?=[^ぁ-ゖ])")
+
+CONTRAST_WEIGHTS = ("目的", "狙い", "重要", "まず", "第一に", "ねらい", "狙っ", "狙う", "主眼", "主目的", "主な", "最優先",
+                    "優先", "何より", "最も", "一番", "重視", "重点", "大事", "大切", "目指", "筆頭", "中心")
+
+_STOP_TOKENS = frozenset(CONTRAST_WEIGHTS + ("場合", "部分", "程度", "意味", "自体", "以上", "以下", "全部", "全体", "一部",
+                                             "問題", "必要", "ところ", "もの", "こと"))
 
 _NEG_AFTER = re.compile(r"(?:では|じゃ|でも)な|でな[くい]|ではありません|ない|なく|なかっ|ません"
                         r"|以外|を除|を除い|抜き|不要|二の次|後回し")
@@ -300,7 +310,7 @@ _WEIGHT_PATTERN = re.compile("|".join(r"(?<![" + _K + r"])まず(?!い)" if word
 
 _WEIGHT_ONLY_CLAUSE = re.compile(r"^#*\s*(?:まず(?:は)?|第一に|何より(?:も)?|最優先(?:で|として)|一番に)$")
 
-def _neg_after(after, token=""):
+def _neg_after(after: str, token: str = "") -> bool:
     if _NEG_AFTER.search(after):
         return True
     for found in _DEMOTE_WORD.finditer(after):
@@ -316,16 +326,28 @@ def _neg_after(after, token=""):
         return True
     return False
 
-def _clause_bounds(text, position):
+def _clause_bounds(text: str, position: int) -> tuple[int, int]:
     left = 0
     for match in _CLAUSE_BREAK.finditer(text, 0, position):
         left = match.end()
     match = _CLAUSE_BREAK.search(text, position)
     return left, (match.start() if match else len(text))
 
+_KATAKANA_HEAD = re.compile(r"[ァ-ヴー]")
+_LATIN_HEAD = re.compile(r"[A-Za-z]")
+
+def _is_token(token: str) -> bool:
+    if token in _STOP_TOKENS:
+        return False
+    if _KATAKANA_HEAD.match(token) or _LATIN_HEAD.match(token):
+        return len(token) >= 2
+    if len(token) == 2 and token[1] in "さみ":
+        return True
+    return len(_STIFF_KANJI.findall(token)) >= 2
+
 _ADJ_NOUN = re.compile("^[" + _K + "]い([" + _K + "].*)$|^.*[いため]([" + _K + "]{2,}.*)$")
 
-def _negated_tokens(sentence):
+def _negated_tokens(sentence: str) -> list:
     out = []
     for match in _CONTRAST.finditer(sentence):
         if match.group(0).startswith(("では", "じゃ")) and _RHETORICAL.match(sentence, match.start() + 2):
@@ -358,7 +380,7 @@ _SHOWN_TAIL_NOT_HEAD = frozenset("はがをのにとでもへやかよ")
 _SHOWN_TAIL_PARTICLES = frozenset(("など", "まで", "ほど", "しか", "さえ", "こそ"))
 _SHOWN_TAIL_MO_GA = frozenset("もが")
 
-def _shown_word(text, token, mark_start):
+def _shown_word(text: str, token: str, mark_start: int) -> str:
     head = text[:mark_start]
     tail = _SHOWN_TAIL.search(head)
     if tail is None or not head.endswith(token, 0, tail.start()):
@@ -370,7 +392,7 @@ def _shown_word(text, token, mark_start):
         return token + kana
     return token
 
-def _demoted(text, left, position, after):
+def _demoted(text: str, left: int, position: int, after: str) -> bool:
     for match in _DEMOTE.finditer(after):
         if match.start() == 0 and _SWITCH_TO.match(after) and _SWITCH_FROM.search(text, left, position):
             continue
@@ -382,12 +404,12 @@ def _demoted(text, left, position, after):
         return True
     return False
 
-def _other_object(segment):
+def _other_object(segment: str) -> bool:
     head = _A_PHRASE.match(segment)
     rest = segment[head.end():] if head else segment
     return _OTHER_OBJECT.search(rest, 1) is not None
 
-def _affirmed_with_weight(text, token, clause_only=False, affirmed_side=()):
+def _affirmed_with_weight(text: str, token: str, clause_only: bool = False, affirmed_side: Sequence[str] = ()) -> int | None:
     if not _WEIGHT_PATTERN.search(text):
         return None
     start = 0
@@ -426,7 +448,7 @@ _SIDE_REPLACED = re.compile("(?:の[^、。をはもがでにへと]{0,12})?を(
 
 _SIDE_REJECTED = re.compile("[をはも](?:中止|減ら|省|捨て|廃止|控え|見送|禁止|やめ|止め|取りやめ|なく[さしすせ]|削)")
 
-def _side_affirmed(text, position, token, right, words):
+def _side_affirmed(text: str, position: int, token: str, right: int, words: Collection) -> bool:
     for word in words:
         start = position + len(token)
         while True:
@@ -446,7 +468,7 @@ def _side_affirmed(text, position, token, right, words):
             return True
     return False
 
-def _affirmed_plain(text, token, others):
+def _affirmed_plain(text: str, token: str, others: Sequence[str]) -> int | None:
     start = 0
     while True:
         position = text.find(token, start)
@@ -472,7 +494,7 @@ def _affirmed_plain(text, token, others):
             continue
         return position
 
-def _original_affirms(text, token, mark_end, mark_start):
+def _original_affirms(text: str, token: str, mark_end: int, mark_start: int) -> bool:
     rest = text[mark_end:]
     positions = [found.start() for found in re.finditer(re.escape(token), rest)]
     if any(not rest.startswith("の", position + len(token)) or _continues_word(rest, position, token)
@@ -483,7 +505,7 @@ def _original_affirms(text, token, mark_end, mark_start):
         return _affirmed_with_weight(text[:left], token) is not None
     return _affirmed_with_weight(text, token) is not None
 
-def _continues_word(text, position, token):
+def _continues_word(text: str, position: int, token: str) -> bool:
     if not position:
         return False
     before, head = text[position - 1], token[0]
@@ -492,7 +514,7 @@ def _continues_word(text, position, token):
             return bool(pattern.match(before))
     return False
 
-def _b_side_phrases(text, token, mark_end):
+def _b_side_phrases(text: str, token: str, mark_end: int) -> list:
     out = []
     rest = text[mark_end:]
     start = 0
@@ -505,10 +527,10 @@ def _b_side_phrases(text, token, mark_end):
         if follow is not None:
             out.append(token + "の" + follow.group(0))
 
-def _head_clue(head):
+def _head_clue(head: str) -> str:
     return head[0] if len(head) >= 2 and head.endswith("方") else head
 
-def _contrast_risks(sides, groups):
+def _contrast_risks(sides: _Sides, groups: list) -> list:
     out = []
     order = 0
     maskers = None
@@ -569,13 +591,13 @@ def _contrast_risks(sides, groups):
                     order += 1
     return out
 
-def _feeling_risks(sides, groups):
+def _feeling_risks(sides: _Sides, groups: list) -> list:
     patterns, _ = _load_list("feelings")
     if not patterns or not any(group["new"] for group in groups):
         return []
     found = {}
 
-    def absent(index):
+    def absent(index: int) -> list:
         if index not in found:
             if "original" not in found:
                 old_masker = _Masker(sides, 0, skip_kinds=frozenset(("code", "frontmatter", "html_block")))
@@ -689,10 +711,10 @@ _CERTAINTY_NEG_FORMS = re.compile(r"可能性(?:は|が|も)?(?:低|小さ|少�
 
 _CERTAINTY_QUESTION = re.compile(r"でしょうか[。？?]?[」』）)]*$")
 
-def _certainty_words(text):
+def _certainty_words(text: str) -> list:
     return [word[:5] for word in _certainty_word_spans(text)]
 
-def _certainty_word_spans(text):
+def _certainty_word_spans(text: str) -> list[tuple]:
     found, taken = [], []
     for level, name, regex, core in _CERT:
         for match in regex.finditer(text):
@@ -703,17 +725,17 @@ def _certainty_word_spans(text):
             found.append((level, name, match.start(), negative, core, match.end()))
     return sorted(found, key=lambda word: word[2])
 
-def _certainty_negations(text, words):
+def _certainty_negations(text: str, words: Sequence[tuple]) -> Counter:
     found = Counter(word[1] for word in words if word[3])
     for match in _CERTAINTY_NEG_FORMS.finditer(text):
         found[match.group(0)[:2]] += 1
     return found
 
-def _cancel_same_level(before, after):
+def _cancel_same_level(before: Sequence, after: Sequence) -> tuple:
     rest_old, rest_new, _ = _cancel_pairs(before, after)
     return rest_old, rest_new
 
-def _cancel_pairs(before, after):
+def _cancel_pairs(before: Sequence, after: Sequence) -> tuple:
     rest_old, rest_new, pairs = list(before), list(after), []
     for same_name in (True, False):
         for word in list(rest_old):
@@ -730,7 +752,7 @@ _HEDGE_CONDITION = re.compile(r"[^、。！？!?\n]{0,8}?(?:れば|たら|なら
 _HEDGE_CLAUSE_STOP = re.compile(r"[、。！？!?\n，,]")
 _HEDGE_CONTENT = re.compile(r"[一-龥々〆ヵヶァ-ヴA-Za-z0-9０-９Ａ-Ｚａ-ｚ]")
 
-def _hedge_polarity(text, word, words):
+def _hedge_polarity(text: str, word: tuple, words: Sequence[tuple]) -> int:
     head = text.rfind("\n", 0, word[2]) + 1
     for stop in "、。！？!?，,":
         head = max(head, text.rfind(stop, 0, word[2]) + 1)
@@ -739,15 +761,15 @@ def _hedge_polarity(text, word, words):
     return sum(1 for a, b in _negation_marks(text[head:tail])
                if not any(a + head < w[5] and b + head > w[2] or a + head == w[5] for w in words))
 
-def _hedge_conditions(text, words):
+def _hedge_conditions(text: str, words: Sequence[tuple]) -> int:
     return sum(1 for w in words if _HEDGE_CONDITION.match(text, w[5]))
 
-def _hedge_clause(text, start):
+def _hedge_clause(text: str, start: int) -> set[str]:
     head = text[max(0, start - 200):start]
     stops = [match.end() for match in _HEDGE_CLAUSE_STOP.finditer(head)]
     return set(_HEDGE_CONTENT.findall(head[stops[-1]:] if stops else head))
 
-def _classify_hedge_marks(orig, rewrite, lost, added):
+def _classify_hedge_marks(orig: str, rewrite: str, lost: Sequence, added: Counter) -> str:
     if {mark["kind"] for mark in list(lost) + list(added)} != {"推量"}:
         return "other_kinds"
     side = 0 if lost else 1
@@ -817,7 +839,7 @@ def _classify_hedge_marks(orig, rewrite, lost, added):
             outcomes.add("added" if old_base > word[0] else "consolidated")
     return "mixed" if len(outcomes) > 1 else outcomes.pop()
 
-def _cancel_with_context(rest, pools):
+def _cancel_with_context(rest: Sequence, pools: Sequence) -> list:
     kept = []
     for word in rest:
         for pool in pools:
@@ -835,7 +857,7 @@ _CERTAINTY_FREQUENCY = re.compile(r"まれに|稀に|ときどき|時々|時折|
 
 _CERTAINTY_DUTY = re.compile(TYPE_MARKERS["依頼・決まり"].pattern + r"|必須|ものと(?:する|します)|こと(?=[。]|$)", re.M)
 
-def _certainty_change(old, new, old_context=(), new_context=(), split_context=(), doc_type=None, duty=False):
+def _certainty_change(old: str, new: str, old_context: Sequence = (), new_context: Sequence = (), split_context: Sequence = (), doc_type: str | None = None, duty: bool = False) -> tuple | None:
     if any(_is_question(text) or _CERTAINTY_QUESTION.search(text.rstrip()) for text in (old, new)):
         return None
     before, after = _certainty_words(old), _certainty_words(new)
@@ -862,7 +884,7 @@ def _certainty_change(old, new, old_context=(), new_context=(), split_context=()
             pool.remove(word)
     by_doc_type = doc_type in COUNTED_TYPES
     frequent = by_doc_type and bool(_CERTAINTY_FREQUENCY.search(new))
-    steps = []
+    steps: list[dict] = []
     for a, b in transitions:
         from_level, to_level = (a[0] if a else 4), (b[0] if b else 4)
         if from_level == to_level:
@@ -885,13 +907,13 @@ def _certainty_change(old, new, old_context=(), new_context=(), split_context=()
             {"old_words": [w[1] for w in before], "new_words": [w[1] for w in after],
              "steps": steps, "mixed": up and down})
 
-def _same_review_sentence(body, risk):
+def _same_review_sentence(body: _Body, risk: dict) -> bool:
     if risk["old_line"] is not None and risk["old_line"] != body.line:
         return False
     text, other = normalize(body.raw).strip(), normalize(risk["old"] or "").strip()
     return text in other or other in text
 
-def _unpaired_neighbors(count, index, paired):
+def _unpaired_neighbors(count: int, index: int, paired: Collection[int]) -> list:
     first = index
     while first > 0 and first - 1 not in paired:
         first -= 1
@@ -900,7 +922,7 @@ def _unpaired_neighbors(count, index, paired):
         last += 1
     return [k for k in range(first, last + 1) if k != index]
 
-def _certainty_risks(sides, groups, risks, masks=None, doc_type=None):
+def _certainty_risks(sides: _Sides, groups: list, risks: list[dict], masks: Sequence | None = None, doc_type: str | None = None) -> list:
     masks = masks or (_Masker(sides, 0), _Masker(sides, 1))
     marks = [r for r in risks if (r["kind"], r["subkind"]) == ("sentence_type", "marks")]
     out = []
@@ -910,7 +932,7 @@ def _certainty_risks(sides, groups, risks, masks=None, doc_type=None):
         paired = [set(pair[side] for pair in group["pairs"]) for side in (0, 1)]
         pools = [{}, {}]
 
-        def pool(side, index):
+        def pool(side: int, index: int) -> list:
             if index not in pools[side]:
                 pools[side][index] = [w for w in _certainty_words(bodies[side][index].text) if not w[3]]
             return pools[side][index]
@@ -1124,7 +1146,7 @@ _ADD_INQUIRY_RESULT = re.compile(r"(?:調べ|調査し|確認し|検証し|比�
 
 _ADD_CONTENT = re.compile("[" + _ADD_K + "]{2,}|[ァ-ヴー]{2,}|[A-Za-z][A-Za-z0-9]+")
 
-def _addition_state_words(text):
+def _addition_state_words(text: str) -> list:
     found, taken = [], []
     for fam, name, rx in _ADD_STATE_RX:
         for m in rx.finditer(text):
@@ -1142,24 +1164,24 @@ def _addition_state_words(text):
             found.append((fam, name, m.start(), m.group(0)))
     return sorted(found, key=lambda w: w[2])
 
-def _addition_topic(text, pos):
+def _addition_topic(text: str, pos: int) -> list[str]:
     start = max(text.rfind("。", 0, pos), text.rfind("、", 0, pos)) + 1
     words = [w for w in _ADD_CONTENT.findall(text[start:pos]) if w not in _ADD_TOPIC_STOP]
     if not words:
         words = [w for w in _ADD_CONTENT.findall(text[max(text.rfind("。", 0, pos) + 1, 0):pos]) if w not in _ADD_TOPIC_STOP]
     return words
 
-def _addition_on_topic(topic, text):
+def _addition_on_topic(topic: Collection[str], text: str) -> bool:
     return not topic or any(w in text or any(w[i:i + 2] in text for i in range(len(w) - 1)) for w in topic)
 
-def _addition_stem_neg(word):
+def _addition_stem_neg(word: str) -> str | None:
     m = re.match("未([" + _ADD_K + "]{1,3})", word)
     if m:
         return m.group(1)
     m = re.search("([" + _ADD_K + "ァ-ヴー]{1,4})[ぁ-ん]{0,4}(?:" + _ADD_NEG + "|" + _ADD_PERF_NEG + ")$", word)
     return m.group(1)[-2:] if m else None
 
-def _addition_promise_clauses(text):
+def _addition_promise_clauses(text: str) -> list:
     if not text or re.match(r"^[^「」『』、。\s]{0,8}[「『].*[」』][。．]?$", text):
         return []
     found, taken = [], []
@@ -1215,7 +1237,7 @@ def _addition_promise_clauses(text):
             found.append((sub, name, key, m.start(), strong or sub != "promise"))
     return found
 
-def _addition_key_head(key):
+def _addition_key_head(key: str) -> str:
     key = re.sub("^[おご]", "", key)
     m = re.match("[" + _ADD_K + "ァ-ヴー]+", key)
     if not m:
@@ -1238,17 +1260,19 @@ _ADD_PRED_SYNONYMS = {
     "準": ("用意", "手配"), "手": ("準備", "用意"),
 }
 
-def _addition_pred_stem(text, end):
+def _addition_pred_stem(text: str, end: int) -> frozenset[str]:
     left = text[:end]
     for _ in range(2):
-        seg = re.search("[" + _ADD_K + "ァ-ヴー]*[ぁ-ん]*$", left).group(0)
+        match = re.search("[" + _ADD_K + "ァ-ヴー]*[ぁ-ん]*$", left)
+        assert match is not None
+        seg = match.group(0)
         stem = frozenset(c for c in seg if re.match("[" + _ADD_K + "ァ-ヴー]", c) and c not in _ADD_PRED_SKIP)
         if stem or not seg:
             return stem
         left = left[:len(left) - len(seg)]
     return frozenset()
 
-def _addition_old_futures(text):
+def _addition_old_futures(text: str) -> list:
     if _ADD_PAST_END.search(text.rstrip()) and not re.search(r"(?:ます|する|ない|ません)(?:が|ので|、)", text):
         return []
     if _is_question(text) or text.rstrip().endswith("か"):
@@ -1266,18 +1290,18 @@ def _addition_old_futures(text):
         out.append(_addition_pred_stem(stripped, len(stripped)))
     return out
 
-def _addition_old_negatives(text):
+def _addition_old_negatives(text: str) -> list:
     return [_addition_pred_stem(text, m.end()) for m in
             re.finditer(r"(?<!あり)(?<!ござい)(?:ない|ません)(?=[。、]|$|ので|が)", text)]
 
-def _addition_same_act(stem, part):
+def _addition_same_act(stem: Collection[str], part: str) -> bool:
     if not stem:
         return True
     if any(c in part for c in stem):
         return True
     return any(word in part for c in stem for word in _ADD_PRED_SYNONYMS.get(c, ()))
 
-def _addition_find_all(table, text):
+def _addition_find_all(table: Sequence, text: str) -> list:
     found, taken = [], []
     for fam, rx in table:
         for m in rx.finditer(text):
@@ -1287,17 +1311,17 @@ def _addition_find_all(table, text):
             found.append((fam, m.group(0), m.start(), m.end()))
     return sorted(found, key=lambda w: w[2])
 
-def _addition_causal_words(text):
+def _addition_causal_words(text: str) -> list:
     return [w for w in _addition_find_all(_ADD_CAUSAL_RX, text)
             if not (w[1].startswith("結果") and _ADD_INQUIRY_RESULT.search(text[:w[2]]))]
 
-def _addition_bigrams(text):
+def _addition_bigrams(text: str) -> set[str]:
     t = re.sub(r"[\s、。，．・「」『』（）()]", "", text)
     return set(t[i:i + 2] for i in range(len(t) - 1))
 
 class _AdditionDocument:
 
-    def __init__(self, sides, masks, risks):
+    def __init__(self, sides: _Sides, masks: Sequence[_Masker], risks: Sequence[dict]) -> None:
         self.raw = sides.texts[0]
         self.bodies = [_all_bodies(sides, side, masks[side]) for side in (0, 1)]
         self.old_text = "".join(b.text for b in self.bodies[0])
@@ -1311,13 +1335,13 @@ class _AdditionDocument:
         for risk in risks:
             self.by_kind.setdefault(risk['kind'], []).append(risk)
 
-    def old_bigrams(self):
+    def old_bigrams(self) -> set[str]:
         if self._old_bigrams is None:
             text = self.old_text
             self._old_bigrams = {text[k:k + 2] for k in range(len(text) - 1)}
         return self._old_bigrams
 
-    def find(self, name, text):
+    def find(self, name: str, text: str) -> list:
         key = (name, text)
         if key not in self.matches:
             if name == 'promise':
@@ -1327,12 +1351,12 @@ class _AdditionDocument:
             self.matches[key] = found
         return self.matches[key]
 
-    def state_words(self, text):
+    def state_words(self, text: str) -> list:
         if text not in self.states:
             self.states[text] = _addition_state_words(text) if _ADD_STATE_ANY.search(text) else []
         return self.states[text]
 
-    def state_kept(self, family, word, text):
+    def state_kept(self, family: str, word: str, text: str) -> bool:
         key = (family, word, text)
         if key not in self.kept:
             families = (family,) + _ADD_KEEP_CROSS.get(family, ())
@@ -1348,39 +1372,41 @@ class _AdditionDocument:
             self.kept[key] = kept
         return self.kept[key]
 
-    def same_sentence(self, kind, body):
+    def same_sentence(self, kind: str, body: _Body) -> list:
         return [r for r in self.by_kind.get(kind, ()) if _same_review_sentence(body, r)]
 
-    def has_head(self, head):
+    def has_head(self, head: str) -> bool:
         if head not in self.heads:
             self.heads[head] = bool(head and re.search(re.escape(head) + '(?![' + _ADD_K + 'ァ-ヴー])', self.nonpast))
         return self.heads[head]
 
 class _AdditionGroup:
 
-    def __init__(self, group, masks):
+    def __init__(self, group: dict, masks: Sequence[_Masker]) -> None:
         self.bodies = [[masks[side].body(s) or _Body('', s.text, s.line, s.start) for s in group[key]]
                        for side, key in enumerate(('old', 'new'))]
         self.pairs = [dict(group['pairs']), {j: i for i, j in group['pairs']}]
         self.contexts, self.texts = {}, {}
-        self.future, self.negative, self.causal = None, None, None
+        self.future: list[list] | None = None
+        self.negative: list[list] | None = None
+        self.causal: list[int] | None = None
         self.bigram_index = None
         self.covered_cache, self.joined_lines = {}, {}
 
-    def prepare_future(self):
+    def prepare_future(self) -> None:
         if self.future is None:
             preds = {text: (_addition_old_futures(text), _addition_old_negatives(text))
                      for text in {b.text for b in self.bodies[0]}}
             self.future, self.negative = [[list(preds[b.text][n]) for b in self.bodies[0]] for n in (0, 1)]
             self.used_preds = [set() for _ in self.bodies[0]]
 
-    def prepare_causal(self):
+    def prepare_causal(self) -> None:
         if self.causal is None:
             counts = {text: len(_addition_causal_words(text))
                       for text in {b.text for b in self.bodies[0]}}
             self.causal = [counts[b.text] for b in self.bodies[0]]
 
-    def context(self, side, index):
+    def context(self, side: int, index: int | None) -> list[int]:
         key = (side, index)
         if key not in self.contexts:
             bodies, paired = self.bodies[side], self.pairs[side]
@@ -1391,19 +1417,19 @@ class _AdditionGroup:
             self.contexts[key] = indices
         return self.contexts[key]
 
-    def text(self, side, index):
+    def text(self, side: int, index: int | None) -> str:
         key = (side, index)
         if key not in self.texts:
             self.texts[key] = ''.join(self.bodies[side][k].text for k in self.context(side, index))
         return self.texts[key]
 
-    def risk(self, kind, subkind, i, j, detail):
+    def risk(self, kind: str, subkind: str, i: int | None, j: int | None, detail: dict) -> dict:
         old = self.bodies[0][i] if i is not None else None
         new = self.bodies[1][j] if j is not None else None
         return _risk(kind, subkind, old.line if old else None, new.line if new else None,
                      old.raw if old else None, new.raw if new else None, detail)
 
-    def covered(self, text):
+    def covered(self, text: str) -> list[dict]:
         if text in self.covered_cache:
             return self.covered_cache[text]
         if self.bigram_index is None:
@@ -1419,7 +1445,7 @@ class _AdditionGroup:
         self.joined_lines[text] = [self.bodies[0][k].line for k in covered]
         return covered
 
-def _addition_state_risks(doc, group):
+def _addition_state_risks(doc: _AdditionDocument, group: _AdditionGroup) -> list[dict]:
     out = []
     for i, body in enumerate(group.bodies[0]):
         j = group.pairs[0].get(i)
@@ -1448,7 +1474,8 @@ def _addition_state_risks(doc, group):
                 'words': [w for _, w in lost], 'families': sorted({f for f, _ in lost}), 'certainty_steps': steps}))
     return out
 
-def _addition_cancel(group, context, sub, part, paired):
+def _addition_cancel(group: _AdditionGroup, context: Sequence[int], sub: str, part: str, paired: int | None) -> bool:
+    assert group.future is not None and group.negative is not None
     for k in context:
         preds = [(n, stem) for n, stem in enumerate(group.future[k])]
         if sub == 'guarantee':

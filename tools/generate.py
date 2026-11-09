@@ -516,6 +516,26 @@ def module_level_loads(node):
     return out
 
 
+def annotation_names(node):
+    """注釈の式（引数と戻り値と変数の注釈）に出る名前。Python 3.14 の symtable は、from __future__ import annotations の
+    ある注釈の名前を参照に数えないが、3.9 は数える。どちらの Python でも同じ閉包と同じ確かめにするため、ast で足す。"""
+    out = set()
+    for n in ast.walk(node):
+        exprs = []
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            a = n.args
+            for arg in a.posonlyargs + a.args + a.kwonlyargs + [x for x in (a.vararg, a.kwarg) if x is not None]:
+                if arg.annotation is not None:
+                    exprs.append(arg.annotation)
+            if n.returns is not None:
+                exprs.append(n.returns)
+        elif isinstance(n, ast.AnnAssign):
+            exprs.append(n.annotation)
+        for e in exprs:
+            out.update(m.id for m in ast.walk(e) if isinstance(m, ast.Name))
+    return out
+
+
 def symtable_globals(src, filename):
     """入れ子のスコープごとに、参照する大域の名前。[(行, 名前の集合)]。"""
     table = symtable.symtable(src, filename, "exec")
@@ -664,6 +684,7 @@ class PyModule:
     def _refs(self):
         for u in self.units:
             u.refs |= module_level_loads(u.node)
+            u.refs |= annotation_names(u.node)
             if u.attach:
                 u.refs.add(u.attach)
         starts = [u.start for u in self.units]
@@ -783,11 +804,17 @@ def entry_id(entry):
     return entry.get("id")
 
 
+def future_annotations(tree):
+    """モジュールの最上位に from __future__ import annotations があるか。"""
+    return any(isinstance(node, ast.ImportFrom) and node.module == "__future__"
+               and any(alias.name == "annotations" for alias in node.names) for node in tree.body)
+
+
 def undefined_globals(src, filename, extra=()):
     """出力したソースで、どのスコープからも定義されていない大域の名前（静的な確かめ）。"""
     tree = ast.parse(src, filename)
     defined = set(extra) | _bound_names(tree.body)
-    used = set(module_level_loads(tree))
+    used = set(module_level_loads(tree)) | annotation_names(tree)
     for _, names in symtable_globals(src, filename):
         used |= names
     return sorted(n for n in used if n not in defined and not ignorable_name(n))
@@ -1991,6 +2018,11 @@ class Generator:
             missing = [n for n in missing if n not in {a[1] for a in allowed_unresolved}]
             if missing:
                 r.stop("UNRESOLVED  生成した {} で定義されていない名前があります: {}".format(out_path, "、".join(missing)))
+            if any(future_annotations(u.mod.tree) for u in chunk) and not future_annotations(ast.parse(text)):
+                # 本体のファイルが注釈を文字列のまま持つなら、取り出した文も同じにする（Python 3.9 では str | None のような
+                # 注釈が、定義した時に読まれて TypeError になる）
+                r.stop("FUTURE  生成した {} は from __future__ import annotations のある本体のファイルの文を入れますが、"
+                       "この import がありません。自前の頭の文の docstring のすぐあとに書いてください。".format(out_path))
             size = len(text.encode("utf-8"))
             if size > spec["max_bytes"]:
                 r.stop("LIMIT  生成した {} が {:,}バイトあり、上限の {:,}バイトを超えます。".format(out_path, size, spec["max_bytes"]))

@@ -1,9 +1,10 @@
-# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（e0177404840178cb6dfb648b19b9928380abd04a）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査。原文と最終稿を比べ、意味が変わる恐れのある場所を挙げる。
 本体 yomiyasu（版は SOURCE_TAG）の diff() の meaning_risks、markers、new_words、lost_words、type_changes と同じ値を出す。
 検出の定義は本体から元の字のまま取り出し、mini_diff_*.py とこのファイルに分けて入れている。標準ライブラリだけで動き、外へ通信しない。
 ファイルを書かず、作業フォルダの外のファイルと、作業フォルダから下の点で始まる名前のファイルやフォルダの中は読まない。"""
+from __future__ import annotations
 import os
 import re
 import difflib
@@ -11,6 +12,9 @@ import unicodedata
 from array import array
 from bisect import bisect_left, bisect_right
 from collections import Counter, OrderedDict
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
+from pathlib import Path
+from typing import AbstractSet, Literal, NoReturn, Protocol, TypedDict
 import json as _mini_json
 
 _MINI_USAGE = """使い方: python3 scripts/mini_check.py --source 原文.md --final 最終稿.md [--json]
@@ -105,9 +109,9 @@ def _mini_bind(name, names):
 
 __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
+SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
 
-_mini_bind("mini_diff_1", "_ExactSequenceMatcher _Sides _line_sentences _sentence_pairs decode_source full_diff normalize normalize_doc_type")
+_mini_bind("mini_diff_1", "_ExactSequenceMatcher _Sentence _Sides _line_sentences _sentence_pairs decode_source full_diff normalize normalize_doc_type")
 _mini_bind("mini_diff_2", "_BODY_MASK_KINDS _Body _LAST_TYPE_RANGES _Masker _RISK_ORDER _is_quote_row _logic_risks _mark_positions _marks_in _marks_risks _modality_risks _negation_marks _negation_risks _number_risks _protected_risks _qualifier_risks _question_risks _range_sentences _risk _sentence_spans _swap_risks _type_changes _type_ranges")
 _mini_bind("mini_diff_3", "_ADD_CAUSAL_RX _ADD_CONTENT _ADD_GUARANTEE_FAM _ADD_K _ADD_PROMISE_RX _ADD_REQUEST _ADD_STATE_ANY _AdditionDocument _AdditionGroup _addition_cancel _addition_key_head _addition_state_risks _certainty_risks _classify_hedge_marks _contrast_risks _feeling_risks _same_review_sentence _unpaired_neighbors")
 
@@ -188,17 +192,17 @@ _ABILITY_NEGATIVE = re.compile(r"(?:でき|出来)(?:な|ませ|ず|て(?:い|�
 _MODALITY_NAMES = (("能力", ("能力", "能力（弱い印）")), ("不要", ("不要",)), ("義務", ("義務",)), ("禁止", ("禁止",)),
                    ("保証", ("保証",)))
 
-def _modality_positions(text):
+def _modality_positions(text: str) -> list:
     found = [(m.start(), kind, m.group(0)) for kind, pattern in MODALITY_MARKERS.items()
              if any(literal in text for literal in _MODALITY_LITERALS[kind]) for m in pattern.finditer(text)]
     found.sort(key=lambda item: item[0])
     return found
 
-def _modality_names(kinds, fallback):
+def _modality_names(kinds: Collection[str], fallback: str) -> str:
     names = [name for name, members in _MODALITY_NAMES if any(member in kinds for member in members)]
     return "・".join(names) if names else fallback
 
-def _shared_ranges(o: str, r: str):
+def _shared_ranges(o: str, r: str) -> tuple:
     last = _LAST_TYPE_RANGES[0]
     if last is not None and last[0] == o and last[1] == r:
         opcodes, ranges, o_marks, r_marks = last[2:]
@@ -210,7 +214,7 @@ def _shared_ranges(o: str, r: str):
         _LAST_TYPE_RANGES[0] = (o, r, opcodes, ranges, o_marks, r_marks)
     return ranges, o_marks, r_marks
 
-def _modality_changes(o: str, r: str):
+def _modality_changes(o: str, r: str) -> list:
     if o == r:
         return []
     o_pos, r_pos = _modality_positions(o), _modality_positions(r)
@@ -321,7 +325,7 @@ _QUESTION_KA_RIGHT = re.compile(_CHOICE_PHRASE + r"(?:に|へ|で|が|から|ま
 _CHOICE_NOUN_CHAR = re.compile(_CHOICE_NOUN)
 _CHOICE_HEAD = re.compile(r"(?:に|と|へ|で|から)?も")
 
-def _choice_item_start(text, start):
+def _choice_item_start(text: str, start: int) -> int:
     i, floor = start, max(0, start - 30)
     while i > floor:
         ch = text[i - 1]
@@ -335,7 +339,7 @@ def _choice_item_start(text, start):
             break
     return i
 
-def _logic_positions(text):
+def _logic_positions(text: str) -> list:
     found = []
     for kind, pattern in LOGIC_MARKERS.items():
         if not any(literal in text for literal in _LOGIC_LITERALS[kind]):
@@ -354,14 +358,14 @@ def _logic_positions(text):
     found.sort(key=lambda item: item[0])
     return found
 
-def _logic_hits(positions, spans, keys):
+def _logic_hits(positions: Sequence, spans: Sequence, keys: Sequence[int]) -> dict:
     marks = {}
     for start, end in spans:
         for _, kind, hit in positions[bisect_left(keys, start):bisect_left(keys, end)]:
             marks.setdefault(kind, []).append(hit)
     return marks
 
-def _logic_tails(r, ranges):
+def _logic_tails(r: str, ranges: Sequence) -> list:
     spans = _sentence_spans(r)
     starts = [s for s, _ in spans]
     owned = [False] * len(spans)
@@ -381,17 +385,17 @@ def _logic_tails(r, ranges):
         tails.append(extra)
     return tails
 
-def _adnominal_noun(hit):
+def _adnominal_noun(hit: str) -> str:
     return hit[hit.index("の") + 1:] if "の" in hit else hit[1:]
 
-def _unique(hits):
+def _unique(hits: Sequence) -> list:
     out = []
     for hit in hits:
         if hit not in out:
             out.append(hit)
     return out
 
-def _logic_changes(o: str, r: str):
+def _logic_changes(o: str, r: str) -> list:
     if o == r:
         return []
     o_pos, r_pos = _logic_positions(o), _logic_positions(r)
@@ -445,7 +449,7 @@ CONTENT = re.compile(r"[一-龥々〆ヵヶ]{2,}|[ァ-ヴー]{2,}|[A-Za-z][A-Za-
 def bold_head(where: str = "") -> str:
     return f"■ 太字にならない書き方（{where}GitHub などで ** がそのまま表示されることがある。表示可否と案の範囲を確認して直す）"
 
-def bold_lines(problems):
+def bold_lines(problems: Sequence[dict]) -> list:
     return [f"- {p['line']}行目: {p['found']} → {p['suggest'] or '（手で直す）'}（{p['how']}）" for p in problems]
 
 _PROTECTED_LABELS = {"code": "コード", "inline_code": "インラインのコード", "url": "URL", "link": "リンク先",
@@ -454,7 +458,7 @@ _PROTECTED_LABELS = {"code": "コード", "inline_code": "インラインのコ�
 FAIL_ON_KINDS = ("number", "negation", "swap", "sentence_type", "citation", "certainty", "state", "promise", "modality",
                  "choice", "causality", "number_qualifier")
 
-def fail_on_count(risks):
+def fail_on_count(risks: Sequence) -> int:
     return sum(1 for risk in risks
                if risk["kind"] in FAIL_ON_KINDS or (risk["kind"], risk.get("subkind")) == ("unsupported", "number"))
 
@@ -462,7 +466,7 @@ _QUALIFIER_LABELS = {"approx": "概数", "lower_in": "その数を含む下限",
                      "upper_in": "その数を含む上限", "upper_ex": "その数を含まない上限",
                      "bound_verb": "動詞で言う範囲"}
 
-def meaning_risks(orig, rw, full=None, type_changes=None, *, doc_type=None):
+def meaning_risks(orig: str, rw: str, full: dict | None = None, type_changes: Sequence | None = None, *, doc_type: str | None = None) -> list:
     doc_type = normalize_doc_type(doc_type)
     if full is None:
         full = full_diff(orig, rw)
@@ -476,7 +480,7 @@ def meaning_risks(orig, rw, full=None, type_changes=None, *, doc_type=None):
             _LAST_TYPE_RANGES[0] = None
     return _meaning_risks(_Sides(orig, rw), full, type_changes, doc_type=doc_type, modality=modality, logic=logic)
 
-def _meaning_risks(sides, full, type_changes, groups=None, doc_type=None, modality=None, logic=None):
+def _meaning_risks(sides: _Sides, full: dict, type_changes: Sequence | None, groups: list | None = None, doc_type: str | None = None, modality: list[dict] | None = None, logic: list[dict] | None = None) -> list:
     if groups is None:
         groups = _sentence_pairs(sides, full)
     found = (_number_risks(sides, full, groups) + _negation_risks(sides, groups) + _swap_risks(sides, groups)
@@ -535,7 +539,7 @@ _QUOTE_DROP = re.compile(r"[\s、。，．,.!！…‥・〜~－-]|\.\.\.")
 
 _ADD_TIME_LINK = re.compile(r"(?:とき|(?<![日同当常定随一臨即瞬何毎])時)(?:に|は|、)|(?<![実交国])際(?:に|は|、)|(?:直後|最中)に")
 
-def _addition_novelty(span, old_doc, old_bigrams=None):
+def _addition_novelty(span: str, old_doc: str, old_bigrams: set[str] | None = None) -> float:
     words = [w for w in _ADD_CONTENT.findall(span)]
     if not words:
         return 0.0
@@ -545,7 +549,7 @@ def _addition_novelty(span, old_doc, old_bigrams=None):
         new = [w for w in words if not any(w[i:i + 2] in old_bigrams for i in range(len(w) - 1))]
     return len(new) / float(len(words))
 
-def _addition_time_to_cause(old, span):
+def _addition_time_to_cause(old: str, span: str) -> bool:
     cause = set(_ADD_CONTENT.findall(span))
     for m in _ADD_TIME_LINK.finditer(old):
         before = old[max(old.rfind("。", 0, m.start()), old.rfind("、", 0, m.start())) + 1:m.start()]
@@ -553,7 +557,7 @@ def _addition_time_to_cause(old, span):
             return True
     return False
 
-def _addition_cause_span(text, fam, start, end):
+def _addition_cause_span(text: str, fam: str, start: int, end: int) -> str:
     if fam == "result" and not re.match(r"につなが|をもたら|に寄与|に貢献|が功", text[start:]):
         stop = text.find("。", end)
         return text[end: stop if stop >= 0 else len(text)]
@@ -561,7 +565,7 @@ def _addition_cause_span(text, fam, start, end):
     cut = max(left.rfind("、"), left.rfind("。"), left.rfind("は"))
     return left[cut + 1:]
 
-def _addition_promise_risk(doc, group, i, j):
+def _addition_promise_risk(doc: _AdditionDocument, group: _AdditionGroup, i: int | None, j: int) -> list[dict] | None:
     body = group.bodies[1][j]
     clauses = doc.find('promise', body.text)
     if not clauses:
@@ -615,14 +619,16 @@ def _addition_promise_risk(doc, group, i, j):
             'names': [name for _, name, _, _, _ in weak]}))
     return out
 
-def _addition_claim_risks(doc, group, i, j):
+def _addition_claim_risks(doc: _AdditionDocument, group: _AdditionGroup, i: int | None, j: int) -> list[dict]:
     body = group.bodies[1][j]
     out, remaining = [], []
     causes = doc.find('causal', body.text)
     if causes:
         group.prepare_causal()
+        assert group.causal is not None
     for cause in causes:
         for k in group.context(0, i):
+            assert group.causal is not None
             if group.causal[k]:
                 group.causal[k] -= 1
                 break
@@ -645,7 +651,7 @@ def _addition_claim_risks(doc, group, i, j):
                 'joined_lines': group.joined_lines[body.text] if joined else []}))
     return out
 
-def _addition_risks(sides, groups, risks, masks):
+def _addition_risks(sides: _Sides, groups: list, risks: Sequence, masks: Sequence) -> list:
     if not groups:
         return []
     prepared = [_AdditionGroup(source, masks) for source in groups]
@@ -671,10 +677,10 @@ def _addition_risks(sides, groups, risks, masks):
         out.extend(claims)
     return out
 
-def _quote_normalize(text):
+def _quote_normalize(text: str) -> str:
     return _QUOTE_DROP.sub("", unicodedata.normalize("NFKC", text).replace("?", "？"))
 
-def _line_quotes(text):
+def _line_quotes(text: str) -> tuple:
     stack, found, tops = [], [], []
     for position, char in enumerate(text):
         if char in _QUOTE_CLOSE:
@@ -693,7 +699,7 @@ def _line_quotes(text):
     found.sort()
     return found, tops
 
-def _blank_masked(masker, text, start):
+def _blank_masked(masker: _Masker, text: str, start: int) -> str:
     end = start + len(text)
     first = max(0, bisect_right(masker.lefts, start) - 1)
     chars = None
@@ -710,7 +716,7 @@ def _blank_masked(masker, text, start):
 
 class _QuoteSide:
 
-    def __init__(self, sides, side, masker):
+    def __init__(self, sides: _Sides, side: int, masker: _Masker) -> None:
         rows = sides.analyses[side]["lines"]
         self.quotes, self.outside, self.count = {}, {}, Counter()
         by_line = OrderedDict()
@@ -736,7 +742,7 @@ class _QuoteSide:
             for sentence, offset in zip(sentences, starts):
                 self.outside[sentence.start] = _quote_normalize(outside[offset:offset + len(sentence.text)])
 
-def _quote_risks(sides, groups, masks=None):
+def _quote_risks(sides: _Sides, groups: list, masks: Sequence | None = None) -> list:
     masks = masks or (_Masker(sides, 0), _Masker(sides, 1))
     old_side, new_side = _QuoteSide(sides, 0, masks[0]), _QuoteSide(sides, 1, masks[1])
     out = []
@@ -789,12 +795,12 @@ def _quote_risks(sides, groups, masks=None):
                                   "dialogue": bool(_DIALOGUE.fullmatch(sides.lines[0][sentence.line - 1].strip()))}))
     return out
 
-def _review_section(candidates, **fields):
+def _review_section(candidates: list[dict], **fields: object) -> dict:
     result = {"level": "review", "candidate_count": len(candidates), "candidates": candidates}
     result.update(fields)
     return result
 
-def _review_candidate(subkind, old, new, detail):
+def _review_candidate(subkind: str, old: _Body | None, new: _Body | None, detail: dict) -> dict:
     return {"subkind": subkind, "level": "review", "old_line": old.line if old else None,
             "new_line": new.line if new else None, "old": old.raw if old else None,
             "new": new.raw if new else None, "detail": detail}
@@ -808,7 +814,7 @@ _CITATION = re.compile(
 
 _CITATION_KEY = str.maketrans({"（": "(", "）": ")", "，": ",", "、": ",", "–": "-", "—": "-", "−": "-"})
 
-def _citation_key(text):
+def _citation_key(text: str) -> str:
     return re.sub(r"\s+", "", text.translate(_CITATION_KEY))
 
 _SCIENTIFIC_VALUE = re.compile(r"(?<![A-Za-z0-9_.])[0-9]+(?:\.[0-9]+)?[ \t　]*"
@@ -828,7 +834,7 @@ _ADDRESSEE = re.compile(r"(?m)(?:^[ \t]*(?:宛先[：:][ \t]*)?|(?<=様、)[ \t]
 _ADDRESSEE_FAMILY = ("婆", "爺", "母", "父", "娘", "息子", "奥", "嫁", "兄", "姉", "坊")
 _VALUE_SKIP_KINDS = frozenset(("code", "frontmatter", "html_block", "reference_definition"))
 
-def _value_tokens(sides, side, regex):
+def _value_tokens(sides: _Sides, side: int, regex: re.Pattern[str]) -> list:
     text = sides.texts[side]
     analysis = sides.analyses[side]
     spans = sorted((a, b) for a, b, kind in analysis["protected_spans"] if kind in _BODY_MASK_KINDS)
@@ -857,7 +863,7 @@ def _value_tokens(sides, side, regex):
         out.append((key, _Body(value, raw, line, a)))
     return out
 
-def _value_places(sides, groups):
+def _value_places(sides: _Sides, groups: list) -> tuple[dict, dict]:
     places = ({}, {})
     for g_index, group in enumerate(groups):
         for side, start_key, end_key, name in ((0, "old_start", "old_end", "old"), (1, "new_start", "new_end", "new")):
@@ -870,7 +876,7 @@ def _value_places(sides, groups):
                     entry[1].append((sentence.start, sentence.start + len(sentence.text), s_index))
     return places
 
-def _sentence_at(ranges, position, starts_of):
+def _sentence_at(ranges: Sequence, position: int, starts_of: dict) -> _Sentence | None:
     starts = starts_of.get(id(ranges))
     if starts is None:
         ordered = all(ranges[k][1] <= ranges[k + 1][0] for k in range(len(ranges) - 1))
@@ -883,7 +889,7 @@ def _sentence_at(ranges, position, starts_of):
         return ranges[k][2]
     return None
 
-def _uncancelled_tokens(old, new, places=None, groups=None):
+def _uncancelled_tokens(old: list, new: list, places: tuple | None = None, groups: list | None = None) -> list:
     tagged = []
     for side, tokens in ((0, old), (1, new)):
         rows = []
@@ -900,7 +906,7 @@ def _uncancelled_tokens(old, new, places=None, groups=None):
     alive = [[True] * len(rows) for rows in tagged]
     pair_maps = [dict(group["pairs"]) for group in groups] if groups is not None else []
 
-    def cancel(old_key, new_key):
+    def cancel(old_key: Callable[[tuple], object], new_key: Callable[[tuple], object]) -> None:
         waiting = {}
         for j, row in enumerate(tagged[1]):
             key = new_key(row) if alive[1][j] else None
@@ -920,7 +926,7 @@ def _uncancelled_tokens(old, new, places=None, groups=None):
     cancel(lambda row: 0, lambda row: 0)
     return [[(row[0], row[1]) for k, row in enumerate(rows) if alive[side][k]] for side, rows in enumerate(tagged)]
 
-def _citation_number_covered(old, new, risks):
+def _citation_number_covered(old: tuple | None, new: tuple | None, risks: Sequence) -> bool:
     a, b = old[0] if old else "", new[0] if new else ""
     if old and new and re.sub(r"[0-9]+", "", a) != re.sub(r"[0-9]+", "", b):
         return False
@@ -947,7 +953,7 @@ def _citation_number_covered(old, new, risks):
             return False
     return bool(Counter(re.findall(r"[0-9]+", a)) != Counter(re.findall(r"[0-9]+", b)))
 
-def _immutable_values(sides, risks, groups=None):
+def _immutable_values(sides: _Sides, risks: Sequence, groups: list | None = None) -> tuple:
     out, citations = [], []
     places = _value_places(sides, groups) if groups is not None else None
     for kind, regex in (("citation", _CITATION), ("addressee", _ADDRESSEE), ("email", _EMAIL),
@@ -996,7 +1002,7 @@ def _immutable_values(sides, risks, groups=None):
                 out.append(item)
     return _review_section(out, meaning_risk_count=len(citations)), citations
 
-def _where(old_line, new_line):
+def _where(old_line: int | None, new_line: int | None) -> str:
     if old_line is not None and new_line is not None:
         return "（{}行目）".format(old_line) if old_line == new_line else "（元{}行目 → 後{}行目）".format(old_line, new_line)
     if old_line is not None:
@@ -1005,7 +1011,7 @@ def _where(old_line, new_line):
         return "（後{}行目）".format(new_line)
     return ""
 
-def _risk_line(risk):
+def _risk_line(risk: dict) -> str:
     kind, subkind, detail = risk["kind"], risk.get("subkind"), risk.get("detail") or {}
     old_line, new_line = risk.get("old_line"), risk.get("new_line")
     where = _where(old_line, new_line)
@@ -1014,6 +1020,7 @@ def _risk_line(risk):
                 "決まった・済んだ・約束した形に変えていないか確かめ、変えていれば原文の状態に戻してください。".format(
                     where, "、".join(detail["words"])))
     if kind == "promise":
+        assert subkind is not None
         label = {"added": "書き手の約束", "guarantee": "保証", "prevention": "再発防止の誓い"}[subkind]
         advice = "依頼にない誓いなら外してください。" if subkind == "prevention" else "原文と依頼にない{}なら外してください。".format(
             "約束" if subkind == "added" else "保証")
@@ -1043,7 +1050,7 @@ def _risk_line(risk):
                 "原因と結果とは書いていません。因果の主張に強めていないか確かめ、強めていれば原文の言い方に戻してください。".format(
                     where, detail["from"], "、".join(detail["old_hits"]), detail["to"], "、".join(detail["new_hits"])))
     if kind == "number_qualifier":
-        def side(number, names, markers):
+        def side(number: int | None, names: Collection, markers: list[str]) -> str:
             label = "・".join(_QUALIFIER_LABELS[name] for name in names) or "なし"
             return "{}（{}）".format(number, label) if not markers else "{}（{}: {}）".format(number, label, "、".join(markers))
         change = "{} → {}".format(side(detail["old_number"], detail["from"], detail["old_markers"]),
@@ -1132,7 +1139,7 @@ def _risk_line(risk):
         return "{}{}: {}".format(label, _where(None, new_line) if new_line is not None else where, detail.get("text", ""))
     return "{}{}".format(kind + ("/" + subkind if subkind else ""), where)
 
-def _modality_side(names, items):
+def _modality_side(names: str, items: Sequence) -> str:
     if names == "断定":
         return "なし（断定）"
     members = dict(_MODALITY_NAMES)
@@ -1142,7 +1149,7 @@ def _modality_side(names, items):
         parts.append("{}（{}）".format(name, "、".join(hits)) if hits else name)
     return "、".join(parts)
 
-def _risk_section(d):
+def _risk_section(d: dict) -> str:
     risks = d.get("meaning_risks") or []
     if not risks:
         return ""
@@ -1161,7 +1168,7 @@ def _risk_section(d):
         lines.append("- 文の種類を表す語が変わった: {}件（下の「■ 文の種類を表す語が変わった文」を見る）".format(marks))
     return "\n".join(lines)
 
-def _rule_lines(d, rewritten_only=True):
+def _rule_lines(d: dict, rewritten_only: bool = True) -> list:
     lines = []
     if d["markers"]:
         lines.append("■ 言い回しの種類の増減（意味が変わりやすいところ）")

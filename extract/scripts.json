@@ -5,7 +5,7 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "e0177404840178cb6dfb648b19b9928380abd04a",
+    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e",
     "skill_dir": "skills/yomiyasu"
   },
   "modules": [
@@ -103,11 +103,12 @@
     "blank_lines": "collapse"
   },
   "limits": {
-    "part_body_bytes": 84000,
+    "part_body_bytes": 87000,
     "file_bytes": 90000
   },
   "packing": "scc",
   "allowed_imports": [
+    "__future__",
     "array",
     "bisect",
     "collections",
@@ -115,9 +116,11 @@
     "hashlib",
     "json",
     "os",
+    "pathlib",
     "re",
     "sys",
     "types",
+    "typing",
     "unicodedata"
   ],
   "unicode_notice": null,
@@ -125,13 +128,13 @@
     {
       "id": "part-head",
       "text": "extract/py/part_head.py",
-      "text_sha256": "48d24da8ab46f206f3374a95e39ca528ac9af7dc7976d6cfdffeb8765fcccdb3",
+      "text_sha256": "389f23df287988a3a2ba101bc38eccd14f1e88e9803f93d22c19f2a5a2c225a9",
       "reason": "部品の docstring と、取り出した文が使う import（本体の import の文は名前で指せないので mini が書く）。部品を読めないときの扱い"
     },
     {
       "id": "check-head",
       "text": "extract/py/check_head.py",
-      "text_sha256": "ff15f811bd40775882210cc836fe690259672a3561d28def32a1f323bcca73af",
+      "text_sha256": "7aa3ac1076b109f1561fcbf707c165a1575e07fe0395c81db37dbb42042cbb68",
       "reason": "mini_check.py の docstring、import、使い方の文、状態の行。部品を読めないときに状態の行を出す扱い"
     },
     {
@@ -270,111 +273,123 @@
     },
     {
       "module": "vis",
+      "name": "MarkdownLine",
+      "stmts": 1,
+      "sha256": "404af35715aaa50655f0142ed4d6a7430f90248460de70af64e4d74b16454030"
+    },
+    {
+      "module": "vis",
+      "name": "MarkdownBlock",
+      "stmts": 1,
+      "sha256": "09a95850a4f09b67e54982d7ec983b5404318abb95986fc3e56c4f9ca342cc45"
+    },
+    {
+      "module": "vis",
       "name": "unicode_whitespace",
       "stmts": 1,
-      "sha256": "d8a9cbbf833ae98990cca3a293087367155234b8797fa7524b2ca776af9d495b"
+      "sha256": "1077362968c3746582d2f8c41cece303b429bed6451b962fc7acdb95f5017bf5"
     },
     {
       "module": "vis",
       "name": "_escaped",
       "stmts": 1,
-      "sha256": "effbf35f41043a7418db75c487b3b2df63b26fdbfa67968ccfb19e5fb21ee9ca"
+      "sha256": "4fdbff996d2582494f19b4d0456ba2260944c3cecd2e5ac06f503329ad730acb"
     },
     {
       "module": "vis",
       "name": "_tag_space_end",
       "stmts": 1,
-      "sha256": "0440789d69bd6cbcc6b80bb0adcd3db405f8d836c4cf89dc341f782f0791a1c8"
+      "sha256": "f6b4678ad9ecee99206a3011529a9cf71927f784a9f631312777e0b2f89110b3"
     },
     {
       "module": "vis",
       "name": "_terminator_positions",
       "stmts": 1,
-      "sha256": "20d8f2d93e2ee1f1ed3bae4cd30831f9cec980c2caf1dfaeab640783eef09aa9"
+      "sha256": "93b601a841c5b9397185ed0e086aeb6c3ca07bfa0667be2c7edc68bdb6e5cef5"
     },
     {
       "module": "vis",
       "name": "_tag_end",
       "stmts": 1,
-      "sha256": "5c833bdc39c09a5a4ea88d4b9ff939adf7a8c480a7a682a9a56e140e8828bf0b"
+      "sha256": "d3f2bd863b28d88d32a4261a16fd207468bc3e9499f09bf4558eb00c82095190"
     },
     {
       "module": "vis",
       "name": "_link_end",
       "stmts": 1,
-      "sha256": "cf0c2864b6d61657822e4df98145be60ce1a72e1280a23d536a813a9dee7b7df"
+      "sha256": "62956d555b35673d4375bc894849be4295e2c0710c90bc4f5ec429d7cba42309"
     },
     {
       "module": "vis",
       "name": "inline_protected_spans",
       "stmts": 1,
-      "sha256": "eb925fe9a632d30185ab8f53858091538f3b869eaf362b79bbf8f356efdc9522"
+      "sha256": "668830857f449d405385c75b305d43932fd6615ebc884df4e6d2b3c6066b3ed9"
     },
     {
       "module": "vis",
       "name": "_columns",
       "stmts": 1,
-      "sha256": "ad91733b72cbe9b1f4968d7e5449b814e39f402f2e85fb51c43aedd7bc261b40"
+      "sha256": "8649e928ae5f25e1ae7527074bc5e096b52e9edf158d82bbf11f9aa585f07e89"
     },
     {
       "module": "vis",
       "name": "_containers",
       "stmts": 1,
-      "sha256": "c26c638afa19250872c089529a6c94975febfcba6f9fc665f336c6ac3904621e"
+      "sha256": "d4f511e234f071559bd77ba41a93954b0378ec36d8d3aa31292e0d1362176147"
     },
     {
       "module": "vis",
       "name": "_physical_lines",
       "stmts": 1,
-      "sha256": "b8a42741efd63111120cb4ba6ad3b047e2e389b9879c13486d8e0157509e5c5f"
+      "sha256": "2ecff3637d3699842d7b5122514076b2b4cf661f91d75cd6fe3a8b6521bf64b0"
     },
     {
       "module": "vis",
       "name": "_table_cells",
       "stmts": 1,
-      "sha256": "32c87df33200806630a7e73953eb06293284b9a95cdc764b2aff8fabcee64f5a"
+      "sha256": "a3b927ca57c75dd6f57a298373c87190c2455ced47a19e3fdb9c36400e557b49"
     },
     {
       "module": "vis",
       "name": "_RowCursor",
       "stmts": 1,
-      "sha256": "da3779fb97adf48ab39ae02328ee5f2ce660b80b2aca7de046cb81285ce962e4"
+      "sha256": "73571707c0bb5ff4782d0e51fb270f9b5388f21046c53c7271e29e9b4be90a98"
     },
     {
       "module": "vis",
       "name": "_reference_gap",
       "stmts": 1,
-      "sha256": "ce3ac38eb25cd607a9917c0b7f576b25155e8c20c0d3f81a24953c2cf65a303c"
+      "sha256": "36f1ff2ad226d38d91f02bd7c4cb718789798f6c8e155bfb3bf6a118c1828773"
     },
     {
       "module": "vis",
       "name": "_reference_destination",
       "stmts": 1,
-      "sha256": "0d9b28e8107411a76a78af7deef328352dff3773b5721fc9d99afcf8b83ca666"
+      "sha256": "1a441842552096471cb12fcdbce5f28da0910ddc520323cafbb67228c35d4bed"
     },
     {
       "module": "vis",
       "name": "_reference_title_end",
       "stmts": 1,
-      "sha256": "8d243b1031ae8179323c23d01a66b3e08d96868c5c75af3f36d6e90f5ca85e3a"
+      "sha256": "184d5d7273cc73ad4e2e5ee9ffcac3a92f98cac5a30d18064792d1f54fcd0a4a"
     },
     {
       "module": "vis",
       "name": "reference_definition_end",
       "stmts": 1,
-      "sha256": "89f4f56168773e6bd240a975ccf23f56a55b34e1216890bbfac769edddc859b6"
+      "sha256": "26e40de44bce3eb8ba16a96180ea6c10ccb9a5b991d7679be8915a74268d78ae"
     },
     {
       "module": "vis",
       "name": "analyze_markdown",
       "stmts": 1,
-      "sha256": "209a47e8a3231c2b2d3a33837b0e6199e3ab7255f6628cc62d6779b8f7f94468"
+      "sha256": "9eedf742d90299303c5e06c89d41ffaef475eeb8cbd67a44bf9c5169a5397f4a"
     },
     {
       "module": "vis",
       "name": "decode_source",
       "stmts": 1,
-      "sha256": "5aa057e70e4890e4fc08b231038fa69b2f904ff3aba7bfcfae6bf27e496c44d3"
+      "sha256": "fdb5cf108d0e22f34d718ab50a73443d8bfe31d073c475d24d495905424554f5"
     },
     {
       "module": "vis",
@@ -386,13 +401,13 @@
       "module": "vis",
       "name": "_normalize_choice",
       "stmts": 1,
-      "sha256": "7fa0c4e920178ba29ba16a8c4b461bac4af2f4e62419b7ac1d9a15ab52c14110"
+      "sha256": "045eeb99b9ecac0177a92641cd7eac6e1aaaf988155f828aa2714629694b44c9"
     },
     {
       "module": "vis",
       "name": "normalize_doc_type",
       "stmts": 1,
-      "sha256": "a3ff8c28f7fdd9301a1e678164fdc9d82ca8e03ba0930afe7cd44e9af83da42e"
+      "sha256": "5c5f04186194ee1f590c122a2c16421e9d2a6a000767d303877938a1e797b9db"
     },
     {
       "module": "diff",
@@ -470,31 +485,31 @@
       "module": "diff",
       "name": "_mark_positions",
       "stmts": 1,
-      "sha256": "6f9e2426fe5bc51a518b34cbbb08d1f565e044f1e9efc290ae7eb9b55ff7b7fb"
+      "sha256": "dce7415426b226b48ec336c192b10a8b127a806774229d0bea7d214e7e42678b"
     },
     {
       "module": "diff",
       "name": "_marks_in",
       "stmts": 1,
-      "sha256": "f8bbe9c7b35908cb415dd7f280268d7004b29951f828a1dd9c5e1f408be87a94"
+      "sha256": "dc6bf528b1b014dd2dfb47c3f3a60a027cdea17ac3e1f3daaa7c8d8e60bf08cc"
     },
     {
       "module": "diff",
       "name": "_sentence_spans",
       "stmts": 1,
-      "sha256": "5cf72e9f02c47ecd582e7f9703926cd951f2154720095dd634e00c2585d6ca7a"
+      "sha256": "26ff2150804713b02550182868bde17c7e5e727c52f6021927416e06b377bcf7"
     },
     {
       "module": "diff",
       "name": "_slide_to_sentence_edges",
       "stmts": 1,
-      "sha256": "daed6d17df55cdff4fea9d91093cbdcec3f4348f5e42d09e10c9236c81fbd635"
+      "sha256": "ec44154b35d3d036ff2ca3b89e6226c546c8c255894ebb71953279f0e8c3f04b"
     },
     {
       "module": "diff",
       "name": "_bigrams",
       "stmts": 1,
-      "sha256": "cad5ab8f477a142d20437bd661d4abc5f49526fd800b441c116974aa9ec70148"
+      "sha256": "d33b10ea0cc63e36e27c29c95ae27859726cc8a23f0aa22e1ff72a33e3cedfab"
     },
     {
       "module": "diff",
@@ -506,37 +521,37 @@
       "module": "diff",
       "name": "_type_changes",
       "stmts": 1,
-      "sha256": "4ee8f208e398fc5d5b20692acbb702a8217daa234ff5431e0c6841b60fd2e3c2"
+      "sha256": "83e27263041ffad84397c3ef0ceb9f05f76b5ef452c49bcd97af2012876a14fd"
     },
     {
       "module": "diff",
       "name": "_range_sentences",
       "stmts": 1,
-      "sha256": "5ddd31913da0c5b95b073f7a68e032892e595cdfccbbea9561532e8211fd9bcc"
+      "sha256": "9a46f8894aea47e7ccc3f9b2d7b13fab0374112efe776e8a41818f6de357c3e8"
     },
     {
       "module": "diff",
       "name": "_type_ranges",
       "stmts": 1,
-      "sha256": "4078b44b5787763379e0b5419a095f37c81366d87b7b451b2e0dd751f9159f67"
+      "sha256": "f8d504d62581f909eb65ae2163a97a8a6063701cdb7b1d7c5fce7a1908d64210"
     },
     {
       "module": "diff",
       "name": "_overlapping",
       "stmts": 1,
-      "sha256": "4c9ebdac9104a15013467a729732efe1f2ea1c12b48f635c0f7482cbaf9a8820"
+      "sha256": "51216ffc033ae0e4b4c57fae7f9d0927266d531501be0fd5a20ab3e341194585"
     },
     {
       "module": "diff",
       "name": "_pair_gone_sentences",
       "stmts": 1,
-      "sha256": "9bc46eed29ad1f22414f2decd529bb64755c910ce8298e7649c85c7ba172eff8"
+      "sha256": "b3038a5bf275eb340379e524e1a0a00095ac961206217251cb4bfb5f10d8970d"
     },
     {
       "module": "diff",
       "name": "_widen_to_sentences",
       "stmts": 1,
-      "sha256": "b77f5c46a8f2ee19d1a6586ed76de72316f7f0221e566c82e741340e6cc9ab76"
+      "sha256": "1a5cca6c3dae1d1fb52614e21f47177972705fcae7ba0600ebfc1121963235c3"
     },
     {
       "module": "diff",
@@ -596,25 +611,25 @@
       "module": "diff",
       "name": "_modality_positions",
       "stmts": 1,
-      "sha256": "25d9fdf694867a54a0092047e054276371119dd718fd146012835229e0a904be"
+      "sha256": "c01405e72d2824af6f981a5679b2e962e3d564d1a9edabcba526969fb57a965b"
     },
     {
       "module": "diff",
       "name": "_modality_names",
       "stmts": 1,
-      "sha256": "6e4a9566418b41a00908fee8bd7e98f33ebe1e96b6f4daa8acb7337d42f897d7"
+      "sha256": "89d3b3c3528d623513e157242a02a820b6e7b99ba37473918fbcbd439d1f6017"
     },
     {
       "module": "diff",
       "name": "_shared_ranges",
       "stmts": 1,
-      "sha256": "a20cced60154c4591f762d81a9592d7098a079404b0d4df9ea19353f924e0550"
+      "sha256": "187b7c3d2ba2309a9969061c8c7c2e1da7eec34ea02025318e5e4eb96b78b609"
     },
     {
       "module": "diff",
       "name": "_modality_changes",
       "stmts": 1,
-      "sha256": "ab0b1b4f4134880501515f6886914a76a20d3a436b19ca9c7ba7b903b669e261"
+      "sha256": "ea27c061709c44060763e4c3d5b3785ce0c1d351a1c680f6b75501c646c045d9"
     },
     {
       "module": "diff",
@@ -716,43 +731,43 @@
       "module": "diff",
       "name": "_choice_item_start",
       "stmts": 1,
-      "sha256": "dd5a216b9e6af39ef61b72e581462be408598692a5decc01a3b3098fc8dc775b"
+      "sha256": "22d31b063ecdd4831d3f1fa60a89f8db0622fa37c2839cf419941fcf1aab6fd9"
     },
     {
       "module": "diff",
       "name": "_logic_positions",
       "stmts": 1,
-      "sha256": "c96152e955effb66ec163043c91ed589a3a05981484ee57cbe9c009c1112a501"
+      "sha256": "dabef69a852d7280796d75d9ebc4c07ac4f02d70d447c39583027526c62bec54"
     },
     {
       "module": "diff",
       "name": "_logic_hits",
       "stmts": 1,
-      "sha256": "8f4aed52d9d2a3c3aead0da1bde5fae588402ffc0f42f2dbc6f80cd866dbbd61"
+      "sha256": "3bf3e1af01a83510383c57ff85d466d7c722f2d2fc44cccba04d7f85f1e5ad2f"
     },
     {
       "module": "diff",
       "name": "_logic_tails",
       "stmts": 1,
-      "sha256": "f20da6996ffa07bdb9ce9e36a227418ca4267b58c8c9569e0cbd8cb5dfcb9e28"
+      "sha256": "b2c7158c10f1099fefeaca58e3d35a58c0235de5ab890f5b77fa04d94bbf4656"
     },
     {
       "module": "diff",
       "name": "_adnominal_noun",
       "stmts": 1,
-      "sha256": "ac26ea9440b48bbc5684632f089c1fbac8180f80d1c131e7927ec9588babbf2b"
+      "sha256": "2b702e796b41dff96f703e9fec5fabcd3820dfa014f0ae95244791ca4b303670"
     },
     {
       "module": "diff",
       "name": "_unique",
       "stmts": 1,
-      "sha256": "f8fbe39056c4551b45799e43c3a9f0c5a3b685a3ab41541f871c39c5f5be0faf"
+      "sha256": "4134ad68677bf461f649df3d9fb2946398a14219b1a2935f774944c6f6500274"
     },
     {
       "module": "diff",
       "name": "_logic_changes",
       "stmts": 1,
-      "sha256": "f373bd0e950b7a5e113f43e791ca05f41c5129cdee771b9ccc9afdd3a4172222"
+      "sha256": "61b46042a7ac329a30bb7488a0c0067885209294ecfe180a2f13083edf121964"
     },
     {
       "module": "diff",
@@ -878,37 +893,37 @@
       "module": "diff",
       "name": "_common_prefix_len",
       "stmts": 1,
-      "sha256": "cd9f6511acc5097b91d30c56964aa92201321c11afd0ae99d2ea8ccf2c8ab023"
+      "sha256": "51e2ba9d3f3fc5a4b09b44542ce42153bf425011cd38cd3644b60360037eac2a"
     },
     {
       "module": "diff",
       "name": "_common_suffix_len",
       "stmts": 1,
-      "sha256": "d55bcd45436177aa2a83551660b09c33cccc77c42ca95872e35b475fbcde19bd"
+      "sha256": "f785ab2b2dcd6adbbf8c4719bd508b7f4039b5b643a9300f3eddd0d8d0b1b2af"
     },
     {
       "module": "diff",
       "name": "_automaton_longest",
       "stmts": 1,
-      "sha256": "b2b8593195a575e134dbd74dd209fb336dd8b6e401c24ca9af39a1f57274a27a"
+      "sha256": "47a0e3d2e3a1648af4cdbfc7b2d4de1770d39e2caf0bc11b0a6b803cd72e6e34"
     },
     {
       "module": "diff",
       "name": "_gram_index",
       "stmts": 1,
-      "sha256": "aed1f1a4b77e70449d12977a032e8797eca4326d05e90e0cf2ddf46cbfc91216"
+      "sha256": "7723bc03c22690ed5342aa61a48767a00045b614d922765931fffbf819d980b3"
     },
     {
       "module": "diff",
       "name": "_rolling_hashes",
       "stmts": 1,
-      "sha256": "1f6230125823a4b634a8cf86d345e56a68f80c41b5261f7416a20deb303325c4"
+      "sha256": "8e32dd9b187bbbbafcfa4d89c0fdd1e8ce57aa4f8feba61b556ade03f2323ad9"
     },
     {
       "module": "diff",
       "name": "_ExactSequenceMatcher",
       "stmts": 1,
-      "sha256": "f47d0863b9d9b8e1e722602cd5fade3dacc5d1c3f794c388402dc8a80ca27841"
+      "sha256": "520ea1ee2ea5cd89a1b9b9490b4eed8b72c25618e581adedb2a0cd7ea71c9dc5"
     },
     {
       "module": "diff",
@@ -920,7 +935,7 @@
       "module": "diff",
       "name": "bold_lines",
       "stmts": 1,
-      "sha256": "9a4192be582920c01a1e4c9cd2a6561c3644f4f74e7ba8bed13a513b955f9046"
+      "sha256": "fc1b7a0ae0b73f75e6724460e3ec0f6862424a16882ca9c34aa580ce00253407"
     },
     {
       "module": "diff",
@@ -986,25 +1001,25 @@
       "module": "diff",
       "name": "_split_lines",
       "stmts": 1,
-      "sha256": "548cc926321dce48563a3beb89ccd90d23963e196c1715bcbacdb3a973b2f261"
+      "sha256": "23ca384bab1d025667c95915303c28bb2a1a9496771a903257981391aad0cbb5"
     },
     {
       "module": "diff",
       "name": "_line_starts",
       "stmts": 1,
-      "sha256": "93bc11acfb46ac200595a57355f1e5397d201f81b14e9493460c5f64360c4f11"
+      "sha256": "45dcb347ebd96ec4a0270e15c642c756581071d64c72b0b516fffe4125f71a78"
     },
     {
       "module": "diff",
       "name": "_is_blank",
       "stmts": 1,
-      "sha256": "c21b520ddfabd9b6aa22586413c78dbe30c93532e1272b02d2b2d001fdc15bda"
+      "sha256": "4a1d44721f7bab7d1b5033d5859fffb4eccecb3db01d9260e9676b5c3aea93db"
     },
     {
       "module": "diff",
       "name": "_analyze",
       "stmts": 1,
-      "sha256": "b3aa77da639db0dc2318ea470325d8bea3426bf1b163fc5f17f5ba661a351306"
+      "sha256": "44a229af425d4a2bf5428fcd58ea5d692957aeff1ca9016e85bfb324e6b8831d"
     },
     {
       "module": "diff",
@@ -1016,7 +1031,7 @@
       "module": "diff",
       "name": "_align",
       "stmts": 1,
-      "sha256": "384e89ceecac0442d041528140b32ad5e1437ef8b67af13d8f88707ca3d18834"
+      "sha256": "418d845768ca9806347ac8d260f8ffc99d70ae109b27b063474936ea9737f9b5"
     },
     {
       "module": "diff",
@@ -1040,103 +1055,103 @@
       "module": "diff",
       "name": "_align_range",
       "stmts": 1,
-      "sha256": "282075f6c24f2cba68b55434ecae8fc091646705b7e588ca8a7afa1db9b540e1"
+      "sha256": "21bf00ea065faabefff1813d41abdedf9c7734f61551548f31306834f9e64400"
     },
     {
       "module": "diff",
       "name": "_unique_anchors",
       "stmts": 1,
-      "sha256": "96b7de5993956591006a424d423614a4406511537072c874446b9d97b295dcfc"
+      "sha256": "f1939c49a52d373ecca6c1e88d2d1b34236c0ef32af9aa5c5e96782604c3cdc4"
     },
     {
       "module": "diff",
       "name": "_fill_gap",
       "stmts": 1,
-      "sha256": "93d7db8b0001de4df28d03884942c02b7fb9bfa1cfc9af79a795396ddc84442c"
+      "sha256": "b9b78592dc308207e8e7ab67e5f19d54218713db3b858437d3b843e02bc9c3fe"
     },
     {
       "module": "diff",
       "name": "_common_affix",
       "stmts": 1,
-      "sha256": "f32c0fe03eb7e33091e1d47e9a6ac913e6cfdd960a5b4d2144e633be23465601"
+      "sha256": "aa442f0e9c894eda79277bfb8c76e4e9ebccdcbef59890a97f26b279ff64e99d"
     },
     {
       "module": "diff",
       "name": "_affix_ratio",
       "stmts": 1,
-      "sha256": "f53ee685af70776d25b13d20bd836f22051e7f0dcbe41f10c0bb8c3cfd7507f1"
+      "sha256": "bd20f416c2081044f534f80b8eef5f80ef188a672f375bec6064e764c172dbb8"
     },
     {
       "module": "diff",
       "name": "_pair_similar",
       "stmts": 1,
-      "sha256": "570d7cd9f229cb57238c077024e3b3d04454234b0e970a3ece62333566422eeb"
+      "sha256": "c5c1bc834c341c0a5512ffa91292e311eb8723e46b4f99da8e75a9ef24eefb5c"
     },
     {
       "module": "diff",
       "name": "_opcodes",
       "stmts": 1,
-      "sha256": "6b3ee88ad6905321027f85112010d4fbf0a308845325a30191111b889da737b2"
+      "sha256": "28a20fa23243cb4bf1553f493e019809694edf10fce689792aa930968362bcb9"
     },
     {
       "module": "diff",
       "name": "_merge_segments",
       "stmts": 1,
-      "sha256": "2c8a7ed3f80d5568440e3e0135f2655c980a89a7469f057f5bb67c1d978bb9a1"
+      "sha256": "b71245f58cc0d308873fa5d9f4a4d95e4356f304c43ee8a9ac64acd4d2ba4bf2"
     },
     {
       "module": "diff",
       "name": "_char_segments",
       "stmts": 1,
-      "sha256": "d8c07174fc0d947dacdf2d5eae2d67606cb1c78449b5218d28a3c3f42a215972"
+      "sha256": "a744411406409627d5dac1961986abdac91644eec23e2998ad4617ce102284df"
     },
     {
       "module": "diff",
       "name": "_fragments",
       "stmts": 1,
-      "sha256": "3b7bd94bb5e66b27f44c5d91d720892168cebe8e5d8688897897db7b21fbc46d"
+      "sha256": "3d56babf48c7a1cab3f1b75bb211eb2a34032e47acc8c4d4c054546446b181d7"
     },
     {
       "module": "diff",
       "name": "_plan_segments",
       "stmts": 1,
-      "sha256": "b5da5792de9937c1fc12ed2cd4c35fbcc60bc9ade2c2e357667f12f7bd6a57dd"
+      "sha256": "db02c115998f2a62da08bbf237bde235bfd29edef0ed2686cec6c93ea7c09608"
     },
     {
       "module": "diff",
       "name": "_kinds",
       "stmts": 1,
-      "sha256": "8d0b0a313b6a2921c15266ab71dd737b39ee79c14b43300fde031bd0e37543a5"
+      "sha256": "33d4edd3c2d3b0fed67f3e7fcc394960f047b60c73cfd1c04ac0d4c908331c56"
     },
     {
       "module": "diff",
       "name": "_Sides",
       "stmts": 1,
-      "sha256": "41d975ee41f24f86122ae55e07ef2a8c7c543fa1e52109f0c3270f5378c784ba"
+      "sha256": "dfd254385ed69b8e0a24249ad21396bb04c605d6c78f1f3f2391d6a9f1d3c4ec"
     },
     {
       "module": "diff",
       "name": "full_diff",
       "stmts": 1,
-      "sha256": "f5cb84ba3b0ec1a1819da5f1b30107b4decfff03dc696df2d49e81690347fc74"
+      "sha256": "da97a2e69d9530f9395c93816f5368921641c4a7d7030fde14af6fed95894919"
     },
     {
       "module": "diff",
       "name": "_build_full_diff",
       "stmts": 1,
-      "sha256": "64c5cb7427c159d92379581e53832b54e544acb66d63918b447ee3872927247c"
+      "sha256": "3c3bdbc802ae950ca567c67a05fa51f01ee7d823130ece2bb23ba00bc538c0d8"
     },
     {
       "module": "diff",
       "name": "_make_hunk",
       "stmts": 1,
-      "sha256": "6243b527989aca6c2fbb12ff8281c334176e178a33da83b847886b3f20ba904d"
+      "sha256": "6656f7eadc3cd84d045ef5d3302fc300a43298d152423ec2d9000f7624ff592f"
     },
     {
       "module": "diff",
       "name": "_mark_moved",
       "stmts": 1,
-      "sha256": "4e18f7b3e3c4f9ea0b4d3d1628021a702f42169940298121df1c33f70fd11424"
+      "sha256": "2c38d8a0bf978481b6ecf5bcc716e8dce1d4d5149574c99b2e755850cf6c82ce"
     },
     {
       "module": "diff",
@@ -1190,61 +1205,61 @@
       "module": "diff",
       "name": "fail_on_count",
       "stmts": 1,
-      "sha256": "ce925b1638da28944e9c4af58266ae3e4a376289b3a31a48aeaed31140f9226e"
+      "sha256": "826aa7d71255eddcb0305c7cc423e83473e8829cd34dba8d939dfb9e8c73e17d"
     },
     {
       "module": "diff",
       "name": "_risk",
       "stmts": 1,
-      "sha256": "480e5b064a4231ac011ca20ecf33d8940471423ae01b30a9b33e92f658c09bff"
+      "sha256": "ecf69aa1e70a1dfc28875e8e31f7a894c362a75c9266ab05cc3314fd6f4ca47f"
     },
     {
       "module": "diff",
       "name": "_Sentence",
       "stmts": 1,
-      "sha256": "f6ecc1b8cfa42074c3c4d2daf301706aa524b3c82b5419c8c378c46e2ab41d3f"
+      "sha256": "0a440775d01bddc96432b05af7bc5d44dad1230b85eef4bd43c7dd57f95ce70a"
     },
     {
       "module": "diff",
       "name": "_line_sentences",
       "stmts": 1,
-      "sha256": "90d105854e47eb95284edb51a93f208d34e9791e80d5d3d5d8c8439932a961e2"
+      "sha256": "3a3e34048f1800edca1f7d5429f684a8184ea1ab8dde89b45696688baf0a12e2"
     },
     {
       "module": "diff",
       "name": "_sentence_pairs",
       "stmts": 1,
-      "sha256": "18112af9afb9c2c2420a3a07c11be56c29734ce0e9d80cabf23760056093a310"
+      "sha256": "341e17c9c87528a4f2f2ab66abbc2294adfe6d8660affa7e4396402f0339c4f5"
     },
     {
       "module": "diff",
       "name": "_hunk_group",
       "stmts": 1,
-      "sha256": "d8c71095d9e6be29b8b52ac4c15a423276416a06af884019a8fd1852ff7a9110"
+      "sha256": "547b479208318e9a0cb362a644b595d72ffe803d26a2edcf842d4c354d7ed64c"
     },
     {
       "module": "diff",
       "name": "_blank_between",
       "stmts": 1,
-      "sha256": "d8c6456ce94de11f1e48ee1090088ff7c36b8aeb2225511f83f250670f48ffc1"
+      "sha256": "3cd199ba9b8a1f3931463a90392f3ca8f37d045668986f5db0a9df154d7941c2"
     },
     {
       "module": "diff",
       "name": "_run_shifted",
       "stmts": 1,
-      "sha256": "e19551cee1c6a4876f79c95bc93377c4f5f6a74d607f3f580a30c1b0ebbcae0c"
+      "sha256": "783eced9006a256fbd591a940b0131b4a4d05e70c8a9ed94ba212bd6f510503c"
     },
     {
       "module": "diff",
       "name": "_paragraph_count",
       "stmts": 1,
-      "sha256": "fca09630d81ceeaf8698f3dc456490dd8afaf62fe899c6b6e5ed32b8fcf55b82"
+      "sha256": "3103b913d5c6c5bef129db9f580be6c54404a01800b8fd3f4f4b76a69ae7d50b"
     },
     {
       "module": "diff",
       "name": "_group_index",
       "stmts": 1,
-      "sha256": "3900a7a250392bb556f2b205a1efadaf4f8897e7cb456780e481f85b1f4ea0a4"
+      "sha256": "9ae037eee984265d9e23fb76393b260ca334b2f038584c20e062a88f6a3006c9"
     },
     {
       "module": "diff",
@@ -1286,7 +1301,7 @@
       "module": "diff",
       "name": "_unit_pattern",
       "stmts": 1,
-      "sha256": "f5ab89bb2f9b7671606693e462b6f0973b0b6148f001beab2677e681e76cd84e"
+      "sha256": "5cad74dfc94ebfb3fdeddef961a0279a0306d986626d736afceda4e5920b8451"
     },
     {
       "module": "diff",
@@ -1760,91 +1775,91 @@
       "module": "diff",
       "name": "_image_path_start",
       "stmts": 1,
-      "sha256": "934d83280a056b865684ee5536c60fa0c9580da0937bb9c817b034fbac71e605"
+      "sha256": "ec16eeb9ff209a252ed2abb36554dace9289bb8a4718c79e1df415c57c2e6381"
     },
     {
       "module": "diff",
       "name": "_Number",
       "stmts": 1,
-      "sha256": "e47ac6b369a8b036406d3fa03159116b56277ac4b83d1c6fafd76f72ddb7fde9"
+      "sha256": "3b5e8b17d36130a10391ae51b64bbd3112bd12aa56d6a24d601a31113971a7dc"
     },
     {
       "module": "diff",
       "name": "_plain_number",
       "stmts": 1,
-      "sha256": "d2b2d101b8eccf13bc7bce6cf47ead2cbfafed94278a076ec46eeb80f417e91c"
+      "sha256": "4aaac70cdc56e458eb680f9c34ed2400e38f78edb8b182a2fcf72288847158ba"
     },
     {
       "module": "diff",
       "name": "_kanji_value",
       "stmts": 1,
-      "sha256": "9bf4847beabaa17b24b71dcecbb960e53009b11e72ac8dadbdf170d2ae2e9288"
+      "sha256": "e9e4a58dd6ad216c1ce0be35bc26f8565a8f235fc72577dd0d102c2224bdf540"
     },
     {
       "module": "diff",
       "name": "_number_mask",
       "stmts": 1,
-      "sha256": "c55ba1e1bb11310639b6ec45634de295f5af294e881cef57d6e2183220e41b77"
+      "sha256": "5c4e06e0b11e12fd53a499d7e23a247f77616f182a561f59031bf6ae47818b4b"
     },
     {
       "module": "diff",
       "name": "_find_numbers",
       "stmts": 1,
-      "sha256": "98dfe8af2b2b5eb85c885319d9b4f39209327d6be1e5ec962c267e7be6dd9469"
+      "sha256": "6947daba2bcd0e7e6d34bf2e17775fe7ed184fb8befab833f7ea02d39581c105"
     },
     {
       "module": "diff",
       "name": "_kana_number_ok",
       "stmts": 1,
-      "sha256": "0fce71820d0d50a9f2e50ba3c9c67a99865b69aed4fcde68ace5ec6d5d42566a"
+      "sha256": "0cde9130f354917d905bdefa54d6180f2de041c6109cc9d542f9b088854d4318"
     },
     {
       "module": "diff",
       "name": "_kanji_head_ok",
       "stmts": 1,
-      "sha256": "7f7c3e3a83b09f0032d6b3f3f4a69613cbcef45dad6c7beff2d7bf3d45fb6595"
+      "sha256": "fb303082b61f442ff496e730c902cc2f6c02205c4abc071f16feaef13686b5d4"
     },
     {
       "module": "diff",
       "name": "_kanji_before_ok",
       "stmts": 1,
-      "sha256": "53a912af3bdb5e1d8f40fbfc53a660d175d2aea040e4eb4733609d98d8844f1e"
+      "sha256": "fef2742629cc0842dfdcd89565cf5d7cc2a803cfc155775a82ed91bd1f5aaef5"
     },
     {
       "module": "diff",
       "name": "_whole_period",
       "stmts": 1,
-      "sha256": "fdd6236d1a2657c9d64c74602a6e31671636a7db6550806af3d1e90f198c3dbe"
+      "sha256": "285f22edde0ad42d5f35315e0da7cb2b57905eb3d7446ba071f9d9ca1e951592"
     },
     {
       "module": "diff",
       "name": "_kanji_excluded",
       "stmts": 1,
-      "sha256": "d75481af8e64584bcd034935710995095fd4e1da87a6238a4fc36764ea202ccc"
+      "sha256": "868f8b9ebda92553d01afc6de9031b8673ad1ff86ffe078d38c00900fbb1b2d6"
     },
     {
       "module": "diff",
       "name": "_hour_word_before",
       "stmts": 1,
-      "sha256": "a111e9ce6dd522df97a7af19e1431b06c6d96abda350392d3b8b01bd4f7403f1"
+      "sha256": "7b683a51cefe4354f5813f25b634e2c926e81e454a273ba0eaac99267aea9053"
     },
     {
       "module": "diff",
       "name": "_join_kind",
       "stmts": 1,
-      "sha256": "d04592a9e3bb4f55c4b557b6f3d3042fb1a7ca0466214761b153a888ed115300"
+      "sha256": "ac47b516b780057c43c1ddb6a829f3ec437b2e0a932c95afd86133c8e32e1103"
     },
     {
       "module": "diff",
       "name": "_with_notation",
       "stmts": 1,
-      "sha256": "1bec552ad206cf7e63da39333df060477449f7ca465d0d72de99eac82ba1f293"
+      "sha256": "024a11d4caa29487190405162b56087253ac26a6741564176ecb29a64f016c8b"
     },
     {
       "module": "diff",
       "name": "_sentence_numbers",
       "stmts": 1,
-      "sha256": "82957a891f16b0c6103bb46bad69f760257f43bb45de28d656d80a868f588664"
+      "sha256": "99af8611089d4b23324186ddc35bcf9eb589bd77216b849dfdf51a846a59c5ab"
     },
     {
       "module": "diff",
@@ -1862,25 +1877,25 @@
       "module": "diff",
       "name": "_number_contexts",
       "stmts": 1,
-      "sha256": "6571693f0ba238048b488c0a382e2f1f16cf5ef9a0e1feb887d488ec3be82c52"
+      "sha256": "742abd94cf6b314fc0b8673c4abcfd081eac0304fd651e5ed311b5a7ae0bd2f7"
     },
     {
       "module": "diff",
       "name": "_number_texts",
       "stmts": 1,
-      "sha256": "b6203c182fb7b63b9c08123163e1bf534b9dd561eaea13095e3c5d0cc111c302"
+      "sha256": "aee23aacc3340c58659c6794e69da5531e5a814ce6e9bf749d128501b6d31d64"
     },
     {
       "module": "diff",
       "name": "_number_risks",
       "stmts": 1,
-      "sha256": "b98e743fc37c305b05c49b3156117113faaa4f27a6b5e362c1bcc69c21792474"
+      "sha256": "4574524a701e1e75d9c7360d49d57a48116bae33c3c89c3617d94909b53ec4e0"
     },
     {
       "module": "diff",
       "name": "_order_changed",
       "stmts": 1,
-      "sha256": "275ee828b9487b8f4ddd368f5dc0f3abcf6f8ef0f14d373375b5f8837d904cfa"
+      "sha256": "6f2c15cc3c63524c9cc35642c2b4a8c8e75748ef1967247bb937b7cec7990487"
     },
     {
       "module": "diff",
@@ -1892,175 +1907,175 @@
       "module": "diff",
       "name": "_lead",
       "stmts": 1,
-      "sha256": "ebbf45e32dfad5d49cb6e0337c509f104df1b395b5589d7c56bba513c3d77342"
+      "sha256": "4ce7dbe109e45212d37c377d0ac76b44e495adb590005ade01e97c05bbc70d90"
     },
     {
       "module": "diff",
       "name": "_strong_swapped",
       "stmts": 1,
-      "sha256": "9aacb63a8286b32d259e4893e2be55ce613b4f5184bbf64e3dfb19921e1d938e"
+      "sha256": "4bfc2dfcaadc128a0ba89f8a0191f8ad76ad31382fc35d31b5f0569fefb4b460"
     },
     {
       "module": "diff",
       "name": "_unit_orders",
       "stmts": 1,
-      "sha256": "20a12981150f1c10c247b96b0d2c37c61002a9f0a6627110925353a76aad13a7"
+      "sha256": "94840711dbbd8b54e4026974f81dae8a59bad423b29540637e882cdf33146f98"
     },
     {
       "module": "diff",
       "name": "_number_phrases",
       "stmts": 1,
-      "sha256": "265d4684b1b7a953e006f024c47bdcb71cca47b73416fbe1eaf67e388924b247"
+      "sha256": "fb8710a25b7d8e7ffdb5c5c405053a810c2a4a2758936ad9263a537fa3717c2b"
     },
     {
       "module": "diff",
       "name": "_cluster_partners",
       "stmts": 1,
-      "sha256": "4d826b8d0ea8450dc8d71c3b1458de35099771884eda8aea1edaae571d140fd0"
+      "sha256": "a69d8925c5e83fef4574fb736a2577d4e82a4750e86587d84464985ddf1745a2"
     },
     {
       "module": "diff",
       "name": "_moved_keys",
       "stmts": 1,
-      "sha256": "135e45b79747c2183fb0f101ae35b63171bc8ae2ff41ed0adfa5c37ee0ce9e28"
+      "sha256": "b889f3a895971a590d5ae90525bacf2204bc61fb59fcbae51579082b19c0f84e"
     },
     {
       "module": "diff",
       "name": "_text_ratio",
       "stmts": 1,
-      "sha256": "d273928f705b5860ac95f342ccbae0a9c6075801d19dff8d10cd5f482509b140"
+      "sha256": "ff01330314b1118b7c16522058ad158af27f787bea6ec69c9ebd910943a196c4"
     },
     {
       "module": "diff",
       "name": "_ratio_bound",
       "stmts": 1,
-      "sha256": "bdb0650c1eb68cc4db885460b5a2bc2aedc179336afcae29de088e17258b9705"
+      "sha256": "92533d592cea1e6e0501866e362e9f5db3cfc44ba05540dfab1095ae55c50f74"
     },
     {
       "module": "diff",
       "name": "_unpaired_around",
       "stmts": 1,
-      "sha256": "73ce61725bf337648c549762b0aa776ce0f3cfd1036b434a087de20238daf051"
+      "sha256": "737be47f8bc36db252fbd495af047de7400878ad319526eba78b0159c4cba9e7"
     },
     {
       "module": "diff",
       "name": "_quantity_text",
       "stmts": 1,
-      "sha256": "39baa4773d99fc3e360e6f58dc3345e17f5a5e893efd794de3ec072a1aade538"
+      "sha256": "97c4f140e9b3443113f01bf622e70e77a63cc52dfc484077fc4323d1e6f83dfb"
     },
     {
       "module": "diff",
       "name": "_weak_head",
       "stmts": 1,
-      "sha256": "a75f2a63e3a898247694130dafd3f6087cb3293c54d74ec528e88f6679a3b617"
+      "sha256": "9da5cc705ecf2c36f833e8d29eedd4c677f431739bff6500076ac1eff9f4fec2"
     },
     {
       "module": "diff",
       "name": "_quantity_negated",
       "stmts": 1,
-      "sha256": "fe32b018011e6c946e48ab9348b56560fe8001b6cf4bdc70d227c5cf5600d4f8"
+      "sha256": "c305e3973d38d556649b743d5c8ba21db39d51e44b1994e4a8792689cce946d5"
     },
     {
       "module": "diff",
       "name": "_head_clauses",
       "stmts": 1,
-      "sha256": "eecb08a9c2f9e01e41aab56df1e5289ea98a53d1e6900e9cd7eab52496dc2eb2"
+      "sha256": "fbda128558cafd53cc1c81d8dd37e9c19c4a4289f63dd2af19609a02626c184c"
     },
     {
       "module": "diff",
       "name": "_one_sentence_without",
       "stmts": 1,
-      "sha256": "e94cdc8fdc7a5ed308ba59cb6f57dd01f8c8dceb874e22a72171e89cac529d40"
+      "sha256": "45c030708d5c34d4074a2622dd5ceeff8267e7a93f57b06f063447ccabfc59c4"
     },
     {
       "module": "diff",
       "name": "_other_subject_masked",
       "stmts": 1,
-      "sha256": "7a2c288f1759986ebd79c8bb8bde4283c888e4ba37e29a468f4bb07e45bf4bd3"
+      "sha256": "7d310edddefd1d4bc0462f3866e24462a7338f5c2810a33b823fffc4cbed3b66"
     },
     {
       "module": "diff",
       "name": "_quantity_changed",
       "stmts": 1,
-      "sha256": "a099379bfc31929254b59ebe28bc184311baafb56b077ee1ab91d749b81b7ee0"
+      "sha256": "aa839e26ff4bd018558a4095cdaf27377bb99013efe2b48a3646dd2173856360"
     },
     {
       "module": "diff",
       "name": "_with_unpaired_text",
       "stmts": 1,
-      "sha256": "bdde8f32f69275eb88b29e87feedd1851970cb22915fb0d7e93b5fc3a6a183c4"
+      "sha256": "be91172cb0d194388c42ae043cf1362c1a4b0073ee189175853b95ac2bfa347c"
     },
     {
       "module": "diff",
       "name": "_following_unpaired",
       "stmts": 1,
-      "sha256": "19acaaf788cd9968eb6b4f8588a55f72465bcdb50714257e2a576c2bfc26c684"
+      "sha256": "bbca06ec4d758ba9f2640e3dc08f7c6c587d04fe9876c91a685d7266022203f7"
     },
     {
       "module": "diff",
       "name": "_cancel_notation",
       "stmts": 1,
-      "sha256": "6ca5acd174ef18000e468bffe2bbe738390cf90388caccb0220342db65cff31b"
+      "sha256": "0bff5dc58aa5c2d4a3ff6f225b1cb9456c0ebe89b5955c85c5ac55f80fa0163f"
     },
     {
       "module": "diff",
       "name": "_quantity_words",
       "stmts": 1,
-      "sha256": "6c98dcf1752f5207b7c91dffed1f97f7e9080bf753c08df96419eac6385a480a"
+      "sha256": "d3fb350f77158f1efc28e48333c1fdccce5ff324d84a5b2affd32fefa7eac21d"
     },
     {
       "module": "diff",
       "name": "_quantity_word_counts",
       "stmts": 1,
-      "sha256": "ff4a408f5dd9310e94d6fd731df5bba936c54022e2f5cd518a9a0890978bfc6e"
+      "sha256": "b263f52ea8ad0af7964f1fad08814f3f0a7ad433cac6e2e46fb9700f3fe31df0"
     },
     {
       "module": "diff",
       "name": "_drop_weak",
       "stmts": 1,
-      "sha256": "955c40b692e831bffead10a54798367593c8140a59f2160478ebec040123209e"
+      "sha256": "cc954b2c7046174d471cccfe31632dda4ccc7afc57e83041b0e6a52920da22fe"
     },
     {
       "module": "diff",
       "name": "_KeySet",
       "stmts": 1,
-      "sha256": "f0d0011b58752fac93d154468f46d787b8de231f91dc6ee7d1b305eced191c4c"
+      "sha256": "fcb57c08fa1722e46bed6ba83163b8fba907d9f5c62918d90322d83314d5ab72"
     },
     {
       "module": "diff",
       "name": "_notation_index",
       "stmts": 1,
-      "sha256": "8aaaced6425fa6d5c5a756d671843872b4e379bc856f48f8c0ac211f67245659"
+      "sha256": "56d422b475136c37fcbfa2aa31c8b32ec0935557135c75b01431f3ae8a6854c3"
     },
     {
       "module": "diff",
       "name": "_notation_match",
       "stmts": 1,
-      "sha256": "8b124184891370ad0d2e219dc31ba5b308f3c948b1edd2ff544aedb2e4d55caa"
+      "sha256": "cfabfebdcc7db972278ad1dd884d755146466fc31e1f4934a4639209b0a59545"
     },
     {
       "module": "diff",
       "name": "_units_fit",
       "stmts": 1,
-      "sha256": "862fb13436cc8b596e992193087a98c7f6c65efb5e8a7f88ac532be892142b00"
+      "sha256": "3d3ec26b921cb098e19902e0ca2b06f0d6f17e2902054fed2986b91ba86c3167"
     },
     {
       "module": "diff",
       "name": "_present",
       "stmts": 1,
-      "sha256": "d2abc1849d0f53f5e465130c241fc0d6ced3ffc073bc4a4a0d48d9d6f5324881"
+      "sha256": "e2ccc0533f1e93067afa3611bb58517b41545333c123ca53173ed63329f6b5b5"
     },
     {
       "module": "diff",
       "name": "_sentence_finder",
       "stmts": 1,
-      "sha256": "4d9ba61dea3742562dc6bd2403214369ec798d679f52052b7dc3ce0e7c94ae40"
+      "sha256": "4af787415e3c8496d3168ea0fe484cd71a29b3375d19d26c3adaee2bb55d9b00"
     },
     {
       "module": "diff",
       "name": "_hunk_finder",
       "stmts": 1,
-      "sha256": "1228854507e3c41524ccf4e7c4f59d0fd272ebf882a0f8118f2aa23bc91719cd"
+      "sha256": "b13c95308787148168ae7f4387907a13d62cd5671e3aa4a7c75a916162664c35"
     },
     {
       "module": "diff",
@@ -2132,13 +2147,13 @@
       "module": "diff",
       "name": "_negation_marks",
       "stmts": 1,
-      "sha256": "efc7e399d33c232040c819ecd64130a06eb58df2dbbdf812b778de923fc6c799"
+      "sha256": "5ac71b333c3cf00c63c146b337337afc86a2856e88cef181675ded8c5984535d"
     },
     {
       "module": "diff",
       "name": "_char_opcodes",
       "stmts": 1,
-      "sha256": "c412f633806f9e2c09ad10ff6d7437393137f468fb1c633d9a5926b45a2b96e9"
+      "sha256": "9c07c1434f1ea6682391c0197779dfde4f107d614db91199769854be6c8b24bf"
     },
     {
       "module": "diff",
@@ -2150,25 +2165,25 @@
       "module": "diff",
       "name": "_widen",
       "stmts": 1,
-      "sha256": "8890bd71b9abff59b24b2814a6b07c8ea8459268956ad5d23f9622df0453e24b"
+      "sha256": "2d9056cdde08c3a4226c71ede8387bbae6fc2ee78a88a8c389845f0fc5cec2fb"
     },
     {
       "module": "diff",
       "name": "_covered",
       "stmts": 1,
-      "sha256": "3e71d636881206e830f02f17352e6318dc0c2a14c047c9c2b313fb5cc5247655"
+      "sha256": "4ab50869d3bd0b98e998d6af43d814ee6f4020a5be34e42dcd71c056383c8475"
     },
     {
       "module": "diff",
       "name": "_changed_places",
       "stmts": 1,
-      "sha256": "6bd2658cc9eea0b611ca85e77839c2da0e992c1ced8a051fb22f98763d96cade"
+      "sha256": "141978f36fb06f90d3c11d18fbb1881ff2df7148ea95942e67148bef5a8c45f8"
     },
     {
       "module": "diff",
       "name": "_unmarked_letters",
       "stmts": 1,
-      "sha256": "ca190aa49b79f4113ecd392aba9775364419f55bae8674ab33b51e6b1a34bc73"
+      "sha256": "4efc2b516377de7d3bf90f065140e83daaa01c6c56f7f84dc941c0ccf801f64a"
     },
     {
       "module": "diff",
@@ -2180,19 +2195,19 @@
       "module": "diff",
       "name": "_verb_stem_change",
       "stmts": 1,
-      "sha256": "adc02e7cf69e133821d4dfda68c776d51cbf32e19cbd0032d564088f71c1a97f"
+      "sha256": "cf9e3d2aaf4a2e7624332ca37746614f67bcd2e8364e36f3d19054d24ef51d23"
     },
     {
       "module": "diff",
       "name": "_negation_flip",
       "stmts": 1,
-      "sha256": "c6fc63a917f2e7283da021da581134cbb1331fe12c770b40570e434c527514e4"
+      "sha256": "84d2cd9f05ed1c46de575c53caf76d163c6cf46a493cf083b54c7840394db801"
     },
     {
       "module": "diff",
       "name": "_negation_risks",
       "stmts": 1,
-      "sha256": "1b8ec2a085fb09a453e3f3e1a354392fc4ae81abb5b4b533cdbad9a18e86d0ad"
+      "sha256": "9493d0034ff09c405453245311c6c97b960f885b2602b5274e05e3400bf9d2df"
     },
     {
       "module": "diff",
@@ -2216,7 +2231,7 @@
       "module": "diff",
       "name": "_case_map",
       "stmts": 1,
-      "sha256": "5cd95d64b7b59e9f925ee24ccc039dbed4f2aa862bd8d3fd858ab355c0043128"
+      "sha256": "18a8ca0740f3b8bf0bd9baa7aa23cc1d9e2e3a6794902a24750369d5adf6cac8"
     },
     {
       "module": "diff",
@@ -2228,13 +2243,13 @@
       "module": "diff",
       "name": "_passive_rewrite",
       "stmts": 1,
-      "sha256": "2f99e6d95f160e348b946da194f1a7de025e5db505c915ec01e8e8196a9aa57d"
+      "sha256": "0554ffc2d6341073dc33a0035e786ba5321215d0f925050eea10f0e385cd1205"
     },
     {
       "module": "diff",
       "name": "_swap_risks",
       "stmts": 1,
-      "sha256": "8c020ac083f1b1467f3e589e84c401adddaab5a98944fb2ae9a3056938bbd7de"
+      "sha256": "c6aa70c45076e1c051bf3dbed4f8de669953df733c3d0055bd7923817ed1185e"
     },
     {
       "module": "diff",
@@ -2252,7 +2267,7 @@
       "module": "diff",
       "name": "_is_question",
       "stmts": 1,
-      "sha256": "effd35836b0a0b4222fb7aa15b386d183b15001b7000834795563fe47598ce60"
+      "sha256": "ecc7a759405ec36756910fd436e4331febe8d502cfd032a62eeefd98ada1c055"
     },
     {
       "module": "diff",
@@ -2264,67 +2279,67 @@
       "module": "diff",
       "name": "_only_final_period_removed",
       "stmts": 1,
-      "sha256": "4b408363e4c7b100083fec83c617669b7bdc59e0acda4d9734ddd9c6e7395ab5"
+      "sha256": "b177b25c6a67d74ef16ca9d0ab5921a17235a5f1b41c3c305bbc9c56052b930c"
     },
     {
       "module": "diff",
       "name": "_question_risks",
       "stmts": 1,
-      "sha256": "8063b7e8b4b34fc20d7093af2bb115ae58768f4aec531084c2f6350e2205c2c8"
+      "sha256": "4848c33079cca0d28e8e7049b915758d64f4e8cf8e02e040dbcbf10608d34f08"
     },
     {
       "module": "diff",
       "name": "_is_quote_row",
       "stmts": 1,
-      "sha256": "acbd4ecdb16f3aac9af2ed51ef84389a0a361a8a3164a6c24261c9fbc6d00235"
+      "sha256": "b60dcdbcf9ee2e1d196b55b72d53cbe27c683c549284c6863a577aad23355629"
     },
     {
       "module": "diff",
       "name": "_protected_spans",
       "stmts": 1,
-      "sha256": "36e89656f0e350203bff72a6065b230038912bed80525783cd3db4c09c4ce27e"
+      "sha256": "b717636096775bc55033c91b0138eee68f320f6d5af74bbc61d81ac5ca5ed14b"
     },
     {
       "module": "diff",
       "name": "_protected_risks",
       "stmts": 1,
-      "sha256": "55c9c57955976af507206812d524aca047ce0c672b3ea4137883ced173cddf36"
+      "sha256": "1548e9eb62a57532c2dfb14e532889a776e7ec8101c1112d2c403dcee8688fa8"
     },
     {
       "module": "diff",
       "name": "_protected_contents",
       "stmts": 1,
-      "sha256": "c7c4d170ba1621f6f0fa5a190c9e0d34fdd885e1f8ca6f467353b08882456a43"
+      "sha256": "f96f4e40cf61ff406c52fcc875d5a9d123fab3938b1ebff0b5384a63340f5fe5"
     },
     {
       "module": "diff",
       "name": "_protected_hits",
       "stmts": 1,
-      "sha256": "b02652b7c33cfad5badece99b7344fceea5daf880bbbee5fcf6e7154466f43ee"
+      "sha256": "1ed9fb393734c42cca1d7e3aec814d8a03a30845122823045901d87c0c70966c"
     },
     {
       "module": "diff",
       "name": "_find_line",
       "stmts": 1,
-      "sha256": "edf68ca4f1ab53bd92fe730347fe9cd33424e23642723b713fddd5c7c529d69c"
+      "sha256": "a4c46331ce156882bbacc7cf02af234cfd9d44093701c0553afbae53f3544133"
     },
     {
       "module": "diff",
       "name": "_marks_risks",
       "stmts": 1,
-      "sha256": "8dce054e980e4f6ef78121af2ac8db1cbbd334f063f69e5d470daf5121354675"
+      "sha256": "7c82bbd5d93580735577154e2c15effa0e64b5c89eb108919da639445ec2d0f5"
     },
     {
       "module": "diff",
       "name": "_modality_risks",
       "stmts": 1,
-      "sha256": "b8e91a84c0d38177b7f1baa2bb7a675eafeff0fc7c819c5f101b2940e4157b2a"
+      "sha256": "d786eb6e2bad3b9aaf16927f2a1efe9ca53abfe5ff4f47080862ab3143d049c8"
     },
     {
       "module": "diff",
       "name": "_logic_risks",
       "stmts": 1,
-      "sha256": "1f53111a94a9eb1a4e8b17e19423d3305ebfd6305ad8ba4b6d2a53c249eabd36"
+      "sha256": "8fe5838aa0a696f9e897b465eb9319acb820b8275b747dd1474109f91e759f99"
     },
     {
       "module": "diff",
@@ -2450,37 +2465,37 @@
       "module": "diff",
       "name": "_qualifier_yaku_ok",
       "stmts": 1,
-      "sha256": "2bfb6e7cab3cbb5af9662afb70cd46796ecfa5a8b73eda44e03f5d010441b536"
+      "sha256": "c44b5a9be70e6fd3f0fa262deb90f40223a255b94c94548197b767b8faba34a3"
     },
     {
       "module": "diff",
       "name": "_qualifier_tail",
       "stmts": 1,
-      "sha256": "c54ce51bc0cac8c19b432da034979d7dcf0f0520f15c83d13817464160867862"
+      "sha256": "b191b0c28eb3d35f442abe3695a264786d3cdc0488a298979b4ab5ce377374a5"
     },
     {
       "module": "diff",
       "name": "_qualifier_shown_end",
       "stmts": 1,
-      "sha256": "ef95e33cb7b011645ae52133b05e642826feaac3c32e9a497784a26c8dee45de"
+      "sha256": "6c869b905e04f7ee659a71d272e0bad4027c72d1da176abcc4ac782b1059ab24"
     },
     {
       "module": "diff",
       "name": "_qualifier_after",
       "stmts": 1,
-      "sha256": "071a034dce6c0e35278db9291d3b86628b5cbb9bda0026132aa616fe531d9892"
+      "sha256": "7e9e90c9a94f225a6cf61922106955d24c48cf8e6123a6f0ca99f51b1c8897c9"
     },
     {
       "module": "diff",
       "name": "_qualifier_marks",
       "stmts": 1,
-      "sha256": "d349bd6164be7eb44742d4995303ad1f4045af25399a6cc694ee3cef3f243850"
+      "sha256": "d711ea5b619b592f657b6c8b0f968809d11f3e2ddeb6b39cc110f4e163614538"
     },
     {
       "module": "diff",
       "name": "_qualifier_joined",
       "stmts": 1,
-      "sha256": "1f7e7d074a5dfe1dcd9c1bf1f27f36c8fc2486da1f85d46f50a7626da2c4d0b1"
+      "sha256": "af401034dc01c3ca6881d72936444e683acffc92914f0df34bfd38918f7ff886"
     },
     {
       "module": "diff",
@@ -2498,37 +2513,37 @@
       "module": "diff",
       "name": "_qualifier_reach",
       "stmts": 1,
-      "sha256": "b990c9689ff79991c3b92a995788fa4e355c7ba6e968f844047017c6e7be85eb"
+      "sha256": "18b049e6cf8b708e7df51921f8b3d3b379bb8b6b4f3b0a3cb582a47505ea30e6"
     },
     {
       "module": "diff",
       "name": "_qualifier_states",
       "stmts": 1,
-      "sha256": "cb2b1de054e92c48565f084b8dc024680919fce2714fc77cca068734d65b4cb1"
+      "sha256": "2ca70e602c32d09d11023d4c5d2faa3f0274f3a0e2f3914cf8ceb726d1876fe3"
     },
     {
       "module": "diff",
       "name": "_qualifier_change",
       "stmts": 1,
-      "sha256": "ee9aca400173af2682951d5a6e55033b7708a1e261a2a4ed27942dfdc10e6f9f"
+      "sha256": "2e5f84eefd2a68597bbd2ae3143e02335fec02fe960554f43bc2fafc82d32e30"
     },
     {
       "module": "diff",
       "name": "_qualifier_risks",
       "stmts": 1,
-      "sha256": "070b3be663dc35dbc05c949b3869081b0caaab703bcfdf5dad055f10b7e99ffa"
+      "sha256": "80500fd5ffb6a25bebd0a28ebfffd97d981ab3644cfe69a3cf44c06128f0a83a"
     },
     {
       "module": "diff",
       "name": "meaning_risks",
       "stmts": 1,
-      "sha256": "324951fb53827b7250a49f5f0e93b79b0c742c654a977c0f3f4b1ac6e046a559"
+      "sha256": "69212c65274435ce9f1bbc215d053624f5ae9c7a314968350325b4bc2e98c999"
     },
     {
       "module": "diff",
       "name": "_meaning_risks",
       "stmts": 1,
-      "sha256": "8522c9159d231d476cef8146a7103bd6f87f75b37d5a74084c98f245e92ae483"
+      "sha256": "6618e749a44fba29cc2eceb701064bc8b3d1c1b72c27ffda3a92ef813c6ae002"
     },
     {
       "module": "diff",
@@ -2576,13 +2591,13 @@
       "module": "diff",
       "name": "parse_list",
       "stmts": 1,
-      "sha256": "292a99012e53f223c859cb444e237c3bf22a3f6db7e190764bbd00d88eac8db5"
+      "sha256": "a4df8184d549c01f1047c48990d09eb7bbab21039abd645c8e60d9ed789e40bd"
     },
     {
       "module": "diff",
       "name": "_compile_item",
       "stmts": 1,
-      "sha256": "453d205c87920cecac7314bc100c2742062508a94494959e121249960987fcfb"
+      "sha256": "43e6f4bb5fafc0c0255b13d6b94c92815462a0d7077394869acf78ae0c7c457c"
     },
     {
       "module": "diff",
@@ -2594,19 +2609,19 @@
       "module": "diff",
       "name": "_any_of",
       "stmts": 1,
-      "sha256": "50e351cd5c69f47c254a8347ebc1e1fa685ab86c375d0a38c9e48d377a4f8dc6"
+      "sha256": "3aab82429280ab36c6514d7716101e6d48fd67df4456b94bd1aa66cb4c22a79d"
     },
     {
       "module": "diff",
       "name": "_list_problem_text",
       "stmts": 1,
-      "sha256": "4892d49957d22430a37ddb1c1b19807663ed94e351cd20d860fb2f5c1f45b941"
+      "sha256": "847b9df93702455e796a5b613e3602c649e0926d24b11a9b1fc330e9327fa7dd"
     },
     {
       "module": "diff",
       "name": "_load_list",
       "stmts": 1,
-      "sha256": "bbd757550f60f7db285d8bd1821fc84861663090ba6bd7b3f68e440eefda5ba5"
+      "sha256": "0a5781d17bd04295d6f17cca01fa12de4d8c7cc664f2cd36bfec972f7dda3aee"
     },
     {
       "module": "diff",
@@ -2636,19 +2651,19 @@
       "module": "diff",
       "name": "_Body",
       "stmts": 1,
-      "sha256": "e07c7736cdf8bb9f8985880a14de673db49d3ce6132efbeb740909c4622a9426"
+      "sha256": "dabc7a7803c0ec84a8db264e453736ac145b58ae86d89648b6c5b17294132aec"
     },
     {
       "module": "diff",
       "name": "_Masker",
       "stmts": 1,
-      "sha256": "1311a1f082658d855bbb981daa423a6453dac7ef060168d4b4117e257bc64cfb"
+      "sha256": "2e2a4056c7cc085b0e0865e2ebe73f1333185914858937f746e0ad4c91952074"
     },
     {
       "module": "diff",
       "name": "_all_bodies",
       "stmts": 1,
-      "sha256": "9fd637b24dc77e7def7fdb94c97910ea5322e4ae0796decc37fa473a6cdda0fc"
+      "sha256": "67c78cbbd6cab7845c12fef8c270b79fb8d2a6f3339859e1cb435e2e1d4b0db1"
     },
     {
       "module": "diff",
@@ -2894,19 +2909,19 @@
       "module": "diff",
       "name": "_neg_after",
       "stmts": 1,
-      "sha256": "6cbe2f6f7023bc2fd78c378e37c9f59c9cd97edfdbdc5b5f5596a9be5c976577"
+      "sha256": "925f50e4ddc5e878870f725bf794faeb2b94e1de8821fbfb8b26d61f17110d8a"
     },
     {
       "module": "diff",
       "name": "_negative_zu",
       "stmts": 1,
-      "sha256": "fa1a581c3a8bb81850e1e37731fc313131c09ae08b7a8d37a4a5ddc4d50ca912"
+      "sha256": "c252978fb5a6ee5b02d68968a2db8a4598c0bd5813ec73ddc952225674ab6eee"
     },
     {
       "module": "diff",
       "name": "_clause_bounds",
       "stmts": 1,
-      "sha256": "4fcc98dbf8755a1af893cfcf3f2c6900d1456cffbc25d72124f8dca84348bef5"
+      "sha256": "94ddacfecf17b9dd74e7fd2a32ebe18aeba7475631a82f0f4ec4451847c6da96"
     },
     {
       "module": "diff",
@@ -2924,7 +2939,7 @@
       "module": "diff",
       "name": "_is_token",
       "stmts": 1,
-      "sha256": "8d725368765ffcb1a5c9b022c2af9a8015a5badb227c55eaa5bab224d37dded7"
+      "sha256": "7b464db69d8860a27a5531363cc44b1ada9e7309cdd62cf0edfbbfbab1b3484e"
     },
     {
       "module": "diff",
@@ -2936,7 +2951,7 @@
       "module": "diff",
       "name": "_negated_tokens",
       "stmts": 1,
-      "sha256": "3a7656bd52507f86ba16c283493f22ab802d6114734673d97d8adf0b32f35223"
+      "sha256": "a6d028289d728014d3381564970a314190d7536201f33a9518bb10d2ae8f6aa1"
     },
     {
       "module": "diff",
@@ -2966,25 +2981,25 @@
       "module": "diff",
       "name": "_shown_word",
       "stmts": 1,
-      "sha256": "2c238d4b5dfc35810cacee836f4cebaa32cc4b75e82e2d573995fffcd567b940"
+      "sha256": "7df7196db8de633ba221fba1b074f6164170992f5523215c053eca821e144205"
     },
     {
       "module": "diff",
       "name": "_demoted",
       "stmts": 1,
-      "sha256": "85fd94bbab25bee4e43010732ccfac7d558c1e216a2948dc7fe6bcbd825ad9ff"
+      "sha256": "69b933d3a7f261814d07b01be04c715300f8ef45190e6a1e84cd705d31e25cf1"
     },
     {
       "module": "diff",
       "name": "_other_object",
       "stmts": 1,
-      "sha256": "64563b4815f4d89de3a76c40291d27c6f7ec1a6e984fd948a1f9d76e8f1e28e4"
+      "sha256": "122d00a096c48ea0c50c28ff806bd14ef58dc5fd9f4bf04ace2ec63ba3dfbe85"
     },
     {
       "module": "diff",
       "name": "_affirmed_with_weight",
       "stmts": 1,
-      "sha256": "224e06a862371d3d4a9876823bd8289e67da8235b61eb2c40770080124af9fdc"
+      "sha256": "360b20dcd29b837ff01ac2276f21e91bb30b16c58ee928de397e4d3808261e9b"
     },
     {
       "module": "diff",
@@ -3002,49 +3017,49 @@
       "module": "diff",
       "name": "_side_affirmed",
       "stmts": 1,
-      "sha256": "904f4826f6a5808040a3dcbbae78fb6072db6695707987554c66f2f9da53f764"
+      "sha256": "f8a200d4d4ca11ac702e14c0f498d0fbc62f63d9ef7c18bb196be8a6ccb9b1ec"
     },
     {
       "module": "diff",
       "name": "_affirmed_plain",
       "stmts": 1,
-      "sha256": "182c8aad1b96e79c6dba16f8bebacc86423a2d76e310556a766cbe68e42c7053"
+      "sha256": "c73f8c186c17346e053245a97a026d5139bf505e2ba7a67dbd006f5927ab4c45"
     },
     {
       "module": "diff",
       "name": "_original_affirms",
       "stmts": 1,
-      "sha256": "6b82b78ab9d684a550235f197749027437ebfb9872eb6da111799d5f348ace38"
+      "sha256": "a00f24a538bb1a70363f1d5bba3c4dff91dac640825553388b6ce3081bd92e53"
     },
     {
       "module": "diff",
       "name": "_continues_word",
       "stmts": 1,
-      "sha256": "105f40215245745be187d848b5f6068ff15d7639cbcdbcaac1f2bd0d825988ec"
+      "sha256": "4e9999a4a6a4db6ac30d0d5998af77142da0ab93bb518261824675ffaedbb3ac"
     },
     {
       "module": "diff",
       "name": "_b_side_phrases",
       "stmts": 1,
-      "sha256": "d85d3e7d967fbbb033b3f919c276991051f12c7057e23f43df3c1cf6d7547d6a"
+      "sha256": "2cc6d04dccbec00e3ba0049cd40b96ec008c4e295991134d2b4de2de9d51381c"
     },
     {
       "module": "diff",
       "name": "_head_clue",
       "stmts": 1,
-      "sha256": "ea766408336eedc08ec4162f8bc960d1667118f316697e6c6f5a1caf5c414975"
+      "sha256": "9b0e220a8bec9231eb1be369ffd691f5ee93faa5643e81e26661ebee9cc8567e"
     },
     {
       "module": "diff",
       "name": "_contrast_risks",
       "stmts": 1,
-      "sha256": "f038b4cfd35039fc9e40a549b8a5f7fe8b4aacb97bfcff5b36eeead8de0504c0"
+      "sha256": "07e8b666e363ce4b33ec6532d03d03717d53fcc2ac7d3645096917fdb005a36e"
     },
     {
       "module": "diff",
       "name": "_feeling_risks",
       "stmts": 1,
-      "sha256": "c4d89f9f9493b95b4f81c645adec527e4ea3430c024a7fd33f4dbae5eddb6e0b"
+      "sha256": "03c6cb3682feb747735970999deed6d0e01397b43be9ec0a477ea8f9240775fc"
     },
     {
       "module": "diff",
@@ -3152,31 +3167,31 @@
       "module": "diff",
       "name": "_certainty_words",
       "stmts": 1,
-      "sha256": "14db4fc2b62ad8aec50aea6110b674fcf9adb3b3a198aec2d8cf607f31157a54"
+      "sha256": "6f38e1c7d4b8945cb63f3fcc1082fa755cbdbcf72a6c05663bf3c09476c140b9"
     },
     {
       "module": "diff",
       "name": "_certainty_word_spans",
       "stmts": 1,
-      "sha256": "043a62aaf62026cc33e705d6f0c92277b340f4da6988b678c3915d0694b0ce8e"
+      "sha256": "3791a34275d99110c2385de4c4cbe62ac8730ef61790845195950f617d1108f3"
     },
     {
       "module": "diff",
       "name": "_certainty_negations",
       "stmts": 1,
-      "sha256": "7a422022c2cfe76c8282105cceef5e817eb8c9927d16c475a439daeec07289e3"
+      "sha256": "af622b53458d0e333a94c587d7bd579109fab675c1ad568a855f3079f753d521"
     },
     {
       "module": "diff",
       "name": "_cancel_same_level",
       "stmts": 1,
-      "sha256": "56b38f694aabcbb9987a80b09d85bdcc44e5431c677d3e70b2e82d3c23a599d4"
+      "sha256": "3e077f8363949d1051403f6ca5d2fac6591eae7ec8dec626b61900fcdf7f4997"
     },
     {
       "module": "diff",
       "name": "_cancel_pairs",
       "stmts": 1,
-      "sha256": "e6008a12fda3504bd12bb41f0e7f53615ff74832d6f00eefe1f1e3f76c13600c"
+      "sha256": "95e3ee6209f9bbba652f81165c2999af98e3e4ced2e7f73bd2f62eef5162b55d"
     },
     {
       "module": "diff",
@@ -3200,31 +3215,31 @@
       "module": "diff",
       "name": "_hedge_polarity",
       "stmts": 1,
-      "sha256": "9f18a3edf0a013b467f8de5fb9aae0c457960ae831033b3e9f85eec43b8e331c"
+      "sha256": "80d3c8f2c1fba597995e631895c0dc80d3bf57dfcdcf48e6a66b538abf5de16d"
     },
     {
       "module": "diff",
       "name": "_hedge_conditions",
       "stmts": 1,
-      "sha256": "b93216fe9ecc35bfb030db152e123354244cc8306e440707a4e42a8fad3ec44a"
+      "sha256": "d8db7a2cce15f5f19ab4ee2a946b91dd9e41e1c7b4363547117c0a3ddd012214"
     },
     {
       "module": "diff",
       "name": "_hedge_clause",
       "stmts": 1,
-      "sha256": "c91cce77dc290367b76689bc40477db22d4d73b32f31444aa1a6e2c22ed15f94"
+      "sha256": "ecc22115abd8591da4ec65368b0d763022e7d949d403a45dc6cfb32ffe836f25"
     },
     {
       "module": "diff",
       "name": "_classify_hedge_marks",
       "stmts": 1,
-      "sha256": "1f6041f648ded15fad4c7747466249fd4ab987abf16132b96b8c257c017b3dcb"
+      "sha256": "7cd0af0f3c078fe0f49220bc8639076124c80bdf2ec5c7d4081d3e2b0e7beac8"
     },
     {
       "module": "diff",
       "name": "_cancel_with_context",
       "stmts": 1,
-      "sha256": "260ee61ead60ec41c90bcabc2f35b12e9079daf6ccedc08c8d4389ed7fddb919"
+      "sha256": "ca4b84b6e6722e2e5aa75d895684bc10738d963df126ec07324fbd1370597335"
     },
     {
       "module": "diff",
@@ -3248,25 +3263,25 @@
       "module": "diff",
       "name": "_certainty_change",
       "stmts": 1,
-      "sha256": "2bf8c827a6d79b0d1f2c0d45c491fe1ab67b975b6f61c8e2dd6709681f9bce80"
+      "sha256": "8befd8a7f0c8e639e4b992da587255628086a6017621914aa831aff789e0d259"
     },
     {
       "module": "diff",
       "name": "_same_review_sentence",
       "stmts": 1,
-      "sha256": "67f65af46b10904d30aa672462b24abf70241b489b84b7e9da8fc329043ce3d8"
+      "sha256": "00cca73ce60e78acf7810f74dd1f6138110e17ec24162540090b5061fd05020b"
     },
     {
       "module": "diff",
       "name": "_unpaired_neighbors",
       "stmts": 1,
-      "sha256": "b525df657c1d8e195ef039d62051b50f5e8cdd526fc54f3f07266b8247cebab8"
+      "sha256": "3f197a8e327ab3c9967cebe2c4911c84b72785d8d551ef483857a5b3df2e63ae"
     },
     {
       "module": "diff",
       "name": "_certainty_risks",
       "stmts": 1,
-      "sha256": "0bf4584b67bedf228bb552f39389ff79c61fc19286f022788f6ce864b4d7c7e4"
+      "sha256": "d69318a3a3f90748d723477c823e7ceb6751cff937fdb76edf5618d1da0f71ad"
     },
     {
       "module": "diff",
@@ -3572,37 +3587,37 @@
       "module": "diff",
       "name": "_addition_state_words",
       "stmts": 1,
-      "sha256": "61b83f2edd4e0fcc2157f7b40ec53298f92b7b9e44715be38929d6fec8a3d5ba"
+      "sha256": "9cbd15f7c8b3b18518a83f04b1a6cb00cfe94527915eb38cdae54fcfc22c4299"
     },
     {
       "module": "diff",
       "name": "_addition_topic",
       "stmts": 1,
-      "sha256": "2bf9d1e144ada0e732719f14a6716c6e1c55f51586a623562eadac1c7df8eb13"
+      "sha256": "b8d3492e9fae230f84061e5a850ff9bfb765b94498c8b4d31b8184b7b222d502"
     },
     {
       "module": "diff",
       "name": "_addition_on_topic",
       "stmts": 1,
-      "sha256": "92746a5dbebad78a672d6710f2afed0f5ca2978a47582c46abafbacbeeb14f57"
+      "sha256": "97a36acc42513ab46913e782f437936aaa1d5cc7e30dda9b6b79d10ba2f1c195"
     },
     {
       "module": "diff",
       "name": "_addition_stem_neg",
       "stmts": 1,
-      "sha256": "6c6296270f48c9e0854467a719e065831e8ff683d40b543b2972b52541ea5131"
+      "sha256": "1212b0a0014124a7a73c89462fbcaa8dadf96b37fd6f0034c358832ec4b1ce6d"
     },
     {
       "module": "diff",
       "name": "_addition_promise_clauses",
       "stmts": 1,
-      "sha256": "c415900b6bd66b7f58aa2582915d3bdabee1fd57c328b27feb4a4b078f83962a"
+      "sha256": "0f1bf28661ae4eeecf9eec4069d023aa8fbea1c726d9de59625ec95be57c3448"
     },
     {
       "module": "diff",
       "name": "_addition_key_head",
       "stmts": 1,
-      "sha256": "374c3e1fe311212b5a067eec71d50d4b316e411b56fab09ae30ed30eabd4b3db"
+      "sha256": "117fd7c76a69e4506fed2a31822d92a38cb950461237f6040da8ce908de499ac"
     },
     {
       "module": "diff",
@@ -3620,133 +3635,133 @@
       "module": "diff",
       "name": "_addition_pred_stem",
       "stmts": 1,
-      "sha256": "57f808b1e5e2cccdd9e54eac94362b8a955ee27c4845b98666029f0dbf1b92da"
+      "sha256": "9ed45b28d565243270b785d8ed30ba5bc94de2a8ec210661a8fbf159a2ccb887"
     },
     {
       "module": "diff",
       "name": "_addition_old_futures",
       "stmts": 1,
-      "sha256": "66d6d5353ea3ae90e395ead252ab448de60e9d6427d6bbdaefae094e47f02c4f"
+      "sha256": "a4da0dd0eb857769149c5904aa64fa5f1227162e1b649003795fee10763e5b51"
     },
     {
       "module": "diff",
       "name": "_addition_old_negatives",
       "stmts": 1,
-      "sha256": "ce68dfe370213975856388d7de0f4b18274913f11df124a3c85a5bcad0dc8517"
+      "sha256": "59d60a1440d6239665b5528df419b4d0b1a7f7adaf8e470add2d71acd29e7454"
     },
     {
       "module": "diff",
       "name": "_addition_same_act",
       "stmts": 1,
-      "sha256": "60a2ec8686e09902507af76d83c6b336beae16bea98d888d566369b4965b46b3"
+      "sha256": "09dbdc1bc660638cb3560eb310d063f0b8fba328390838d525fea800fceb197f"
     },
     {
       "module": "diff",
       "name": "_addition_find_all",
       "stmts": 1,
-      "sha256": "b8ae96474609f3a3ead0528899f3b9a81956191f1bbcd60a21111a8d22965920"
+      "sha256": "9ed00826df97a9e8f754d25fefab971d7db6194ecfcf1de4157107f6692f0da8"
     },
     {
       "module": "diff",
       "name": "_addition_causal_words",
       "stmts": 1,
-      "sha256": "b09d4ade5341820da2f0ca4631f0cdbdd5c4ce8912a49078ef5a350eee6d6b11"
+      "sha256": "898cf0dde447ca91ae481a29a87791d3eaa19e29a3e0f55e6763bd961b82dd90"
     },
     {
       "module": "diff",
       "name": "_addition_bigrams",
       "stmts": 1,
-      "sha256": "10c1be5c14b6128a7fdd42638e20b610acdf041690a92c6bae994d6ac2e88c6d"
+      "sha256": "289a7a51566ecf4ad3d87e6374494518d85ae0c782fcb2ba08562d2df7310754"
     },
     {
       "module": "diff",
       "name": "_addition_novelty",
       "stmts": 1,
-      "sha256": "89859afcd5a3bcafeb1d6e62710de331eaa2c5c132f74ee5f09724ecc871bb20"
+      "sha256": "ca95f4eab61ad4e63bec49852f565592de00d3fe24e848cbe51f812ed333b491"
     },
     {
       "module": "diff",
       "name": "_addition_time_to_cause",
       "stmts": 1,
-      "sha256": "2c570cb3db49c7787573c39525c2eab232a4ff69c6b96e56a589d70e85f8cd9b"
+      "sha256": "0feb7f8cc05eb6a46cbec4a2bd41dc7a56bc7e2c77b5d96252bfa69e1b5cfae9"
     },
     {
       "module": "diff",
       "name": "_addition_cause_span",
       "stmts": 1,
-      "sha256": "cab6159ad8f2ac816ca00532f0050bf3f28fcc2b65b828bf631791a1151afe74"
+      "sha256": "7ea3bc428fcef5ebbb876d41a2aeb1bcf744196d6adcddae5fa14fdc00d23e55"
     },
     {
       "module": "diff",
       "name": "_AdditionDocument",
       "stmts": 1,
-      "sha256": "f2d799d182dd8d9ca626612f45175d39469fc1155774bfc82c490e40a84c87ea"
+      "sha256": "08a083dfa18b8b5991e9b61d75767f9d100de020f48f12ec0244601d85c5f53c"
     },
     {
       "module": "diff",
       "name": "_AdditionGroup",
       "stmts": 1,
-      "sha256": "91d5fc2536ea26468203f233b0f4907808b8115668c59fdb5c72dff022eda811"
+      "sha256": "f9d526f133e83feecf95d4bad62757d2ed4e439d87e6b80e7f18256aac8686b2"
     },
     {
       "module": "diff",
       "name": "_addition_state_risks",
       "stmts": 1,
-      "sha256": "d186594479b87745509656f7e18db3ee1e83ad05a1d8b25edebd4bad47541771"
+      "sha256": "4a150ffa30fb920d698e6948d10814f370409724cb90bb8b74089810b3eea3fb"
     },
     {
       "module": "diff",
       "name": "_addition_promise_risk",
       "stmts": 1,
-      "sha256": "8dd89c23787832da3ae99cbc4ab86587ead9c72605961edcc5bafda284c7d1de"
+      "sha256": "bd5070ef947e927a651c5480091f4f79603a51bf3814e9e9e9e2e86a87d9b60e"
     },
     {
       "module": "diff",
       "name": "_addition_cancel",
       "stmts": 1,
-      "sha256": "92b7e86f55fe5cf56cf952769476dfd5a19653205fadc696a6415ec6b6351d23"
+      "sha256": "58255cbb93af9bf232e4de0c6bd2cc7ff1c503c0bd6b0bf8d533720da8522cdc"
     },
     {
       "module": "diff",
       "name": "_addition_claim_risks",
       "stmts": 1,
-      "sha256": "be6c1b83503bb77fe251f8cbcaadde451f7882434f9deb1b11d79abdc3c95896"
+      "sha256": "6ca02c7e1e5f6531c8de9a9480b796d023474ab2093fe3bd130d382159bb496e"
     },
     {
       "module": "diff",
       "name": "_addition_risks",
       "stmts": 1,
-      "sha256": "d317214b5f686ddfd5b994551aebc716a7ad7fd5d495bc7fc2a97f41b2885843"
+      "sha256": "0eb4aad583e40a9510a9afa764d7648780a1fb1e3f7ca1b4ca384c3f08b31c9d"
     },
     {
       "module": "diff",
       "name": "_quote_normalize",
       "stmts": 1,
-      "sha256": "af6214db280dcec0849764547cfe93cd33b49f298ef018a1a0527b460f3b79a1"
+      "sha256": "aa1e57d88a3bd2199d7ca4e2ac3acfc29f629018fa3759dc5caeb994d080e88d"
     },
     {
       "module": "diff",
       "name": "_line_quotes",
       "stmts": 1,
-      "sha256": "f449a636427db077b1223baa298095105924bb5ae5ced118160395ccc37ab122"
+      "sha256": "cb15df24b186363b539a9cacc75abae538f963825a894869f4adde670c2e8a62"
     },
     {
       "module": "diff",
       "name": "_blank_masked",
       "stmts": 1,
-      "sha256": "26dc7a2098c26ef0b0ef2778952397339004fbb9b88997672ef90076d1c68095"
+      "sha256": "42bd3e0755a1489e2b90fdeec789b2779cbdd6d9c1a1949d89958b68310e7e3a"
     },
     {
       "module": "diff",
       "name": "_QuoteSide",
       "stmts": 1,
-      "sha256": "a1c8745aa86c5a481cfea45c45d7ccd80b5428554129b586a05ace513795fe04"
+      "sha256": "dffe0f279773eccdf835e515c8ddbff24cdd10395bb2194250da189e769b527c"
     },
     {
       "module": "diff",
       "name": "_quote_risks",
       "stmts": 1,
-      "sha256": "0d175351e87e7c9ff7fbacb0e4e43fc795211518ef910eede137b13e683173f2"
+      "sha256": "c82ffb25cee709554c7b4e06a9dc14f795255fa01d4ba48ad5e036db40fe292c"
     },
     {
       "module": "diff",
@@ -3776,13 +3791,13 @@
       "module": "diff",
       "name": "_review_section",
       "stmts": 1,
-      "sha256": "b3b5bb3f3db13966676753e3f5a9ea78afd71338e4f4e7dc24cad40e02c60743"
+      "sha256": "b03385f2b2db8195200437e2b43d9580fc7c8db663520797d0b81b5f20f2bbad"
     },
     {
       "module": "diff",
       "name": "_review_candidate",
       "stmts": 1,
-      "sha256": "53e0a268af792536d03812a99e69d68d4771368271fe8974a18a50ea3182d3b1"
+      "sha256": "f96a9f930c4d24436dc0c919f9f96685f55a10e5f8c2f610911d07014c8ef4b2"
     },
     {
       "module": "diff",
@@ -3812,7 +3827,7 @@
       "module": "diff",
       "name": "_citation_key",
       "stmts": 1,
-      "sha256": "787d684f5665c093e41f5419b02962de3f8fe2d5ef7c6368da2996f87ae84c43"
+      "sha256": "3a151ed7849c935b234696c0f940ce6da4caa5935b5772c65cfd322ce9026f4c"
     },
     {
       "module": "diff",
@@ -3860,67 +3875,67 @@
       "module": "diff",
       "name": "_value_tokens",
       "stmts": 1,
-      "sha256": "2dde707c0d022fef8f80a9b68f79bc3ca216bc50adb0968026dc13904215aabd"
+      "sha256": "4584012158fa4ca15caebfe9b0ce91da8eff21d8f72ec829a51d933103e90c7b"
     },
     {
       "module": "diff",
       "name": "_value_places",
       "stmts": 1,
-      "sha256": "02448ca21774bcaf05901d994122c9d55854cec529c955617a0378dea78232d6"
+      "sha256": "3d398e8c22c6e9d698d0b42b592702c1b0bd78d0be35a2f81bc1a89a01e6e881"
     },
     {
       "module": "diff",
       "name": "_sentence_at",
       "stmts": 1,
-      "sha256": "4363c5ec5ba3dc9090eaa8d51d8aaa0ab547fde63f4b971c1262de540e5fd0a0"
+      "sha256": "e583afb72625281fd82b7d22b8d9d5181c4328073ef8652ad02a260b4a11dcf9"
     },
     {
       "module": "diff",
       "name": "_uncancelled_tokens",
       "stmts": 1,
-      "sha256": "97938b0627b8d2b5ba2868c642dd1a814eb502b9cf6e407db371fb0b43f72815"
+      "sha256": "ab0d2cc5580fc035e6f3331301a5daf558b4c88d511060ad7e6f07b8b56f3f6f"
     },
     {
       "module": "diff",
       "name": "_citation_number_covered",
       "stmts": 1,
-      "sha256": "1b490ac98f87c2440a874c66fbbbbc6f0a01afdc3e620a2cc2febb98f05ee272"
+      "sha256": "051a3efe322912f360651b1cf7f0536a0a989d7e4da36b5c9a2618e8342f364f"
     },
     {
       "module": "diff",
       "name": "_immutable_values",
       "stmts": 1,
-      "sha256": "3bb3f86dc8c85aeb85c0349ad1138d37b6526fa8d0a87fe8e1c83f330ee5e7f5"
+      "sha256": "b6e5229313adced4838e4f81a0a932db7b202eb609576bbbbd0861a7e4e072dd"
     },
     {
       "module": "diff",
       "name": "_where",
       "stmts": 1,
-      "sha256": "0327f83306acb5de00c3f726f8ee4c39a5d5081924d431a50a729894bf25f65e"
+      "sha256": "e54dd4e79c44ea169fe6d9800ac6afa300dd42bda93ed47073be1092f7a3a221"
     },
     {
       "module": "diff",
       "name": "_risk_line",
       "stmts": 1,
-      "sha256": "464efcbd18e395f67bf1219cac11f883b1b544653a730e4e7ab7ac77fe16edc2"
+      "sha256": "1ea6526d7639a3c866082a330047052f6918b6f138c41a5d0a2bee47a5bb2e7c"
     },
     {
       "module": "diff",
       "name": "_modality_side",
       "stmts": 1,
-      "sha256": "79c0e52239d12f4bc685341f7198c05c3797a471b865f4f0b2a640ebb6cd97bb"
+      "sha256": "07d6f798a4d6e11090e76f567996f48778f10d5ec380593aaf544402b40f3bf4"
     },
     {
       "module": "diff",
       "name": "_risk_section",
       "stmts": 1,
-      "sha256": "e70def013390dc79740543ec27514a69842be52b064db259f7145ac6ff8ca79f"
+      "sha256": "13d2fe06e380908d4fe290a3f83d64c172f2d4345f44a1cef4cfe52834078f4a"
     },
     {
       "module": "diff",
       "name": "_rule_lines",
       "stmts": 1,
-      "sha256": "903b607b6a0d4aedb7e84ee808b4b15bb303c811de24e14e8923dbfd1b4dcd68"
+      "sha256": "01d9138a0dff0cd30af612fc5583ca499198a606d3bf6cb1b0dee8976a07d003"
     }
   ],
   "watch": [
@@ -3928,14 +3943,14 @@
       "module": "diff",
       "name": "_rule_candidates",
       "stmts": 1,
-      "sha256": "2317bca62416eea08ef024dd189421e0dd0f03f1738dccf65029881e163c1965",
+      "sha256": "d40ccd550baeb965f0a504fb0e30f14dcbda7fe2c582068348013c062fb2a707",
       "reason": "check() が、この関数の markers、new_words、lost_words の作り方（1と2）を写している。変わったら check-cli を見直す"
     },
     {
       "module": "diff",
       "name": "diff",
       "stmts": 1,
-      "sha256": "fe466b05df92ee38de17ea93143ac883e149409dbbbbe8e381a062818e8c6c62",
+      "sha256": "de982c7b07519113fe2b3567c2700d789d6fe98100a7f805f95e63346ba5afb1",
       "reason": "check() が、diff() の type_changes と meaning_risks の作り方を写している。変わったら check-cli を見直す"
     }
   ]

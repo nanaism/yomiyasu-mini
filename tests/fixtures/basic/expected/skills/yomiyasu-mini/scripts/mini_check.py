@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-# yomiyasu-mini 1.0.0。nanaism/yomiyasu v3.0.0（e0177404840178cb6dfb648b19b9928380abd04a）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 1.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """試験用の CLI。2つのファイルを読み、本体と同じ normalize で比べる。"""
+from __future__ import annotations
 import argparse
 import sys
 
 __version__ = "1.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "e0177404840178cb6dfb648b19b9928380abd04a"
+SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
 
 import unicodedata
+from collections.abc import Callable, Collection, Iterable, Sequence
 
 import importlib.util as _mini_iu
 import os as _mini_os
@@ -44,7 +46,7 @@ _mini_m = _mini_load("mini_diff_2")
 for _mini_n in "DOC_TYPES".split():
     globals()[_mini_n] = getattr(_mini_m, _mini_n)
 
-def _normalize_choice(option, value, rows):
+def _normalize_choice(option: str, value: object, rows: Sequence[tuple]) -> str | None:
     if value is None:
         return None
     normalized = unicodedata.normalize("NFKC", str(value)).strip().lower()
@@ -55,7 +57,7 @@ def _normalize_choice(option, value, rows):
     raise ValueError("{} に使えない値です: {}。使えるのは {}です。".format(
         option, shown, "、".join("{}（{}）".format(row[0], row[1]) for row in rows)))
 
-def normalize_doc_type(value):
+def normalize_doc_type(value: object) -> str | None:
     return _normalize_choice("--doc-type", value, DOC_TYPES)
 
 # Emoji facts are pinned to Unicode 18.0, not broad Unicode block membership.

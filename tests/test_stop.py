@@ -357,6 +357,17 @@ class FixtureTableStopTest(unittest.TestCase):
                 self.save()
                 self.assertStopped(self.generate("--accept"), "FORMAT", "join")
 
+    def test_missing_future_import_stops(self):
+        # 本体のファイルに from __future__ import annotations があれば、そこから取り出した文を入れるスクリプトにも要る
+        # （Python 3.9 では str | None のような注釈が、定義した時に読まれて TypeError になる）
+        path = os.path.join(self.repo, "extract", "py", "part_head.py")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn("from __future__ import annotations\n", text)
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text.replace("from __future__ import annotations\n", ""))
+        self.assertStopped(self.generate("--accept"), "FUTURE", "from __future__ import annotations")
+
     def test_forbidden_string_stops(self):
         self.own_file("status.md", "### 状態の行\n\nyomiyasu-check: executed と書かない。\n")
         self.assertStopped(self.generate("--accept"), "FORBIDDEN", "yomiyasu-check: executed")
