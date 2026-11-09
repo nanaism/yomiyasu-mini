@@ -269,8 +269,23 @@ class AnnotationNamesTest(unittest.TestCase):
             "class C:\n"
             "    field: Field\n")
         self.assertEqual(generate.annotation_names(tree), {"Line", "Extra", "Kw", "Ret", "Local", "Inner", "Field"})
-        src = "from __future__ import annotations\ndef f(a: Missing) -> int:\n    return 1\n"
-        self.assertIn("Missing", generate.undefined_globals(src, "x.py"))
+        # 注釈が読まれる所で束縛された名前（囲む関数の引数と局所の名前、クラスの本文の名前）は大域の名前ではない。
+        # 関数の本文からは、囲むクラスの本文の名前は見えない
+        scoped = {
+            "class A:\n    class B:\n        pass\n    def m(self) -> B:\n        pass\n": set(),
+            "def outer(T):\n    def inner(x: T) -> None:\n        pass\n": set(),
+            "def f():\n    Row = int\n    r: Row = 1\n": set(),
+            "class C:\n    K = int\n    def m(self):\n        z: K = 0\n": {"K"},
+        }
+        for src, want in scoped.items():
+            with self.subTest(src=src):
+                tree = generate.ast.parse("from __future__ import annotations\n" + src)
+                self.assertEqual(generate.annotation_names(tree), want)
+        # 入れ子のスコープの注釈にだけ出る名前も、名前の確かめに数える（3.14 の symtable は数えない）
+        for src in ("class C:\n    x: Missing\n", "class C:\n    def m(self, a: Missing) -> None:\n        pass\n",
+                    "def f():\n    def g(a: Missing) -> None:\n        pass\n    return g\n"):
+            with self.subTest(src=src):
+                self.assertIn("Missing", generate.undefined_globals("from __future__ import annotations\n" + src, "x.py"))
 
 
 class RealGenerateTest(unittest.TestCase):

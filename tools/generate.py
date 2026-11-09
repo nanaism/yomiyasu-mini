@@ -516,23 +516,74 @@ def module_level_loads(node):
     return out
 
 
+def _scope_bound(stmts, params=()):
+    """1つのスコープ（関数かクラスの本文）で束縛する名前。入れ子の関数やクラスの中には入らない（名前だけを数える）。
+    global と nonlocal で宣言した名前は除く。"""
+    names, declared = set(params), set()
+    stack = list(stmts)
+    while stack:
+        n = stack.pop()
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.add(n.name)
+            stack.extend(n.decorator_list)
+            continue
+        if isinstance(n, (ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            continue
+        if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
+            names.add(n.id)
+        elif isinstance(n, ast.alias):
+            names.add((n.asname or n.name).split(".")[0])
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            names.add(n.name)
+        elif isinstance(n, (ast.Global, ast.Nonlocal)):
+            declared.update(n.names)
+        stack.extend(ast.iter_child_nodes(n))
+    return names - declared
+
+
+def _function_params(f):
+    a = f.args
+    return [x.arg for x in a.posonlyargs + a.args + a.kwonlyargs] + [x.arg for x in (a.vararg, a.kwarg) if x is not None]
+
+
 def annotation_names(node):
-    """注釈の式（引数と戻り値と変数の注釈）に出る名前。Python 3.14 の symtable は、from __future__ import annotations の
-    ある注釈の名前を参照に数えないが、3.9 は数える。どちらの Python でも同じ閉包と同じ確かめにするため、ast で足す。"""
+    """注釈の式（引数と戻り値と変数の注釈）に出る大域の名前。Python 3.14 の symtable は、from __future__ import annotations の
+    ある注釈の名前を参照に数えないが、3.9 は数える。どちらの Python でも同じ閉包と同じ確かめにするため、ast で足す。
+    注釈が読まれる所で束縛されている名前（囲む関数の引数と局所の名前、クラスの本文の名前）は大域の名前ではないので除く。
+    関数の本文からは、囲むクラスの本文の名前は見えない（Python のスコープの決まりと同じ）。"""
     out = set()
-    for n in ast.walk(node):
-        exprs = []
-        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            a = n.args
-            for arg in a.posonlyargs + a.args + a.kwonlyargs + [x for x in (a.vararg, a.kwarg) if x is not None]:
-                if arg.annotation is not None:
-                    exprs.append(arg.annotation)
-            if n.returns is not None:
-                exprs.append(n.returns)
-        elif isinstance(n, ast.AnnAssign):
-            exprs.append(n.annotation)
-        for e in exprs:
-            out.update(m.id for m in ast.walk(e) if isinstance(m, ast.Name))
+
+    def take(expr, chain):
+        visible = [names for _, names in chain]
+        out.update(m.id for m in ast.walk(expr) if isinstance(m, ast.Name) and not any(m.id in v for v in visible))
+
+    def walk(stmts, chain):
+        for st in stmts:
+            if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                a = st.args
+                for arg in a.posonlyargs + a.args + a.kwonlyargs + [x for x in (a.vararg, a.kwarg) if x is not None]:
+                    if arg.annotation is not None:
+                        take(arg.annotation, chain)
+                if st.returns is not None:
+                    take(st.returns, chain)
+                inner = [item for item in chain if item[0] == "function"]
+                walk(st.body, inner + [("function", _scope_bound(st.body, _function_params(st)))])
+            elif isinstance(st, ast.ClassDef):
+                walk(st.body, chain + [("class", _scope_bound(st.body))])
+            else:
+                if isinstance(st, ast.AnnAssign):
+                    take(st.annotation, chain)
+                for field in ("body", "orelse", "finalbody"):
+                    sub = getattr(st, field, None)
+                    if isinstance(sub, list):
+                        walk([x for x in sub if isinstance(x, ast.stmt)], chain)
+                for handler in getattr(st, "handlers", None) or []:
+                    walk(handler.body, chain)
+                for case in getattr(st, "cases", None) or []:
+                    walk(case.body, chain)
+
+    body = node.body if isinstance(node, ast.Module) else [node]
+    walk(body, [])
     return out
 
 
@@ -1928,8 +1979,14 @@ class Generator:
                     need(u.mod, name)
             # 自前の文が使う、取り出した名前（根の名前を含む）も、その部品から読む
             for tree, source_text in own_trees:
-                used = set(module_level_loads(tree))
-                for _, names in symtable_globals(source_text, out_path):
+                used = set(module_level_loads(tree)) | annotation_names(tree)
+                try:
+                    tables = symtable_globals(source_text, out_path)
+                except SyntaxError as error:
+                    # Python 3.14 の symtable は、ファイルの頭にない from __future__ import を SyntaxError にする（3.9 は通す）
+                    r.stop("SYNTAX  {} の自前の文を読めません（{}行目: {}）。".format(label, error.lineno, error.msg))
+                    return []
+                for _, names in tables:
                     used |= names
                 for name in sorted(used):
                     x = body_by_name.get(name)

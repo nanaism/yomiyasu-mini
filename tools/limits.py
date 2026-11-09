@@ -63,10 +63,11 @@ SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # ファイルを読むのに使うので通し（Path(…).open("rb")）、書き込みのメソッドを forbidden_calls で止める
 FORBIDDEN_IMPORTS = ("asyncio", "ctypes", "ftplib", "http", "multiprocessing", "pty", "shutil", "smtplib",
                      "socket", "ssl", "subprocess", "tempfile", "urllib", "xmlrpc")
-# pathlib.Path の、ファイルを書く・消す・名前を変えるメソッド（どの式の属性でも挙げる。型は見ない）。replace は str.replace と
-# 見分けられないので挙げない
-PATH_WRITE_METHODS = ("chmod", "hardlink_to", "lchmod", "link_to", "mkdir", "rename", "rmdir", "symlink_to", "touch",
-                      "unlink", "write_bytes", "write_text")
+# pathlib.Path の、ファイルを書く・消す・名前を変えるメソッド（どの式の属性でも、呼ばずに取り出すだけでも挙げる。型は見ない）。
+# copy_into、move、move_into は Python 3.14 で足された。replace と copy は str.replace や dict.copy と同じ名前なので、
+# 引数の数で見分ける（Path.replace は位置の引数が1つ、str.replace は2つ以上。Path.copy は1つ以上、dict.copy と list.copy は0）
+PATH_WRITE_METHODS = ("chmod", "copy_into", "hardlink_to", "lchmod", "link_to", "mkdir", "move", "move_into", "rename",
+                      "rmdir", "symlink_to", "touch", "unlink", "write_bytes", "write_text")
 # スクリプトで使わない os の関数（ファイルを書く・消す・名前を変える、別のプロセスを動かす、作業フォルダを変える）。
 # exec と spawn で始まる名前も使わない。open() は読むだけのモード（"r"、"rb" など）にする。
 FORBIDDEN_OS_NAMES = ("chdir", "chflags", "chmod", "chown", "chroot", "copy_file_range", "fchdir", "fchmod", "fchown",
@@ -248,6 +249,8 @@ def forbidden_calls(tree):
         if isinstance(node, ast.Attribute) and _is_os(node.value, os_names) \
                 and (_forbidden_os_name(node.attr) or node.attr == "__dict__"):
             found.append((node.lineno, "os." + node.attr))
+        elif isinstance(node, ast.Attribute) and node.attr in PATH_WRITE_METHODS and not _is_os(node.value, os_names):
+            found.append((node.lineno, ".{}".format(node.attr)))
         elif isinstance(node, ast.Subscript) and isinstance(node.value, ast.Attribute) and node.value.attr == "modules" \
                 and isinstance(node.value.value, ast.Name) and node.value.value.id == "sys":
             key = node.slice  # Python 3.9 からは添字の式そのもの（ast.Index で包まない）
@@ -274,8 +277,14 @@ def forbidden_calls(tree):
                 mode = _open_mode(node)
                 if mode is None or any(c in mode for c in "wax+"):
                     found.append((node.lineno, "open（モードが定数でない）" if mode is None else "open（モード {}）".format(mode)))
-            elif isinstance(func, ast.Attribute) and func.attr in PATH_WRITE_METHODS and not _is_os(func.value, os_names):
-                found.append((node.lineno, ".{}()".format(func.attr)))
+            elif isinstance(func, ast.Attribute) and func.attr == "replace" and len(node.args) == 1 and not node.keywords \
+                    and not _is_os(func.value, os_names):
+                found.append((node.lineno, ".replace（引数1つ。Path.replace）"))
+            elif isinstance(func, ast.Attribute) and func.attr == "copy" and node.args:
+                found.append((node.lineno, ".copy（引数あり。Path.copy）"))
+            elif isinstance(func, ast.Name) and func.id == "getattr" and len(node.args) >= 2 and _const_str(node.args[1]) \
+                    and node.args[1].value in PATH_WRITE_METHODS + ("replace", "copy"):
+                found.append((node.lineno, "getattr(…, {!r})".format(node.args[1].value)))
             elif isinstance(func, ast.Attribute) and func.attr == "open" and not _is_os(func.value, os_names):
                 # Path(…).open(mode) など、モジュールでないものの open。モードは1つ目の引数か mode=
                 mode = _open_mode(node, first=True)

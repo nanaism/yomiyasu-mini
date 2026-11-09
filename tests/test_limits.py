@@ -65,6 +65,24 @@ class LimitValuesTest(unittest.TestCase):
         self.assertTrue(limits.skill_md_problems(skill(front=GOOD_FRONT.replace('  source-commit: "488dd37c0baa67ec65bf155aced9fa1a01d261e2"\n', ""))))
         self.assertTrue(limits.skill_md_problems(skill(front=GOOD_FRONT.replace("試験の説明。", "<b>説明</b>"))))
 
+    def test_path_write_methods(self):
+        # pathlib を読むために通したので、Path の書き込みのメソッドは1つずつ止める（呼んでも、取り出すだけでも）
+        for method in limits.PATH_WRITE_METHODS:
+            for src in ("from pathlib import Path\nPath('x').{}('y')\n", "from pathlib import Path\nf = Path('x').{}\n",
+                        "from pathlib import Path\ngetattr(Path('x'), '{}')('y')\n"):
+                with self.subTest(method=method, src=src):
+                    self.assertTrue(limits.forbidden_calls(limits.ast.parse(src.format(method))), src.format(method))
+        # replace と copy は名前の同じ str と dict のメソッドがあるので、引数の数で見分ける
+        flagged = ("from pathlib import Path\nPath('x').replace('y')\n", "from pathlib import Path\nPath('x').copy('y')\n")
+        allowed = ("'a'.replace('b', 'c')\n", "b'a'.replace(b'b', b'c')\n", "d = {}\nd.copy()\n", "[1].copy()\n",
+                   "from pathlib import Path\nwith Path('x').open('rb') as h:\n    h.read()\n")
+        for src in flagged:
+            with self.subTest(src=src):
+                self.assertTrue(limits.forbidden_calls(limits.ast.parse(src)))
+        for src in allowed:
+            with self.subTest(src=src):
+                self.assertEqual(limits.forbidden_calls(limits.ast.parse(src)), [])
+
     def test_files(self):
         base = {"SKILL.md": skill().encode("utf-8"), "LICENSE.txt": b"MIT\n"}
         self.assertEqual(limits.files_problems(base, "yomiyasu-mini", 2, True), [])
@@ -102,8 +120,8 @@ class LimitValuesTest(unittest.TestCase):
             "7行目で open（モード w）": dict(base, **{"scripts/a.py": b"\n\n\n\n\nfrom io import open as o\no('x', 'w')\n"}),
             "sys.modules['os']": dict(base, **{"scripts/a.py": b"import sys\nsys.modules['os'].remove('x')\n"}),
             "exec（文字列）": dict(base, **{"scripts/a.py": b"exec('import subprocess')\n"}),
-            ".write_text()": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').write_text('y')\n"}),
-            ".unlink()": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').unlink()\n"}),
+            ".write_text": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').write_text('y')\n"}),
+            ".unlink": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').unlink()\n"}),
             ".open（モード w）": dict(base, **{"scripts/a.py": b"from pathlib import Path\nPath('x').open('w')\n"}),
             ".open（モードが定数でない）": dict(base, **{"scripts/a.py": b"from pathlib import Path\nm = 'a'\nPath('x').open(m)\n"}),
             "読めません": dict(base, **{"scripts/a.py": b"def (:\n"}),

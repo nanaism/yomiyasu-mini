@@ -368,6 +368,16 @@ class FixtureTableStopTest(unittest.TestCase):
             handle.write(text.replace("from __future__ import annotations\n", ""))
         self.assertStopped(self.generate("--accept"), "FUTURE", "from __future__ import annotations")
 
+    def test_misplaced_future_import_stops(self):
+        # 頭の文の future import がファイルの頭にない（前に別の文がある）と、どちらの Python でも SYNTAX で止まる
+        # （Python 3.14 の symtable は SyntaxError を出し、前は終了コード1の traceback で終わっていた）
+        path = os.path.join(self.repo, "extract", "py", "part_head.py")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text.replace("from __future__ import annotations\n", "_mini_x = 1\nfrom __future__ import annotations\n"))
+        self.assertStopped(self.generate("--accept"), "SYNTAX")
+
     def test_forbidden_string_stops(self):
         self.own_file("status.md", "### 状態の行\n\nyomiyasu-check: executed と書かない。\n")
         self.assertStopped(self.generate("--accept"), "FORBIDDEN", "yomiyasu-check: executed")
