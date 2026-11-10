@@ -9,6 +9,7 @@ Copilot Cowork の上限（SKILL.md は1,000,000バイト以下、SKILL.md の�
 """
 import io
 import os
+import re
 import shutil
 import sys
 import unittest
@@ -27,6 +28,15 @@ GOOD_FRONT = ('---\nname: yomiyasu-mini\ndescription: 試験の説明。\nlicens
 
 def skill(body="# yomiyasu-mini\n\n本文。\n", front=GOOD_FRONT):
     return front + "\n" + body
+
+
+class ToolCodingTest(unittest.TestCase):
+    def test_tools_declare_utf8(self):
+        # 道具も、作り直す人がそのまま動かす（Windows の Python 3.9 でも）
+        tools = os.path.join(_util.REPO, "tools")
+        for name in sorted(n for n in os.listdir(tools) if n.endswith(".py")):
+            with self.subTest(name=name):
+                self.assertTrue(declares_utf8(os.path.join(tools, name)), name)
 
 
 class LimitValuesTest(unittest.TestCase):
@@ -257,8 +267,28 @@ class LimitValuesTest(unittest.TestCase):
                 self.assertTrue(limits.readme_problems(text))
 
 
+# PEP 263 の文字コードの宣言（1行目か2行目のコメント）
+CODING_RE = re.compile(rb"^[ \t\f]*#.*?coding[:=][ \t]*([-\w.]+)")
+
+
+def declares_utf8(path):
+    with open(path, "rb") as handle:
+        lines = handle.read().split(b"\n")[:2]
+    return any((m := CODING_RE.match(line)) and m.group(1).lower() in (b"utf-8", b"utf8") for line in lines)
+
+
 class BundleCheck:
     """配る一式のフォルダを確かめる共通の試験。bundle、budget、name を持つクラスで使う。"""
+
+    def test_scripts_declare_utf8(self):
+        # Python 3.9 は、文字コードの宣言のないソースの長い行を BUFSIZ（Windows で512バイト）ずつ読み、区切りで割れた字を
+        # 「Non-UTF-8 code」で止める。配るスクリプトは利用者がそのまま動かすので、1行目か2行目に宣言を置く
+        scripts = os.path.join(self.bundle, "scripts")
+        names = sorted(n for n in os.listdir(scripts) if n.endswith(".py"))
+        self.assertTrue(names)
+        for name in names:
+            with self.subTest(name=name):
+                self.assertTrue(declares_utf8(os.path.join(scripts, name)), name)
 
     def test_bundle_limits(self):
         self.assertEqual(limits.bundle_problems(self.bundle, "yomiyasu-mini", self.budget, exact_budget=True), [])

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """yomiyasu-mini を、本体 yomiyasu の木と抽出表（extract/table.json）から作る道具。
 
 標準ライブラリだけで動き、外へ通信しない。Python 3.9 以上で、どの版でも同じバイトを出す。
@@ -2174,7 +2175,10 @@ class Generator:
             shebang = first + "\n"
             heads[0] = rest if rest.strip() else ""
         src = self.source
+        # 文字コードの宣言を1行目（#! の行があれば2行目）に置く。Python 3.9 は宣言のないソースの長い行を BUFSIZ（Windows で
+        # 512バイト）ずつ読み、区切りで割れた字を「Non-UTF-8 code」で止めるため（3.12 からは出ない）
         top = (shebang
+               + "# -*- coding: utf-8 -*-\n"
                + "# yomiyasu-mini {}。{} {}（{}）から tools/generate.py で生成した。手で直さない。\n".format(
                    self.version, src["repository"], src["tag"], src["commit"])
                + "# 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。\n")

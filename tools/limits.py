@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """yomiyasu-mini の配る一式の上限と、上限を確かめる関数。
 
 generate.py、build_zip.py、tests/test_limits.py が同じ値を使う。標準ライブラリだけで動き、外へ通信しない。

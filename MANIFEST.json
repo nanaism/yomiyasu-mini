@@ -99,27 +99,27 @@
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
-      "bytes": 87997,
-      "chars": 74182,
-      "sha256": "4a79d08894a1e0994315cecf7bf5e3590896b6b848fe2697282788ba22815854"
+      "bytes": 88021,
+      "chars": 74206,
+      "sha256": "923e18bd99a6d5554a26ff6e557ef521cb29b9b329e3019fce9b3f362f2f08b1"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
-      "bytes": 87244,
-      "chars": 85004,
-      "sha256": "749c53dd9361ead16ea82cd8f64046620e6187c204854b23497ca8d714783edd"
+      "bytes": 87268,
+      "chars": 85028,
+      "sha256": "81e0ccb79f725c2fee13d6255cf0abd5dc1ff2d97efb03de07627967ada32918"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
-      "bytes": 89898,
-      "chars": 82940,
-      "sha256": "ee3d7092d1a605e9972901c866cd7f48b86afd52bdc5dc1eb6520598b00ca81b"
+      "bytes": 89922,
+      "chars": 82964,
+      "sha256": "966e94125eb40c866186d17db2ce66f36645b857e87afb647e3cbbe6872b67d2"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_3.py",
-      "bytes": 89348,
-      "chars": 73494,
-      "sha256": "92ffa74c467cf29d7743748bdfec20b8bc83fba63911c13b7efd02afed5fe031"
+      "bytes": 89372,
+      "chars": 73518,
+      "sha256": "02fc26529e709fdff07ea4ff297ef2df8b6b21c9053ea902efcba44bddff1318"
     }
   ],
   "provenance": [
@@ -2774,7 +2774,7 @@
       "outputs": [
         {
           "output": "scripts/mini_diff_1.py",
-          "bytes": 87244,
+          "bytes": 87268,
           "units": 186,
           "body_bytes": 84459,
           "names": [
@@ -2969,7 +2969,7 @@
         },
         {
           "output": "scripts/mini_diff_2.py",
-          "bytes": 89898,
+          "bytes": 89922,
           "units": 177,
           "body_bytes": 86907,
           "names": [
@@ -3171,7 +3171,7 @@
         },
         {
           "output": "scripts/mini_diff_3.py",
-          "bytes": 89348,
+          "bytes": 89372,
           "units": 178,
           "body_bytes": 86241,
           "names": [
@@ -3379,7 +3379,7 @@
         },
         {
           "output": "scripts/mini_check.py",
-          "bytes": 87997,
+          "bytes": 88021,
           "units": 87,
           "body_bytes": 67925,
           "names": [

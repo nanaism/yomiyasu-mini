@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """Agent Builder に上げる .zip を、配る一式（skills/yomiyasu-mini/）から作る。
 
 使い方:

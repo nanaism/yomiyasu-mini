@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査の部品。本体の yomiyasu_diff.py と markdown_visibility.py の定義を、元の字のまま入れている。

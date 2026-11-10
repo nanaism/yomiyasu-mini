@@ -19,7 +19,7 @@ limits = _util.load_tool("limits")
 
 # 試験用の見本（tests/fixtures/basic/expected）から作った .zip の sha256。Python 3.9 と 3.14 で同じになる。
 # 見本を作り直したら、この値も書き換える。
-FIXTURE_ZIP_SHA256 = "b0e6e5fb9866b26aff754e491ff341dfafa5df8777180e36077f81486739a817"
+FIXTURE_ZIP_SHA256 = "f8f4fdf1c01592e22b8001fce3d81d981eb09c5fe7ff8237bb7690c1178b5983"
 
 
 class ZipCheck:

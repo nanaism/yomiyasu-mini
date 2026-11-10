@@ -175,3 +175,12 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 - parity: 本体の木（PR #54 のあと）で tests/test_parity.py の20件が Python 3.9.6 と 3.14.5 で通った。本体の試験は110本で、本文に「diff(」がある46本（1,506件の試験）から4,167件の入力が集まり、食い違い0、恐れ2,702件、20種類すべてが出た。本体の tests/corpus は48組のまま。
 - 測った153回のそれぞれの最後の mini_check の呼び出しを、作り直したスクリプトで同じ引数のまま動かすと、状態の行の base= の値のほかは153回とも記録と同じ出力になった。
 - Python の版による閉包の違い: Python 3.14 の symtable は、`from __future__ import annotations` のある注釈の名前を参照に数えない（3.9 は数える）。そのままでは、注釈にだけ出る MarkdownLine と MarkdownBlock が 3.9 では閉包に入り、3.14 では入らず、生成したものが Python の版で違った（3.14 の --check が見直しの一覧を出した）。tools/generate.py が注釈の式の名前を ast で拾って参照に足し（annotation_names）、名前の確かめ（undefined_globals）と、自前の文が取り出した名前を読む所にも足すようにした。注釈が読まれる所で束縛された名前（囲む関数の引数と局所の名前、クラスの本文の名前）は大域の名前に数えない（関数の本文からは囲むクラスの本文の名前が見えない、という Python の決まりのとおり）。自前の文の future import がファイルの頭にないときは、Python 3.14 の symtable が SyntaxError を出すので、SYNTAX で止めるようにした（3.9 では生成したファイルを読むところで SYNTAX になる）。3.9 で作ったものは変わらず、3.14 でも同じバイトになった。試験は test_generate.AnnotationNamesTest。
+
+### 8.4 文字コードの宣言（2.0.0）
+
+本体の会話から、Python 3.9 の読み方の知らせがあった（本体の PR #53 の CI で、Windows の Python 3.9 の試験が落ちた）。Python 3.9 は、文字コードの宣言（PEP 263）のないソースの長い行を BUFSIZ ずつ読み、区切りごとに UTF-8 かを確かめる。区切りで日本語の字が割れると「SyntaxError: Non-UTF-8 code starting with …」で止まる。BUFSIZ は Windows で512、macOS で1,024、Linux で8,192 バイトなので、Windows の 3.9 でだけ出やすい。3.12 からは読み方が変わって出ない。
+
+- mini の4本のスクリプト、道具3本、試験のどの行も511バイト以下で、今のままでは当たらなかった。手元の macOS の Python 3.9.6 で、1,023バイト目で「あ」が割れる行のファイルを作ると、宣言なしでは同じ SyntaxError になり、1行目に宣言を足すと動いた（3.14.5 はどちらも動く）。
+- 本体の版が上がって長い行を取り出しても止まらないように、tools/generate.py が生成するスクリプトの1行目（#! の行があれば2行目）に `# -*- coding: utf-8 -*-` を置くようにした。道具3本の2行目にも置いた。試験は test_limits の test_scripts_declare_utf8（本番と見本の一式）と ToolCodingTest。部品の mini_diff_N.py は mini_check.py が compile で読むので、この読み方には当たらない（宣言は同じく置く）。
+- 4本は24バイトずつ増え、mini_check.py 88,021、mini_diff_1.py 87,268、mini_diff_2.py 89,922、mini_diff_3.py 89,372 バイトになった（mini_diff_2.py の残りは78バイト）。
+

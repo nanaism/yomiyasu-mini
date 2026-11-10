@@ -45,21 +45,21 @@
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
-      "bytes": 3665,
-      "chars": 3391,
-      "sha256": "6a22813657ba2d64acb0e70d83e7e02fb175562d081a05e4dfe2681fb8988350"
+      "bytes": 3689,
+      "chars": 3415,
+      "sha256": "115a6efc8021c49b2ff286c5296862e7d51dbd29111a2d0fc263d1e3f85f7758"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
-      "bytes": 1654,
-      "chars": 1558,
-      "sha256": "f5476fd8f6bcb3f808c55821fec4fd976e1b69f55b6af7d44c25a5cf0fa25ee1"
+      "bytes": 1678,
+      "chars": 1582,
+      "sha256": "e7d3cb2aace177d9d826ea87e439b0abc54a8ed3af93dccdb78ce3e5b0f945d9"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
-      "bytes": 1218,
-      "chars": 972,
-      "sha256": "f6ad6376153099d0013a89b624886f26a6c24dc22cb87ca1ac30321af794ebfd"
+      "bytes": 1242,
+      "chars": 996,
+      "sha256": "ded33e5d9f2aa1cba18fa36baaedcc88dae4577e5a7ff61028259a129db0c8c2"
     }
   ],
   "provenance": [
@@ -363,7 +363,7 @@
       "outputs": [
         {
           "output": "scripts/mini_diff_1.py",
-          "bytes": 1654,
+          "bytes": 1678,
           "units": 8,
           "body_bytes": 1186,
           "names": [
@@ -382,7 +382,7 @@
         },
         {
           "output": "scripts/mini_diff_2.py",
-          "bytes": 1218,
+          "bytes": 1242,
           "units": 1,
           "body_bytes": 764,
           "names": [
@@ -393,7 +393,7 @@
         },
         {
           "output": "scripts/mini_check.py",
-          "bytes": 3665,
+          "bytes": 3689,
           "units": 3,
           "body_bytes": 1050,
           "names": [
