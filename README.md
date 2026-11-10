@@ -92,7 +92,7 @@ claude plugin update yomiyasu-mini@yomiyasu-mini
 SKILL.md では、出力の形の指定がなければ、書き直した本文、変えたところ、確認の記録を返すように決めています。残したAIっぽいところ、書き手に確かめたい点、事実の確かめの欄は、あるときだけ付けます。確認の記録には、検査のスクリプトが出した状態の行をそのまま写します。測定（Claude Code）では、mini の153回の返事のすべてにこの行がありました。
 
 ```text
-yomiyasu-mini-check: ran version=2.0.0 base=v3.0.0@e017740 meaning_risk=0 counted=0
+yomiyasu-mini-check: ran version=2.0.0 base=v3.0.0@7b212ff meaning_risk=0 counted=0
 ```
 
 `ran` は検査を最後まで実行したこと、`meaning_risk` は意味が変わる恐れの件数、`counted` はそのうち本体の `--fail-on meaning-risk` が数える件数です。Python がないときは `not_run reason=no_python`、実行を断られたときは `not_run reason=not_allowed` と書き、検査をしたとは書かないように決めています。
@@ -157,6 +157,8 @@ mini の3件を1件ずつ読みました。1件は「1メソッド」を「1つ�
 mini の検査は、本体の diff が出す意味が変わる恐れ（`meaning_risks`）を、本体と同じ結果で出します。本体の `tests/corpus/` の48組と、本体の試験から集めた4,167の入力で、本体 v3.0.0 の `yomiyasu_diff.py` と同じ結果になることを試験で確かめています。
 
 mini には lint がありません。AIらしい言い回しや直訳語と、プロジェクトの語の一覧（`.yomiyasu-words/` の `flag.txt` と `flag-patterns.txt`）の語が残っていないかは、モデルが文を読んで確かめるように SKILL.md で決めています（`allow.txt` の語は直しません）。本体の check の実行の記録（run と verify）もないので、mini の状態の行は本体と別の形にしています。
+
+本体 v3.0.0 では `flag.txt` の1行に `使わない語<TAB>使う語`（`<TAB>` は実際のタブ文字）とも書け、lint がその使う語を指摘に添えます。mini ではモデルが `flag.txt` の行をそのまま読むので、行の形と使う語の扱いを `references/calques.md` の4章に書いています。
 
 ## どちらを使えばいいか
 

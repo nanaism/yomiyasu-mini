@@ -5,7 +5,7 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e",
+    "commit": "7b212ff2f037953b8c233ae315e5c08e7fc36da6",
     "skill_dir": "skills/yomiyasu"
   },
   "output_dir": "skills/yomiyasu-mini",
@@ -1006,7 +1006,7 @@
           "selector": {
             "scope": "subtree"
           },
-          "sha256": "7d560826710079d7f0dcaa723aee1c91fb3cc7abea4c0809372c23ee7d01e776",
+          "sha256": "11d342cf90d24e20b12a9ecac66951a957fd930832c8b6cbdfb567cb9f5f01b0",
           "substitutions": [
             {
               "old": "SKILL.md Step 2 の直訳語の問いの細目。lint は、この型に当たった文に `calque`（info）の指摘を出す。指摘は直す合図ではなく、文脈を読み直すための候補で、指摘が出ただけでは直さない。",
@@ -1025,6 +1025,12 @@
               "new": "4章のとおり書き直すか尋ねる。",
               "count": 1,
               "note": "lint の規則の名前"
+            },
+            {
+              "old": "project_term の指摘の末尾に「使う語: 語 → 使う語」が出たときは、その使う語も名前に使える。その行の語が使う語と同じものを指すときは",
+              "new": "flag.txt の行が `使わない語<TAB>使う語` の形（`<TAB>` は実際のタブ文字。見直す語は TAB の左だけ）のときは、その使う語も名前に使える。本文の行で、見直す語が使う語と同じものを指すときは",
+              "count": 1,
+              "note": "本体は lint が flag.txt の TAB の左だけを語として読み、project_term の指摘の末尾に使う語を出す。mini には lint がなく、モデルが flag.txt をそのまま読むので、行の形と、見直す語が TAB の左だけであることを書いた。本体の「その行」は lint の指摘が出た本文の行のことなので、「本文の行で、見直す語が」にした"
             },
             {
               "old": "。lint も指摘を外す。",
@@ -1052,7 +1058,7 @@
             }
           ],
           "class": "C",
-          "note": "本体の calques.md。lint の calque と project_term の指摘を指す句を外し、指摘の出た語は型に当たった語と読む"
+          "note": "本体の calques.md。lint の calque と project_term の指摘を指す句を外し、指摘の出た語は型に当たった語と読む。flag.txt の使う語の文は、lint の指摘の末尾を指す所を flag.txt の行の形の説明に替えた"
         }
       ]
     },

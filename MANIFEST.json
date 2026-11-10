@@ -5,17 +5,17 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e"
+    "commit": "7b212ff2f037953b8c233ae315e5c08e7fc36da6"
   },
   "output_dir": "skills/yomiyasu-mini",
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "a37bcbd1ad16e153377d0090c548171b95cb343f8f37cf53ad2ab6efa46b72ba"
+      "sha256": "0e2e9988ff8d7b1832bd708ca757e9686c15ce40d82ed57fd8486297fe56e259"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "76e2b508c96877e17adbf940d81d6605ca4ed896f69b7d863b7172c3c53b43e9"
+      "sha256": "2729a1ccbd68a77accd6c774fb89b359d4ae076d0d7625f45c6e3b09c92cee40"
     }
   ],
   "files": [
@@ -29,7 +29,7 @@
       "path": "skills/yomiyasu-mini/SKILL.md",
       "bytes": 40197,
       "chars": 15215,
-      "sha256": "6a88e8e73122ffdb24c7ae1e2d89396aae335f42ca6e0145b8d95f236c9b8025"
+      "sha256": "014507b63751bce83f9f7544efa32a676cdc37b3f36736dd82235a55fdbf703b"
     },
     {
       "path": "skills/yomiyasu-mini/references/audience.md",
@@ -39,9 +39,9 @@
     },
     {
       "path": "skills/yomiyasu-mini/references/calques.md",
-      "bytes": 13500,
-      "chars": 5023,
-      "sha256": "36b94c15ea60a04ea114b20b3273c9ac632d8dc0d864ab7a7dd4ede193c77d85"
+      "bytes": 13985,
+      "chars": 5224,
+      "sha256": "900a41f099953e7d6ad6cf4b5304260e58b5dde6ba3195616440f55523072643"
     },
     {
       "path": "skills/yomiyasu-mini/references/doc-types.md",
@@ -101,25 +101,25 @@
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
       "bytes": 88021,
       "chars": 74206,
-      "sha256": "923e18bd99a6d5554a26ff6e557ef521cb29b9b329e3019fce9b3f362f2f08b1"
+      "sha256": "26c262a41887d2b231a2b4a013ec9df2b9c55a2a6cfae6ff20a5c2ef88a740f0"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
       "bytes": 87268,
       "chars": 85028,
-      "sha256": "81e0ccb79f725c2fee13d6255cf0abd5dc1ff2d97efb03de07627967ada32918"
+      "sha256": "ca409cff444ba213a384f191a3adf4f45bd1b091e7fb5a0cf8d462af03531226"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
       "bytes": 89922,
       "chars": 82964,
-      "sha256": "966e94125eb40c866186d17db2ce66f36645b857e87afb647e3cbbe6872b67d2"
+      "sha256": "c54b52a01a85b449b972e904bdb5bb42d1905c2ead81872da535107868eaa25a"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_3.py",
       "bytes": 89372,
       "chars": 73518,
-      "sha256": "02fc26529e709fdff07ea4ff297ef2df8b6b21c9053ea902efcba44bddff1318"
+      "sha256": "0743949ff975cf0f1c8058e3d45c2e4f26cd9f28c64e6372317acd80e84e2bd6"
     }
   ],
   "provenance": [
@@ -1190,7 +1190,7 @@
       "selector": {
         "scope": "subtree"
       },
-      "sha256": "7d560826710079d7f0dcaa723aee1c91fb3cc7abea4c0809372c23ee7d01e776",
+      "sha256": "11d342cf90d24e20b12a9ecac66951a957fd930832c8b6cbdfb567cb9f5f01b0",
       "substitutions": [
         {
           "old": "SKILL.md Step 2 の直訳語の問いの細目。lint は、この型に当たった文に `calque`（info）の指摘を出す。指摘は直す合図ではなく、文脈を読み直すための候補で、指摘が出ただけでは直さない。",
@@ -1209,6 +1209,12 @@
           "new": "4章のとおり書き直すか尋ねる。",
           "count": 1,
           "note": "lint の規則の名前"
+        },
+        {
+          "old": "project_term の指摘の末尾に「使う語: 語 → 使う語」が出たときは、その使う語も名前に使える。その行の語が使う語と同じものを指すときは",
+          "new": "flag.txt の行が `使わない語<TAB>使う語` の形（`<TAB>` は実際のタブ文字。見直す語は TAB の左だけ）のときは、その使う語も名前に使える。本文の行で、見直す語が使う語と同じものを指すときは",
+          "count": 1,
+          "note": "本体は lint が flag.txt の TAB の左だけを語として読み、project_term の指摘の末尾に使う語を出す。mini には lint がなく、モデルが flag.txt をそのまま読むので、行の形と、見直す語が TAB の左だけであることを書いた。本体の「その行」は lint の指摘が出た本文の行のことなので、「本文の行で、見直す語が」にした"
         },
         {
           "old": "。lint も指摘を外す。",
@@ -1236,7 +1242,7 @@
         }
       ],
       "class": "C",
-      "note": "本体の calques.md。lint の calque と project_term の指摘を指す句を外し、指摘の出た語は型に当たった語と読む"
+      "note": "本体の calques.md。lint の calque と project_term の指摘を指す句を外し、指摘の出た語は型に当たった語と読む。flag.txt の使う語の文は、lint の指摘の末尾を指す所を flag.txt の行の形の説明に替えた"
     },
     {
       "output": "references/doc-types.md",

@@ -1,6 +1,6 @@
 # スクリプトの抽出の記録（extract/scripts.json と extract/py/）
 
-mini のスクリプトは、本体（初めは v2.1.1（fbe02c9）、今は v3.0.0（e017740））の `skills/yomiyasu/scripts/yomiyasu_diff.py` と `markdown_visibility.py` から、意味が変わる恐れ（meaning_risks）の検出に要る定義だけを取り出したものです。取り出した定義は元の字のままで、docstring とコメントを落とし、続く空行を1行にまとめています。生成は `tools/generate.py` が `extract/scripts.json` を読んで行います。
+mini のスクリプトは、本体（初めは v2.1.1（fbe02c9）、今は v3.0.0（7b212ff））の `skills/yomiyasu/scripts/yomiyasu_diff.py` と `markdown_visibility.py` から、意味が変わる恐れ（meaning_risks）の検出に要る定義だけを取り出したものです。取り出した定義は元の字のままで、docstring とコメントを落とし、続く空行を1行にまとめています。生成は `tools/generate.py` が `extract/scripts.json` を読んで行います。
 
 ## 1. 抽出表 extract/scripts.json
 
@@ -118,7 +118,7 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 
 ## 8. 本体 v3.0.0 から作り直したとき（2.0.0）
 
-抽出の元を本体 v3.0.0（e017740）にし、mini の版を 2.0.0 にした。scripts.json は source と version を書き換えた（modules、roots、outputs、names、watch は 1.2.0 のまま。limits の part_body_bytes は 8.1 で、own の check-head と check-cli は 8.1 と 8.2 で変えた）。
+抽出の元を本体 v3.0.0（7b212ff）にし、mini の版を 2.0.0 にした。scripts.json は source と version を書き換えた（modules、roots、outputs、names、watch は 1.2.0 のまま。limits の part_body_bytes は 8.1 で、own の check-head と check-cli は 8.1 と 8.2 で変えた）。
 
 - 本体 v2.5.0 から v3.0.0 で、yomiyasu_diff.py の最上位の定義で変わったのは `__version__` と、CLI の `_EXIT_CODES`（終了コードの2の説明）と `_build_parser`（--words の help）だけ。どちらも flag-patterns.txt を説明に足した。markdown_visibility.py は、語の一覧に flag-patterns.txt（名前と正規表現の一覧）を読む部分（`PATTERNS_FILE` などの定数7個、`_words_text_rows`、`_PatternError`、`_PATTERN_META` などの4個、`_pattern_escape`、`_pattern_class`、`_pattern_sequence`、`check_pattern`、`_patterns_lines`）が足され、`__version__`、`_words_lines`、`load_words`、`words_context`、`words_label` が変わった。`__version__` のほかは、どれも閉包の外にある（`__version__` は生成の道具が書く名前で、取り出さない）。
 - 閉包の名前の組623個（vis 35、diff 588）は、名前も文の数も sha256 も v2.5.0 と同じだった。見張りの2つ（`diff` と `_rule_candidates`）も変わっていない。check-cli が写している markers、new_words、lost_words の作り方（`_rule_candidates` の1と2）と、type_changes と meaning_risks の作り方（`diff`）は v2.5.0 と同じ。生成は見直しの一覧を出さずに通った。
@@ -184,3 +184,11 @@ tests/test_parity.py が、生成した mini_check.py の `check()` と本体の
 - 本体の版が上がって長い行を取り出しても止まらないように、tools/generate.py が生成するスクリプトの1行目（#! の行があれば2行目）に `# -*- coding: utf-8 -*-` を置くようにした。道具3本の2行目にも置いた。試験は test_limits の test_scripts_declare_utf8（本番と見本の一式）と ToolCodingTest。部品の mini_diff_N.py は mini_check.py が compile で読むので、この読み方には当たらない（宣言は同じく置く）。
 - 4本は24バイトずつ増え、mini_check.py 88,021、mini_diff_1.py 87,268、mini_diff_2.py 89,922、mini_diff_3.py 89,372 バイトになった（mini_diff_2.py の残りは78バイト）。
 
+### 8.5 本体の flag.txt の使う語と linked worktree の変更（2.0.0）
+
+本体 v3.0.0 に外部の PR #56 が入った。markdown_visibility.py には、語の一覧の flag.txt の `使わない語<TAB>使う語` の行を読む部分（`FLAG_REPLACEMENT_MAX`、`_flag_entries`、`load_words` の flag_replacements）と、linked worktree から元の checkout の語の一覧を探す部分（`_worktree_words_folder`、`_shared_checkout`。`find_words_folder` が呼ぶ）が足された。yomiyasu_lint.py と yomiyasu_check.py は使う語を出力に添えるようになり、yomiyasu_diff.py は --help の文（`_EXIT_CODES` と `_build_parser`）だけが変わった。
+
+- 変わった定義は、どれも閉包の外にある。閉包の名前625個（vis 37、diff 588）は、名前も文の数も sha256 も前と同じで、見張りの diff と _rule_candidates も変わっていない。スクリプトの側の見直しの一覧は出ず、生成した4本の違いは、抽出の元のコミットの値だけだった（大きさは 8.4 と同じ）。
+- mini_check は語の一覧を読まないので、flag.txt の使う語は mini_check の出力に関わらない。使う語の扱いは、参照ファイルの calques.md に書いた（NOTES-content.md 9.7）。
+- parity: tests/test_parity.py の20件が Python 3.9.6 と 3.14.5 で通った。本体の試験は111本になった（flag.txt の使う語の試験が1本増えた。本文に「diff(」はない）。本文に「diff(」がある46本（1,506件の試験）から集まる入力は4,167件のままで、食い違い0、恐れ2,702件、20種類すべてが出た。本体の tests/corpus は48組のまま。
+- 測った153回のそれぞれの最後の mini_check の呼び出しを、作り直したスクリプトで同じ引数のまま動かすと、状態の行の base= の値のほかは153回とも記録と同じ出力になった。

@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
   source-repository: "nanaism/yomiyasu"
   source-tag: "v3.0.0"
-  source-commit: "681679387a54c4608f6ef285dcdf3dabef52f22e"
+  source-commit: "7b212ff2f037953b8c233ae315e5c08e7fc36da6"
 ---
 
 # yomiyasu-mini

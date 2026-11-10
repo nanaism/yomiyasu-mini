@@ -5,17 +5,17 @@
   "source": {
     "repository": "nanaism/yomiyasu",
     "tag": "v3.0.0",
-    "commit": "681679387a54c4608f6ef285dcdf3dabef52f22e"
+    "commit": "7b212ff2f037953b8c233ae315e5c08e7fc36da6"
   },
   "output_dir": "skills/yomiyasu-mini",
   "tables": [
     {
       "path": "extract/table.json",
-      "sha256": "36984905fef91d9c7fd0891f7e79c06ff602e07c3765bb9c18e83377ecc0d424"
+      "sha256": "0975d2bd162dd0ca538a87c67c84468f6bdb55c2be5990a7e94104b749ebe146"
     },
     {
       "path": "extract/scripts.json",
-      "sha256": "19085850b5962c3a6cb145c1686442db8c5550974261764fb082fdef6bd28c00"
+      "sha256": "a7af8c25237ce1646aa88f87e83e503f6fb0ad2844c44f094dd52dac56407d8a"
     }
   ],
   "files": [
@@ -29,7 +29,7 @@
       "path": "skills/yomiyasu-mini/SKILL.md",
       "bytes": 8568,
       "chars": 3146,
-      "sha256": "dd9e4dc08571da948936a96ba38f67ab79786c8157b7c767d45879259fb83ee7"
+      "sha256": "7c380e1ddc252abe5587348a0ad6cf2a28cd784bde7ba086d645b1fb79ded4e4"
     },
     {
       "path": "skills/yomiyasu-mini/UNICODE-LICENSE.txt",
@@ -47,19 +47,19 @@
       "path": "skills/yomiyasu-mini/scripts/mini_check.py",
       "bytes": 3689,
       "chars": 3415,
-      "sha256": "115a6efc8021c49b2ff286c5296862e7d51dbd29111a2d0fc263d1e3f85f7758"
+      "sha256": "0dc2cca44870c778e147d284322d611343f1fbfb522a60765c367fe1e4135f1f"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_1.py",
       "bytes": 1678,
       "chars": 1582,
-      "sha256": "e7d3cb2aace177d9d826ea87e439b0abc54a8ed3af93dccdb78ce3e5b0f945d9"
+      "sha256": "31744174e78c9fd7ec69688c4c5e9e9949d8432791c455043c4c4f9b0224d8eb"
     },
     {
       "path": "skills/yomiyasu-mini/scripts/mini_diff_2.py",
       "bytes": 1242,
       "chars": 996,
-      "sha256": "ded33e5d9f2aa1cba18fa36baaedcc88dae4577e5a7ff61028259a129db0c8c2"
+      "sha256": "cb90ed5ecc1b9801e7b40405bcae476a62b48af64ce894b2c6ea0664f1c803c7"
     }
   ],
   "provenance": [

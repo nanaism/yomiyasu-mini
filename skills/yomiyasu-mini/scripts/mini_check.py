@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（7b212ff2f037953b8c233ae315e5c08e7fc36da6）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査。原文と最終稿を比べ、意味が変わる恐れのある場所を挙げる。
 本体 yomiyasu（版は SOURCE_TAG）の diff() の meaning_risks、markers、new_words、lost_words、type_changes と同じ値を出す。
@@ -110,7 +110,7 @@ def _mini_bind(name, names):
 
 __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
+SOURCE_COMMIT = "7b212ff2f037953b8c233ae315e5c08e7fc36da6"
 
 _mini_bind("mini_diff_1", "_ExactSequenceMatcher _Sentence _Sides _line_sentences _sentence_pairs decode_source full_diff normalize normalize_doc_type")
 _mini_bind("mini_diff_2", "_BODY_MASK_KINDS _Body _LAST_TYPE_RANGES _Masker _RISK_ORDER _is_quote_row _logic_risks _mark_positions _marks_in _marks_risks _modality_risks _negation_marks _negation_risks _number_risks _protected_risks _qualifier_risks _question_risks _range_sentences _risk _sentence_spans _swap_risks _type_changes _type_ranges")

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（681679387a54c4608f6ef285dcdf3dabef52f22e）から tools/generate.py で生成した。手で直さない。
+# yomiyasu-mini 2.0.0。nanaism/yomiyasu v3.0.0（7b212ff2f037953b8c233ae315e5c08e7fc36da6）から tools/generate.py で生成した。手で直さない。
 # 取り出した名前と中身の sha256 は extract/scripts.json と MANIFEST.json にある。
 """yomiyasu-mini の意味の検査の部品。本体の yomiyasu_diff.py と markdown_visibility.py の定義を、元の字のまま入れている。
 単独では使わない。同じフォルダの mini_check.py が読む。"""
@@ -63,7 +63,7 @@ def _mini_bind(name, names):
 
 __version__ = "2.0.0"
 SOURCE_TAG = "v3.0.0"
-SOURCE_COMMIT = "681679387a54c4608f6ef285dcdf3dabef52f22e"
+SOURCE_COMMIT = "7b212ff2f037953b8c233ae315e5c08e7fc36da6"
 
 _ASCII_PUNCT = set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
 _HTML_BLOCK_TAGS = set(('address article aside base basefont blockquote body caption center col colgroup '
